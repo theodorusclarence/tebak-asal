@@ -2,7 +2,7 @@
 
 A mobile web game in Indonesian. It asks 7 to 15 everyday questions about slang, food and habits, never geography, then says one guess: "Kamu dari [Daerah]."
 
-It runs fully in the browser. A Bayesian engine starts from a flattened population prior over 18 regions, picks each next question by expected information gain, and stops once one region reaches 88% after at least 7 answers.
+It runs fully in the browser. A Bayesian engine starts from a flattened population prior over 22 regions, picks each next question by expected information gain, and stops once one region reaches 88% after at least 7 answers.
 
 ## Run
 
