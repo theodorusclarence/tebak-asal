@@ -10,9 +10,9 @@
   max-width: 100%;
   margin: 0;
   padding: 5px;
-  border: 5px solid var(--red);
+  border: 5px solid var(--green);
   border-radius: 16px;
-  color: var(--red);
+  color: var(--green);
   text-align: center;
   transform: rotate(-6deg);
   /* Rough edges and worn patches, then pressed into the paper. */
@@ -23,7 +23,7 @@
 .stamp__frame {
   display: block;
   padding: 10px clamp(16px, 6cqi, 30px) 16px;
-  border: 2px solid var(--red);
+  border: 2px solid var(--green);
   border-radius: 9px;
 }
 

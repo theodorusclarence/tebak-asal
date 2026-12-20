@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { REGIONS } from '../game/regions'
 import type { Posterior, RegionId } from '../game/types'
 import { focusOf, lockedFocus } from '../map/focus'
-import { ISLAND_PATHS, MAP_H, MAP_W } from '../map/islands'
+import { ISLAND_PATHS, MAP_H, MAP_W, PIN_PATH } from '../map/islands'
 import './IndonesiaMap.css'
 
 interface Props {
@@ -154,8 +154,12 @@ export function IndonesiaMap({ posterior, lockOn, showName, scanning, tone = 'pa
         </g>
 
         {locked && (
-          <g className="map__mark" transform={`translate(${locked.map.x} ${locked.map.y})`}>
-            <path d="M-1.1-1L1 1.1M1.1-.9L-1 1" />
+          <g transform={`translate(${locked.map.x} ${locked.map.y}) rotate(-8)`}>
+            <g className="map__mark">
+              <ellipse className="map__mark-shadow" rx="1" ry="0.38" />
+              <path d={PIN_PATH} />
+              <circle cy="-3.5" r="0.62" />
+            </g>
           </g>
         )}
       </svg>

@@ -89,8 +89,11 @@
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.map--locked .map__lasso path {
-  stroke: var(--green);
+.map--locked .map__lasso {
+  opacity: 0;
+  transition:
+    transform var(--map-move) var(--ease-out),
+    opacity 0.3s calc(var(--map-move) * 0.6);
 }
 .map__lasso .map__lasso-echo {
   stroke-width: 1.2px;
@@ -98,19 +101,35 @@
   transform: rotate(14deg) scale(1.06, 1.09);
 }
 
-.map__mark path {
-  fill: none;
-  stroke: var(--green);
-  stroke-width: 3.5px;
-  stroke-linecap: round;
+.map__mark path,
+.map__mark circle {
+  fill: var(--green);
+  stroke: var(--ink);
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
+.map__mark circle {
+  fill: var(--paper);
+}
+.map__mark-shadow {
+  fill: rgb(34 29 25 / 0.25);
+}
+/* The pin drops onto its spot as the lasso lets go. */
 .map__mark {
-  animation: mark-in 0.3s 0.5s var(--ease-out) both;
+  animation: mark-in 0.35s 0.5s var(--ease-out) both;
 }
 @keyframes mark-in {
   from {
     opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes mark-in {
+    from {
+      opacity: 0;
+    }
   }
 }
 
@@ -223,9 +242,8 @@
 .map--night .map__lasso path {
   stroke: #e5574d;
 }
-.map--night.map--locked .map__lasso path,
 .map--night .map__mark path {
-  stroke: #5cc98a;
+  fill: #5cc98a;
 }
 .map--night .map__name {
   font-size: 26px;

@@ -11,6 +11,9 @@ type LonLat = [number, number]
 export const MAP_W = 100
 export const MAP_H = 40
 
+/** The pin that marks the guess, in map units with its tip at (0, 0). */
+export const PIN_PATH = 'M0 0C-.7-1.2-1.75-2.2-1.75-3.5A1.75 1.75 0 1 1 1.75-3.5C1.75-2.2.7-1.2 0 0Z'
+
 export function project(lon: number, lat: number): { x: number; y: number } {
   return { x: (lon - 94.5) * 2.13, y: (6.5 - lat) * 2.13 + 1 }
 }

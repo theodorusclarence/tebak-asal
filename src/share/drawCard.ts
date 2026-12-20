@@ -1,4 +1,4 @@
-import { ISLANDS_PATH, MAP_H, MAP_W } from '../map/islands'
+import { ISLANDS_PATH, MAP_H, MAP_W, PIN_PATH } from '../map/islands'
 
 /** Portrait 9:16, the size Instagram Stories wants. Key content stays out of the top and bottom 250px. */
 export const CARD_W = 1080
@@ -22,8 +22,7 @@ const INK = '#221D19'
 const INK_SOFT = '#5E554C'
 const CREAM = '#EEE7DA'
 const YELLOW = '#FFD23F'
-const RED = '#C8423A'
-const GREEN = '#2F8A55'
+const GREEN = '#1F6B3D'
 const DISPLAY = '"Bagel Fat One", sans-serif'
 const BODY = 'Nunito, sans-serif'
 const HAND = 'Caveat, cursive'
@@ -123,22 +122,25 @@ function drawMap(ctx: CanvasRenderingContext2D, data: CardData) {
   ctx.fillRect(x - 10, y - 10, 20, 20)
   ctx.globalCompositeOperation = 'source-over'
 
-  ctx.strokeStyle = GREEN
-  ctx.lineCap = 'round'
-  ctx.lineWidth = 5 / scale
+  ctx.translate(x, y)
+  ctx.rotate((-8 * Math.PI) / 180)
+  // Larger than on the in-app map so it still reads once the card is shrunk into a feed.
+  ctx.scale(1.5, 1.5)
+  ctx.fillStyle = 'rgba(34, 29, 25, 0.25)'
   ctx.beginPath()
-  ctx.ellipse(x, y, 3.4, 3.1, -0.3, 0.2, Math.PI * 2 + 0.7)
-  ctx.stroke()
-  ctx.lineWidth = 2.5 / scale
+  ctx.ellipse(0, 0, 1, 0.38, 0, 0, Math.PI * 2)
+  ctx.fill()
+  const pin = new Path2D(PIN_PATH)
+  ctx.fillStyle = GREEN
+  ctx.fill(pin)
+  ctx.strokeStyle = INK
+  ctx.lineWidth = 3 / scale / 1.5
+  ctx.lineJoin = 'round'
+  ctx.stroke(pin)
+  ctx.fillStyle = '#FFFFFF'
   ctx.beginPath()
-  ctx.ellipse(x + 0.1, y, 3.8, 3.3, 0.5, 1, Math.PI * 2 + 0.4)
-  ctx.stroke()
-  ctx.lineWidth = 7 / scale
-  ctx.beginPath()
-  ctx.moveTo(x - 1.1, y - 1)
-  ctx.lineTo(x + 1, y + 1.1)
-  ctx.moveTo(x + 1.1, y - 0.9)
-  ctx.lineTo(x - 1, y + 1)
+  ctx.arc(0, -3.5, 0.62, 0, Math.PI * 2)
+  ctx.fill()
   ctx.stroke()
   ctx.restore()
 
@@ -188,8 +190,8 @@ function drawStamp(ctx: CanvasRenderingContext2D, name: string): number {
   layer.height = h
   s.textAlign = 'center'
   s.textBaseline = 'alphabetic'
-  s.fillStyle = RED
-  s.strokeStyle = RED
+  s.fillStyle = GREEN
+  s.strokeStyle = GREEN
   s.font = `${size}px ${DISPLAY}`
   const frameW = Math.min(w - 30, Math.max(560, Math.max(...lines.map((line) => s.measureText(line).width)) + 170))
 
