@@ -32,17 +32,18 @@ function o(id: string, label: string, weights: Record<string, number>, fallback 
 
 export const PLACE_QUESTIONS: PlaceQuestion[] = [
   {
+    // Every line runs through Jakarta too (Kota–Gondangdia is red), so Jakartans ride all of them.
     // Commuter Line colours: https://katadata.co.id/lifestyle/varia/6b0d24299de64/jadwal-krl-jabodetabek-terbaru-1-desember-2026-cek-rute-dan-jam-terakhir
     id: 'krl-jabo',
     region: 'jabodetabek',
     category: 'transportasi',
     text: 'Kalau naik KRL, jalur langganan kamu:',
     options: [
-      o('merah', 'Merah, Commuter Line Bogor', { bogor: 0.75, depok: 0.8, jakarta: 0.25, tangerang: 0.03, bekasi: 0.05 }),
-      o('biru', 'Biru, Commuter Line Cikarang', { bekasi: 0.8, jakarta: 0.2, depok: 0.03, bogor: 0.03, tangerang: 0.02 }),
-      o('hijau', 'Hijau atau cokelat, Rangkasbitung/Tangerang', { tangerang: 0.75, jakarta: 0.15, bogor: 0.03, depok: 0.03, bekasi: 0.02 }),
-      o('mrt', 'Nggak naik KRL, MRT/TransJakarta aja', { jakarta: 0.45, tangerang: 0.05, bekasi: 0.05, depok: 0.04, bogor: 0.02 }),
-      o('jarang', 'Jarang banget naik kereta', { jakarta: 0.2, bogor: 0.3, depok: 0.15, tangerang: 0.3, bekasi: 0.3 }),
+      o('merah', 'Merah, Commuter Line Bogor', { bogor: 0.75, depok: 0.8, jakarta: 0.45, tangerang: 0.03, bekasi: 0.05 }),
+      o('biru', 'Biru, Commuter Line Cikarang', { bekasi: 0.8, jakarta: 0.3, depok: 0.03, bogor: 0.03, tangerang: 0.02 }),
+      o('hijau', 'Hijau atau cokelat, Rangkasbitung/Tangerang', { tangerang: 0.75, jakarta: 0.2, bogor: 0.03, depok: 0.03, bekasi: 0.02 }),
+      o('mrt', 'Nggak naik KRL, MRT/TransJakarta aja', { jakarta: 0.35, tangerang: 0.05, bekasi: 0.05, depok: 0.04, bogor: 0.02 }),
+      o('jarang', 'Jarang banget naik kereta', { jakarta: 0.15, bogor: 0.3, depok: 0.15, tangerang: 0.3, bekasi: 0.3 }),
     ],
   },
   {
@@ -69,7 +70,7 @@ export const PLACE_QUESTIONS: PlaceQuestion[] = [
       o('asinan', 'Asinan / roti unyil / lapis talas', { bogor: 0.8, depok: 0.1, jakarta: 0.05, bekasi: 0.02, tangerang: 0.02 }),
       o('belimbing', 'Jus / dodol belimbing', { depok: 0.35, bogor: 0.02, jakarta: 0.01 }, 0.005),
       o('laksa', 'Laksa Tangerang / kue keranjang', { tangerang: 0.3, jakarta: 0.02 }, 0.005),
-      o('betawi', 'Kerak telor / dodol Betawi / bir pletok', { jakarta: 0.5, bekasi: 0.35, depok: 0.15, tangerang: 0.1, bogor: 0.05 }),
+      o('betawi', 'Kerak telor / roti buaya / bir pletok', { jakarta: 0.75, bekasi: 0.12, depok: 0.06, tangerang: 0.05, bogor: 0.02 }),
       o('none', 'Nggak ada yang khas, beli di mal aja', { jakarta: 0.45, bogor: 0.15, depok: 0.5, tangerang: 0.6, bekasi: 0.6 }),
     ],
   },
