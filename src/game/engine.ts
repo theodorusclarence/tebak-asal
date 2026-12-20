@@ -170,17 +170,13 @@ export function rankQuestions(state: GameState): { questionId: string; gain: num
 /** Every game opens with this question, picked by the owner over the top-gain one. */
 const OPENER = 'angkot'
 
-/** Questions that feel like the same question. A game asks one, and another only when that one had no fitting answer. */
+/** Questions that feel like the same question. A game asks at most one of each family. */
 const FAMILIES = [['partikel-jawa', 'partikel-sumatra', 'partikel-timur']]
 
 function blockedByFamily(state: GameState, questionId: string): boolean {
   const family = FAMILIES.find((members) => members.includes(questionId))
   if (!family) return false
-  return state.steps.some((step) => {
-    if (!family.includes(step.questionId)) return false
-    const option = QUESTION_BY_ID.get(step.questionId)!.options.find((o) => o.id === step.optionId)!
-    return !option.neutral && option.id !== 'none'
-  })
+  return state.steps.some((step) => family.includes(step.questionId))
 }
 
 /** The best unasked question that is not in the same category as the one just answered. */
