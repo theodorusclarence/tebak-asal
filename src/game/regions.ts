@@ -11,7 +11,9 @@ import type { Region } from './types'
  */
 export const REGIONS: Region[] = [
   { id: 'jakarta', name: 'Jakarta', label: 'Jakarta', population: 10.7, map: { x: 26.3, y: 28.0 } },
-  { id: 'bodetabek', name: 'Bodetabek', label: 'Bodetabek (Tangerang/Bekasi/Depok/Bogor)', population: 21.5, map: { x: 25.9, y: 29.1 } },
+  // Counted at Jakarta's size: many Bodetabek players say they're from Jakarta, and the real
+  // population made Jakartans lose close calls.
+  { id: 'bodetabek', name: 'Bodetabek', label: 'Bodetabek (Tangerang/Bekasi/Depok/Bogor)', population: 10.7, map: { x: 25.9, y: 29.1 } },
   { id: 'bandung', name: 'Bandung', label: 'Bandung & Priangan', population: 8.8, map: { x: 27.9, y: 29.5 } },
   { id: 'jogja', name: 'Jogja', label: 'Jogja (DIY & sekitarnya)', population: 3.8, map: { x: 33.8, y: 31.5 } },
   { id: 'semarang', name: 'Semarang', label: 'Semarang & Pantura Jateng', population: 6.2, map: { x: 33.9, y: 29.7 } },

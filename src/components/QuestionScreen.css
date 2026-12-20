@@ -88,11 +88,6 @@
   outline: none;
 }
 
-.qcard__hint {
-  margin-top: 8px;
-  color: var(--ink-soft);
-  font-size: 21px;
-}
 
 /* ── Answers: an exam sheet you mark with a highlighter ──────────────── */
 
@@ -154,9 +149,11 @@
   height: 32px;
   border: 2.5px solid var(--ink);
   border-radius: 50%;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 15px;
+  font-weight: 900;
   line-height: 1;
+  text-box: trim-both cap alphabetic;
   transition: background-color 0.15s;
 }
 

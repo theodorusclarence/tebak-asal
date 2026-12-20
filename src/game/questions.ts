@@ -89,7 +89,7 @@ function localShares(drafts: Option[], region: RegionId): number[] {
   return drafts.map((draft, i) => (isFixed(draft) ? raw[i] * scale : (raw[i] / concrete) * (1 - fixed)))
 }
 
-function q(id: string, category: CategoryId, text: string, drafts: Option[], hint?: string): Question {
+function q(id: string, category: CategoryId, text: string, drafts: Option[]): Question {
   const local = new Map(REGION_IDS.map((region) => [region, localShares(drafts, region)]))
   const national = drafts.map((_, i) =>
     REGIONS.reduce((sum, region) => sum + (region.population / POPULATION_TOTAL) * local.get(region.id)![i], 0),
@@ -102,7 +102,7 @@ function q(id: string, category: CategoryId, text: string, drafts: Option[], hin
     }
     return draft.neutral ? { id: draft.id, label: draft.label, weights, neutral: true } : { id: draft.id, label: draft.label, weights }
   })
-  return hint ? { id, category, text, hint, options } : { id, category, text, options }
+  return { id, category, text, options }
 }
 
 const KOSAKATA: Question[] = [
@@ -120,7 +120,7 @@ const KOSAKATA: Question[] = [
       jatim: 0.3, bali: 0.45, manado: 0.5, makassar: 0.3, kaltim: 0.15, pontianak: 0.12, banjarmasin: 0.12, jateng: 0.05,
     }, 0.04),
     skip(),
-  ], 'Yang ujungnya dilipet segitiga terus numpuk di dapur.'),
+  ]),
 
   q('putar-balik', 'kosakata', 'Yah, belokannya kelewatan. Kamu ke yang nyetir:', [
     o('puter', '“Puter balik, puter balik!”', {
@@ -139,7 +139,7 @@ const KOSAKATA: Question[] = [
       makassar: 0.3, banjarmasin: 0.2, kaltim: 0.2, padang: 0.2, pekanbaru: 0.12, medan: 0.1, pontianak: 0.12, manado: 0.1,
     }, 0.06),
     skip({}, 0.04),
-  ], 'Biasanya baru nyadar 200 meter kemudian.'),
+  ]),
 
   q('warung', 'kosakata', 'Disuruh beli telur sebutir sama micin. Kamu jalan ke…', [
     o('warung', 'Warung', {
@@ -154,7 +154,7 @@ const KOSAKATA: Question[] = [
     }, 0.06),
     o('gadde', 'Gadde-gadde', { makassar: 0.48 }, 0.003),
     skip({}, 0.02),
-  ], 'Yang boleh ngutang dulu. “Ntar ya, Bu.”'),
+  ]),
 
   q('duit', 'kosakata', 'Tanggal tua. Yang udah tipis duluan itu…', [
     o('duit', 'Duit', {
@@ -168,7 +168,7 @@ const KOSAKATA: Question[] = [
     o('pitih', 'Pitih', { padang: 0.65, pekanbaru: 0.2 }, 0.003),
     o('pipis', 'Pipis (iya, beneran)', { bali: 0.36 }, 0.002),
     skip({}, 0.02),
-  ], 'Selain kesabaran.'),
+  ]),
 
   q('gue-lo', 'kosakata', 'Ngobrol sama sahabat sendiri, kamu pakenya:', [
     o('gue-lo', 'Gue & lo', {
@@ -187,7 +187,7 @@ const KOSAKATA: Question[] = [
     }, 0.004),
     o('aing-maneh', 'Aing & maneh', { bandung: 0.45, bodetabek: 0.04 }, 0.003),
     skip({ padang: 0.4, manado: 0.8, banjarmasin: 0.6, makassar: 0.2, bali: 0.3, kaltim: 0.15, pontianak: 0.08, pekanbaru: 0.15 }),
-  ], 'Yang keluar otomatis, bukan versi jaim.'),
+  ]),
 
   q('aku-kamu-daerah', 'kosakata', 'Giliran ngumpul keluarga besar, yang keluar malah:', [
     o('kita-ngana', 'Kita & ngana', { manado: 0.85 }, 0.003),
@@ -200,7 +200,7 @@ const KOSAKATA: Question[] = [
       kaltim: 0.55, bali: 0.32, makassar: 0.25, padang: 0.25, banjarmasin: 0.17, manado: 0.12,
     }),
     skip({}, 0.04),
-  ], 'Mode kampung halaman: on.'),
+  ]),
 
   q('panggil', 'kosakata', 'Manggil penjual yang kayaknya lebih tua dikit dari kamu:', [
     o('mas', 'Mas / Mbak', {
@@ -215,7 +215,7 @@ const KOSAKATA: Question[] = [
     o('bli', 'Bli / Mbok', { bali: 0.5 }, 0.004),
     o('daeng', 'Daeng', { makassar: 0.4, kaltim: 0.03 }, 0.004),
     skip({ padang: 0.5, banjarmasin: 0.35, manado: 0.2, surabaya: 0.1, pontianak: 0.1, kaltim: 0.1 }, 0.04),
-  ], 'Salah manggil, porsinya bisa dikurangin lho.'),
+  ]),
 
   q('tidak', 'kosakata', 'Diajak nongkrong, tapi dompet lagi tiarap. Kamu jawab:', [
     o('nggak', '“Nggak dulu deh” / “Gak ah”', {
@@ -230,7 +230,7 @@ const KOSAKATA: Question[] = [
     o('dak', '“Dak pacak” / “Idak dulu”', { palembang: 0.82, lampung: 0.08, pekanbaru: 0.05 }, 0.004),
     o('kada', '“Kada kawa” / “Kada dulu”', { banjarmasin: 0.8, kaltim: 0.22 }, 0.003),
     skip({ bandung: 0.12, bali: 0.15 }),
-  ], 'Padahal baru tanggal 10.'),
+  ]),
 
   q('banget', 'kosakata', 'Bakso langganan enaknya nggak ngotak. Review jujur kamu:', [
     o('banget', '“Enak banget, parah”', {
@@ -262,7 +262,7 @@ const KOSAKATA: Question[] = [
     skip({
       jabo: 0.06, bandung: 0.05, jogja: 0.2, semarang: 0.15, surabaya: 0.08, malang: 0.14, lampung: 0.42, bali: 0.7, kaltim: 0.66,
     }, 0.72),
-  ], 'Misal: “Iya ___”, “Gitu ___”.'),
+  ]),
 ]
 
 const MAKANAN: Question[] = [
@@ -277,7 +277,7 @@ const MAKANAN: Question[] = [
       palembang: 0.28, sulawesi: 0.22, banjarmasin: 0.18, kaltim: 0.2, bali: 0.14, jateng: 0.05, jatim: 0.06,
     }),
     skip({}, 0.02),
-  ], 'Soal yang bisa bikin satu meja debat.'),
+  ]),
 
   q('sambal', 'makanan', 'Sambal yang bikin kamu khilaf nambah nasi:', [
     o('terasi', 'Sambal terasi / belacan + lalapan', {
@@ -309,7 +309,7 @@ const MAKANAN: Question[] = [
       bali: 0.25, palembang: 0.12, lampung: 0.1, jatim: 0.05,
     }, 0.04),
     skip(),
-  ], 'Goceng dapet berapa sekarang? Udah, jangan dijawab.'),
+  ]),
 
   q('lapar-malam', 'makanan', 'Jam 11 malem, perut demo. Penyelamat kamu:', [
     o('nasgor', 'Nasi goreng gerobak (tek-tek / dok-dok)', {
@@ -329,7 +329,7 @@ const MAKANAN: Question[] = [
       manado: 0.12, bandung: 0.05,
     }, 0.03),
     skip({ padang: 0.15 }, 0.04),
-  ], 'Diet mulai besok. Selalu besok.'),
+  ]),
 
   q('soto', 'makanan', 'Soto yang “bener” versi lidah kamu:', [
     o('bening', 'Kuah bening seger', {
@@ -346,7 +346,7 @@ const MAKANAN: Question[] = [
     o('coto', 'Coto dong. Soto mah adiknya', { makassar: 0.82, kaltim: 0.12, manado: 0.1 }, 0.008),
     o('banjar', 'Yang pake ketupat + perkedel + telur bebek', { banjarmasin: 0.78, kaltim: 0.4, pontianak: 0.08 }, 0.006),
     skip({ manado: 0.2 }, 0.04),
-  ], 'Tim mana pun, ujungnya nambah juga.'),
+  ]),
 
   q('bakso', 'makanan', 'Tukang bakso lewat depan rumah. Kamu teriak:', [
     o('bakso', '“Bakso! Urat satu, campur”', {
@@ -362,7 +362,7 @@ const MAKANAN: Question[] = [
     o('cuanki', '“Cuanki!” / “Baso tahu!”', { bandung: 0.6, bodetabek: 0.06, jakarta: 0.04 }, 0.008),
     o('nyuknyang', '“Nyuknyang!”', { makassar: 0.5 }, 0.002),
     skip({}, 0.04),
-  ], 'Tok… tok… tok. Refleks nyari mangkok.'),
+  ]),
 
   q('sarapan', 'makanan', 'Sarapan yang rasanya “rumah banget”:', [
     o('uduk', 'Nasi uduk / bubur ayam', {
@@ -380,7 +380,7 @@ const MAKANAN: Question[] = [
     }, 0.03),
     o('pempek', 'Pempek / model / tekwan, iya pagi-pagi', { palembang: 0.62, lampung: 0.1 }, 0.005),
     skip({ manado: 0.4, pontianak: 0.3, makassar: 0.15 }, 0.04),
-  ], 'Tim nggak sarapan? Pilih yang biasa ditawarin ibu.'),
+  ]),
 
   q('rasa', 'makanan', 'Temen dari luar kota nyobain masakan rumah kamu. Komentarnya:', [
     o('manis', '“Kok manis ya…”', {
@@ -416,7 +416,7 @@ const MAKANAN: Question[] = [
       medan: 0.12, padang: 0.13, palembang: 0.13, bandung: 0.08, surabaya: 0.05, lampung: 0.06, semarang: 0.03, malang: 0.03, jogja: 0.02,
     }),
     skip({}, 0.02),
-  ], 'Warung biasa ya, bukan yang ada neon box-nya.'),
+  ]),
 ]
 
 const TRANSPORTASI: Question[] = [
@@ -430,7 +430,7 @@ const TRANSPORTASI: Question[] = [
     o('oplet', 'Oplet', { pekanbaru: 0.78, pontianak: 0.8, padang: 0.03, medan: 0.02 }, 0.004),
     o('pete', 'Pete-pete', { makassar: 0.9 }, 0.003),
     skip({ jogja: 0.4, banjarmasin: 0.55, kaltim: 0.4, bali: 0.25, semarang: 0.12 }, 0.04),
-  ], 'Yang sopirnya hafal semua pelanggannya.'),
+  ]),
 
   q('taksi', 'transportasi', 'Temen bilang “naik taksi aja yuk”. Yang kebayang:', [
     o('argo', 'Sedan pake argo, mata nempel ke angkanya', {
@@ -471,7 +471,7 @@ const TRANSPORTASI: Question[] = [
       jakarta: 0.38, bodetabek: 0.45, bandung: 0.72, jogja: 0.88, semarang: 0.8, surabaya: 0.75, malang: 0.88, bali: 0.9, medan: 0.7,
       padang: 0.75, palembang: 0.72, pekanbaru: 0.68, lampung: 0.8, makassar: 0.72, manado: 0.6, pontianak: 0.78, banjarmasin: 0.8, kaltim: 0.7,
     }),
-    o('krl', 'KRL. Berangkat rapi, nyampe jadi pepes', { bodetabek: 0.34, jakarta: 0.12, jogja: 0.02 }, 0.003),
+    o('krl', 'KRL. Berangkat rapi, nyampe jadi pepes', { bodetabek: 0.34, jakarta: 0.22, jogja: 0.02 }, 0.003),
     o('transum', 'MRT / TransJakarta / bus kota', {
       jakarta: 0.25, bodetabek: 0.06, semarang: 0.04, bandung: 0.03, palembang: 0.03, surabaya: 0.03, jogja: 0.02,
     }, 0.008),
@@ -483,7 +483,7 @@ const TRANSPORTASI: Question[] = [
       banjarmasin: 0.1, manado: 0.15, padang: 0.1, lampung: 0.09, bandung: 0.08, bali: 0.05, jogja: 0.03, semarang: 0.08, malang: 0.04,
     }),
     skip({ manado: 0.15, bandung: 0.08, padang: 0.08, medan: 0.06 }),
-  ], 'Alarm udah di-snooze lima kali.'),
+  ]),
 
   q('durasi', 'transportasi', 'Rumah ke kantor/kampus, sekali jalan:', [
     o('dekat', 'Di bawah 15 menit. Kepleset juga nyampe', {
@@ -501,7 +501,7 @@ const TRANSPORTASI: Question[] = [
       kaltim: 0.15, pontianak: 0.1, banjarmasin: 0.08, palembang: 0.1, lampung: 0.08, pekanbaru: 0.08, semarang: 0.06,
     }, 0.04),
     skip(),
-  ], 'Itungnya pas jam berangkat beneran ya, bukan jam 2 pagi.'),
+  ]),
 
   q('telat', 'transportasi', 'Alasan telat andalan di tempat kamu:', [
     o('macet', 'Macet. Udah, itu aja. Tiap hari', {
@@ -524,7 +524,7 @@ const TRANSPORTASI: Question[] = [
       manado: 0.12, makassar: 0.12, bali: 0.05,
     }, 0.03),
     skip({}, 0.04),
-  ], 'Fun fact: “OTW” artinya baru mau mandi.'),
+  ]),
 
   q('liburan', 'transportasi', 'Long weekend. Tanpa mikir, kamu gas ke:', [
     o('gunung', 'Yang adem-adem: gunung, kebun teh, villa', {
@@ -545,7 +545,7 @@ const TRANSPORTASI: Question[] = [
       bali: 0.15, bandung: 0.26, jogja: 0.2, malang: 0.2, jakarta: 0.1,
     }, 0.08),
     skip(),
-  ], 'Ujung-ujungnya macet juga sih.'),
+  ]),
 
   q('motor', 'transportasi', 'Roda dua yang cicilannya 35 bulan itu, kamu nyebutnya:', [
     o('motor', 'Motor', {
@@ -557,7 +557,7 @@ const TRANSPORTASI: Question[] = [
     }, 0.008),
     o('sepeda', 'Sepeda / sepeda motor', { jatim: 0.38, jateng: 0.12, banjarmasin: 0.18, bali: 0.07, kaltim: 0.05 }, 0.02),
     skip({}, 0.02),
-  ], 'Lunasnya pas udah pengen ganti yang baru.'),
+  ]),
 
   q('air', 'transportasi', 'Kendaraan air yang akrab sama kamu:', [
     o('none', 'Bebek-bebekan di tempat wisata. Udah, itu doang', {
@@ -597,7 +597,7 @@ const KEBIASAAN: Question[] = [
       banjarmasin: 0.15, kaltim: 0.15, lampung: 0.15, makassar: 0.15, manado: 0.08, jawa: 0.1, bali: 0.08,
     }),
     skip({ bali: 0.15 }, 0.04),
-  ], 'Versi teriak dari kamar: “___, liat charger aku nggak?”'),
+  ]),
 
   q('kakak', 'kebiasaan', 'Kakak (atau sepupu yang lebih tua) kamu panggil:', [
     o('mas', 'Mas / Mbak', {
@@ -614,7 +614,7 @@ const KEBIASAAN: Question[] = [
       pontianak: 0.28, medan: 0.1, surabaya: 0.1, jakarta: 0.08, manado: 0.08, palembang: 0.08, semarang: 0.06, bodetabek: 0.04, makassar: 0.05,
     }, 0.02),
     skip({ bali: 0.5, palembang: 0.25 }),
-  ], 'Manggil nama doang? Siap-siap diaduin ke ibu.'),
+  ]),
 
   q('cuaca', 'kebiasaan', 'Ngeluh soal cuaca, versi kamu:', [
     o('panas', '“Panasnya kayak simulasi neraka”', {
@@ -659,7 +659,7 @@ const KEBIASAAN: Question[] = [
       semarang: 0.1, lampung: 0.15, jogja: 0.08, medan: 0.05, bodetabek: 0.05, pekanbaru: 0.08, malang: 0.1, surabaya: 0.05, jakarta: 0.03,
     }),
     skip(),
-  ], 'Rencananya “bentar doang”.'),
+  ]),
 
   q('arah', 'kebiasaan', 'Ada yang nanya jalan. Kamu jelasinnya:', [
     o('kiri-kanan', '“Lurus, mentok, belok kiri”', {
@@ -679,7 +679,7 @@ const KEBIASAAN: Question[] = [
       palembang: 0.4, banjarmasin: 0.38, pontianak: 0.35, kaltim: 0.2, pekanbaru: 0.08,
     }, 0.01),
     skip(),
-  ], 'Patokannya tetep “warung yang dulu, sekarang udah tutup”.'),
+  ]),
 
   q('bahasa-rumah', 'kebiasaan', 'Di rumah ngobrolnya pake:', [
     o('indo', 'Indonesia doang (kadang nyelip Inggris dikit)', {
@@ -706,7 +706,7 @@ const KEBIASAAN: Question[] = [
     o('tempat', 'Langsung sebut nama tempatnya', { jakarta: 0.6, bodetabek: 0.22 }, 0.45),
     o('deket', '“Yang deket-deket aja lah”', { jakarta: 0.3, bodetabek: 0.26 }, 0.3),
     skip(),
-  ], 'Wacana dari Senin, fix-nya baru Sabtu pagi.'),
+  ]),
 ]
 
 /** "Jajanan" doubles as the tie-breaker category: local words that split look-alike regions. */
@@ -757,7 +757,7 @@ const JAJANAN: Question[] = [
     o('weci', 'Weci / heci', { malang: 0.7, surabaya: 0.05 }, 0.003),
     o('bikandoang', 'Bikandoang', { makassar: 0.4 }, 0.002),
     skip({ semarang: 0.1 }, 0.04),
-  ], 'Niatnya satu, tau-tau abis lima.'),
+  ]),
 
   q('angkringan', 'jajanan', 'Gerobak remang-remang, jual nasi bungkus mini sama sate usus. Kamu nyebutnya:', [
     o('angkringan', 'Angkringan', {
@@ -768,7 +768,7 @@ const JAJANAN: Question[] = [
     skip({
       jogja: 0.02, semarang: 0.04, jatim: 0.15, jabo: 0.18, bandung: 0.2, lampung: 0.3, bali: 0.35, kaltim: 0.5,
     }, 0.6),
-  ], 'Nasinya tiga suap, gorengannya yang bikin kenyang.'),
+  ]),
 
   q('partikel-sumatra', 'jajanan', 'Coba intip chat terakhir kamu. Yang nongol terus:', [
     o('bah', '“…bah” / “…pulak” (“cemana pulak”)', { medan: 0.78, pekanbaru: 0.18, kaltim: 0.05 }, 0.004),
@@ -810,7 +810,7 @@ const JAJANAN: Question[] = [
       padang: 0.45, medan: 0.4, pekanbaru: 0.45, banjarmasin: 0.35, jogja: 0.35, semarang: 0.35, pontianak: 0.2, bali: 0.3, makassar: 0.2,
     }, 0.1),
     skip({}, 0.04),
-  ], 'Jam 4 sore, mendadak laper mata.'),
+  ]),
 
   q('pasar', 'jajanan', 'Pagi-pagi disuruh ibu beli sayur. Kamu ke:', [
     o('pasar', 'Pasar', {
@@ -826,7 +826,7 @@ const JAJANAN: Question[] = [
       jakarta: 0.15, bodetabek: 0.1, bali: 0.08, surabaya: 0.06, bandung: 0.06, medan: 0.05,
     }, 0.04),
     skip(),
-  ], 'Atau pura-pura masih tidur.'),
+  ]),
 ]
 
 export const QUESTIONS: Question[] = [...KOSAKATA, ...MAKANAN, ...TRANSPORTASI, ...KEBIASAAN, ...JAJANAN]

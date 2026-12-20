@@ -30,8 +30,6 @@ export interface Question {
   id: string
   category: CategoryId
   text: string
-  /** Optional one-line aside shown under the question. */
-  hint?: string
   options: Option[]
 }
 

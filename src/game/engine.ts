@@ -170,6 +170,19 @@ export function rankQuestions(state: GameState): { questionId: string; gain: num
 /** Every game opens with this question, picked by the owner over the top-gain one. */
 const OPENER = 'angkot'
 
+/** Questions that feel like the same question. A game asks one, and another only when that one had no fitting answer. */
+const FAMILIES = [['partikel-jawa', 'partikel-sumatra', 'partikel-timur']]
+
+function blockedByFamily(state: GameState, questionId: string): boolean {
+  const family = FAMILIES.find((members) => members.includes(questionId))
+  if (!family) return false
+  return state.steps.some((step) => {
+    if (!family.includes(step.questionId)) return false
+    const option = QUESTION_BY_ID.get(step.questionId)!.options.find((o) => o.id === step.optionId)!
+    return !option.neutral && option.id !== 'none'
+  })
+}
+
 /** The best unasked question that is not in the same category as the one just answered. */
 function bestAskable(state: GameState): { questionId: string; gain: number } | null {
   if (state.steps.length === 0) {
@@ -178,7 +191,11 @@ function bestAskable(state: GameState): { questionId: string; gain: number } | n
   }
   const last = state.steps.at(-1)
   const lastCategory = last ? QUESTION_BY_ID.get(last.questionId)!.category : null
-  return ranked(state).find((entry) => QUESTION_BY_ID.get(entry.questionId)!.category !== lastCategory) ?? null
+  return (
+    ranked(state).find(
+      (entry) => QUESTION_BY_ID.get(entry.questionId)!.category !== lastCategory && !blockedByFamily(state, entry.questionId),
+    ) ?? null
+  )
 }
 
 export function stopReason(state: GameState): 'confident' | 'low-gain' | 'max' | null {
@@ -188,7 +205,8 @@ export function stopReason(state: GameState): 'confident' | 'low-gain' | 'max' |
   if (settled && topRegions(state.posterior, 1)[0].p >= CONFIG.confidentAt) return 'confident'
   const best = bestAskable(state)
   if (!best) return 'low-gain'
-  if (settled && best.gain < CONFIG.minGain) return 'low-gain'
+  // Running out of useful questions only ends the round once the guess is reasonably sure.
+  if (settled && best.gain < CONFIG.minGain && topRegions(state.posterior, 1)[0].p >= 0.6) return 'low-gain'
   return null
 }
 

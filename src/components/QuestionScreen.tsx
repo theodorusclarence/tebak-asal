@@ -116,7 +116,6 @@ function QuestionCard({
         <h2 className="qcard__text" ref={heading} tabIndex={-1}>
           {question.text}
         </h2>
-        {question.hint && <p className="qcard__hint hand">{question.hint}</p>}
       </div>
 
       <ul className={`opts${dense ? ' opts--dense' : ''}${picked ? ' opts--answered' : ''}`}>

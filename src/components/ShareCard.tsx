@@ -19,6 +19,9 @@ const toBlob = (canvas: HTMLCanvasElement) =>
 
 export function ShareCard({ guess, questions, confidence, verdict, actual }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
+  const file = useRef<File | null>(null)
+  // Where the share sheet can carry the image, it replaces the text-only links below.
+  const [canShareImage, setCanShareImage] = useState(false)
   const [ready, setReady] = useState(false)
 
   const url = window.location.origin + window.location.pathname
@@ -42,29 +45,42 @@ export function ShareCard({ guess, questions, confidence, verdict, actual }: Pro
       verdict,
       actualName,
       site,
-    }).then(() => {
-      if (!stale) setReady(true)
     })
+      .then(() => canvas.current && toBlob(canvas.current))
+      .then((blob) => {
+        if (stale || !blob) return
+        file.current = new File([blob], FILE_NAME, { type: 'image/png' })
+        setCanShareImage(!!navigator.canShare?.({ files: [file.current] }))
+        setReady(true)
+      })
     return () => {
       stale = true
     }
   }, [guess, questions, confidence, verdict, actualName, site])
 
-  const download = async () => {
-    const blob = canvas.current && (await toBlob(canvas.current))
-    if (!blob) return
+  // iPhones save downloads to Files; sharing the image alone offers "Save Image" to Photos.
+  const save = async () => {
+    const image = file.current
+    if (!image) return
+    if (canShareImage) {
+      try {
+        await navigator.share({ files: [image] })
+      } catch {
+        // The player closed the share sheet; nothing to do.
+      }
+      return
+    }
     const link = document.createElement('a')
-    link.href = URL.createObjectURL(blob)
+    link.href = URL.createObjectURL(image)
     link.download = FILE_NAME
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
   }
 
   const share = async () => {
-    const blob = canvas.current && (await toBlob(canvas.current))
-    const file = blob && new File([blob], FILE_NAME, { type: 'image/png' })
+    const image = file.current
     try {
-      if (file && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text, url })
+      if (image && canShareImage) await navigator.share({ files: [image], text, url })
       else await navigator.share({ text, url })
     } catch {
       // The player closed the share sheet; nothing to do.
@@ -89,17 +105,18 @@ export function ShareCard({ guess, questions, confidence, verdict, actual }: Pro
       </div>
 
       <div className="share__actions">
-        <button className="btn btn--primary btn--small" onClick={download} disabled={!ready}>
+        <button className="btn btn--primary btn--small" onClick={save} disabled={!ready}>
           <DownloadIcon />
           Simpen foto
         </button>
         {canShare && (
           <button className="btn btn--small" onClick={share} disabled={!ready}>
             <ShareIcon />
-            Share
+            {canShareImage ? 'Share ke X / WA' : 'Share'}
           </button>
         )}
-        <p className="share__links">
+        {!canShareImage && (
+          <p className="share__links">
           <span>atau kirim teksnya:</span>
           <a href={`https://twitter.com/intent/tweet?text=${message}`} target="_blank" rel="noreferrer">
             X
@@ -107,7 +124,8 @@ export function ShareCard({ guess, questions, confidence, verdict, actual }: Pro
           <a href={`https://wa.me/?text=${message}`} target="_blank" rel="noreferrer">
             WhatsApp
           </a>
-        </p>
+          </p>
+        )}
       </div>
     </div>
   )
