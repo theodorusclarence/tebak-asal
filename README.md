@@ -17,7 +17,7 @@ pnpm run deploy   # Cloudflare Workers static assets, needs wrangler login or CL
 
 OneDollarStats counts page views by domain, so add the deployed domain in its dashboard.
 
-PostHog records every answer so the weights can be recalibrated from real players. Set `VITE_POSTHOG_KEY` (and `VITE_POSTHOG_HOST` outside the US cloud) when building; without a key PostHog never loads. Events, all tied by `game_id`:
+PostHog records every answer so the weights can be recalibrated from real players. The public project key lives in `.env.production` (US cloud; set `VITE_POSTHOG_HOST` for another). Without a key PostHog never loads. Events, all tied by `game_id`:
 
 - `question_answered`: `question_id`, `option_id`, `position`, `top_region`, `top_p`
 - `game_revealed`: `guess`, `confidence`, `questions`, `stop_reason`
