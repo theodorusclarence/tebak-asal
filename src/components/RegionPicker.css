@@ -45,7 +45,7 @@
   color: var(--ink-soft);
   opacity: 1;
 }
-.picker__field--input:focus-within {
+.picker__field--input:has(.picker__input:focus-visible) {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
