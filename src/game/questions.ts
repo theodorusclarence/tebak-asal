@@ -195,7 +195,7 @@ const KOSAKATA: Question[] = [
     o('ambo-ang', 'Ambo / awak & ang / kau', { padang: 0.7, pekanbaru: 0.4, medan: 0.25 }, 0.003),
     o('tiang-cai', 'Tiang / cang & ragane / cai', { bali: 0.65 }, 0.003),
     o('saya-kita', 'Saya & kita’ (iya, “kita” artinya kamu)', { makassar: 0.7, kaltim: 0.08 }, 0.003),
-    none('Ya tetep sama aja kayak biasa', {
+    none('Ya tetep kayak biasa aja', {
       jabo: 0.93, bandung: 0.93, jawa: 0.93, lampung: 0.9, palembang: 0.85, pontianak: 0.85, medan: 0.7, pekanbaru: 0.55,
       kaltim: 0.55, bali: 0.32, makassar: 0.25, padang: 0.25, banjarmasin: 0.17, manado: 0.12,
     }),
@@ -743,7 +743,7 @@ const JAJANAN: Question[] = [
     o('wal', '“Wal” / “Kawal”', { banjarmasin: 0.6, kaltim: 0.42 }, 0.004),
     o('cappo', '“Cappo’” / “Cika’”', { makassar: 0.6, kaltim: 0.04 }, 0.003),
     o('tamang', '“Tamang” / “Bro, ngana…”', { manado: 0.6 }, 0.004),
-    none('Nggak ada, paling “bro” doang', {
+    none('“Bro” aja', {
       jabo: 0.95, bandung: 0.95, jawa: 0.95, bali: 0.93, lampung: 0.88, palembang: 0.72, pontianak: 0.78, medan: 0.25, padang: 0.42,
       pekanbaru: 0.55, banjarmasin: 0.35, kaltim: 0.42, makassar: 0.35, manado: 0.35,
     }),
@@ -776,7 +776,7 @@ const JAJANAN: Question[] = [
     o('geh', '“…geh” (“ayo geh”, “iya geh”)', { lampung: 0.62 }, 0.003),
     o('nian', '“…nian” / “cak mano” / “galo-galo”', { palembang: 0.82, lampung: 0.08 }, 0.003),
     o('jak', '“…jak” (“gitu jak”, “iye ke?”)', { pontianak: 0.72 }, 0.003),
-    none('Nggak ada, paling “sih / dong / deh”', {
+    none('Pake “sih / dong / deh” aja', {
       jabo: 0.95, bandung: 0.95, jawa: 0.95, bali: 0.95, sulawesi: 0.93, banjarmasin: 0.92, kaltim: 0.85, medan: 0.15, padang: 0.22,
       pekanbaru: 0.25, lampung: 0.32, palembang: 0.12, pontianak: 0.22,
     }),
@@ -789,7 +789,7 @@ const JAJANAN: Question[] = [
     o('pang', '“pang / am / lah” (“kada pang”, “iya am”)', { banjarmasin: 0.7, kaltim: 0.18 }, 0.003),
     o('kah', '“kah / nah / bah” (“iya kah?”, “ini nah”)', { kaltim: 0.42, banjarmasin: 0.14, pontianak: 0.06, makassar: 0.03 }, 0.004),
     o('nok', '“nok / gen / ae” (“sing ken ken nok”)', { bali: 0.6 }, 0.003),
-    none('Nggak ada, paling “sih / dong / deh”', {
+    none('Pake “sih / dong / deh” aja', {
       jabo: 0.95, bandung: 0.95, jawa: 0.95, sumatra: 0.94, pontianak: 0.85, makassar: 0.12, manado: 0.14, banjarmasin: 0.12, kaltim: 0.28, bali: 0.36,
     }),
     skip({}, 0.04),

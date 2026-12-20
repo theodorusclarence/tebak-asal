@@ -150,6 +150,8 @@
   position: absolute;
   left: 3.5%;
   bottom: 1%;
+  /* Room for Caveat's ink overflow: Safari clips glyphs to the box of an animated element. */
+  padding: 0.25em 0.3em 0.1em 0;
   color: var(--ink-soft);
   font-size: 19px;
   transform: rotate(-2deg);

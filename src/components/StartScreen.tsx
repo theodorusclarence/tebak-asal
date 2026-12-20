@@ -27,11 +27,6 @@ export function StartScreen({ prior, onStart }: Props) {
           Coba tebak
           <ArrowIcon size={26} />
         </button>
-        <p className="start__note paper">
-          <span className="tape tape--strip tape--rose start__note-tape" aria-hidden="true" />
-          <span className="hand">Nggak tau jawabannya?</span>
-          Pilih <strong>“Nggak tau”</strong> aja. Kalau ngasal, tebakanku malah nyasar.
-        </p>
       </div>
 
       <div className="start__map">

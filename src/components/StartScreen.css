@@ -46,27 +46,6 @@
   margin-top: 24px;
 }
 
-.start__note {
-  margin-top: 34px;
-  padding: 20px 18px 16px;
-  font-size: 16px;
-  transform: rotate(0.8deg);
-  text-wrap: pretty;
-}
-.start__note .hand {
-  display: block;
-  margin-bottom: 2px;
-  color: var(--red);
-  font-size: 25px;
-}
-.start__note strong {
-  font-weight: 900;
-}
-.start__note-tape {
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-3deg);
-}
 
 .start__fine {
   grid-area: fine;
@@ -97,10 +76,6 @@
   .start__go {
     align-self: flex-start;
     min-width: 300px;
-  }
-  .start__note {
-    max-width: 400px;
-    margin-left: 12px;
   }
   .start__map {
     transform: rotate(1.6deg);
