@@ -217,6 +217,13 @@ button {
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
+  transition:
+    background-color 0.12s var(--ease-out),
+    transform 0.12s var(--ease-out);
+}
+.icon-btn:active {
+  background: rgb(34 29 25 / 0.12);
+  transform: scale(0.94);
 }
 @media (hover: hover) {
   .icon-btn:hover {
@@ -234,6 +241,10 @@ button {
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
   cursor: pointer;
+  transition: opacity 0.12s var(--ease-out);
+}
+.link-btn:active {
+  opacity: 0.6;
 }
 
 /* ── Paper and tape ──────────────────────────────────────────────────── */
