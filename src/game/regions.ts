@@ -7,15 +7,11 @@ import type { Region } from './types'
  *
  * `map` uses the projection of the island outlines in src/map/islands.ts:
  *   x = (longitude − 94.5°E) × 2.13,  y = (6.5°N − latitude) × 2.13 + 1
- * Jakarta, Bodetabek and Bandung are nudged apart so their dots do not overlap. Aceh and Papua
- * sit mid-province instead of on Banda Aceh and Jayapura, which are so close to the map's edge
- * that the lasso and the share card's circle run off it.
+ * Aceh and Papua sit mid-province instead of on Banda Aceh and Jayapura, which are so close to
+ * the map's edge that the lasso and the share card's circle run off it.
  */
 export const REGIONS: Region[] = [
-  { id: 'jakarta', name: 'Jakarta', label: 'Jakarta', population: 10.7, map: { x: 26.3, y: 28.0 } },
-  // Counted at Jakarta's size: many Bodetabek players say they're from Jakarta, and the real
-  // population made Jakartans lose close calls.
-  { id: 'bodetabek', name: 'Bodetabek', label: 'Bodetabek (Tangerang/Bekasi/Depok/Bogor)', population: 10.7, map: { x: 25.9, y: 29.1 } },
+  { id: 'jabodetabek', name: 'Jabodetabek', label: 'Jabodetabek (Jakarta/Bogor/Depok/Tangerang/Bekasi)', population: 33, map: { x: 26.3, y: 28.0 } },
   { id: 'bandung', name: 'Bandung', label: 'Bandung & Priangan', population: 8.8, map: { x: 27.9, y: 29.5 } },
   { id: 'jogja', name: 'Jogja', label: 'Jogja (DIY & sekitarnya)', population: 3.8, map: { x: 33.8, y: 31.5 } },
   { id: 'semarang', name: 'Semarang', label: 'Semarang & Pantura Jateng', population: 6.2, map: { x: 33.9, y: 29.7 } },

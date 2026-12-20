@@ -1,5 +1,5 @@
 export type RegionId =
-  | 'jakarta' | 'bodetabek' | 'bandung' | 'jogja' | 'semarang' | 'surabaya' | 'malang' | 'bali' | 'ntt' | 'aceh' | 'medan'
+  | 'jabodetabek' | 'bandung' | 'jogja' | 'semarang' | 'surabaya' | 'malang' | 'bali' | 'ntt' | 'aceh' | 'medan'
   | 'padang' | 'palembang' | 'pekanbaru' | 'lampung' | 'makassar' | 'manado' | 'pontianak' | 'banjarmasin' | 'kaltim'
   | 'ambon' | 'papua'
 
@@ -7,7 +7,7 @@ export interface Region {
   id: RegionId
   /** Name used in the reveal: "Kamu dari {name}." */
   name: string
-  /** Longer label for pickers, e.g. "Bodetabek (Tangerang/Bekasi/Depok/Bogor)" */
+  /** Longer label for pickers, e.g. "Malang Raya (Malang/Batu)" */
   label: string
   /** Relative population weight before flattening. */
   population: number
