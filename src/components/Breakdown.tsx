@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { finalGuess, leaks, stopReason, topRegions } from '../game/engine'
+import { finalGuess, leaks, topRegions } from '../game/engine'
 import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
@@ -16,12 +16,6 @@ import './Breakdown.css'
 /** The verdict picker's way out for players whose home isn't one of the regions. */
 const OTHER = 'lainnya'
 
-const STOP_COPY = {
-  confident: 'Aku stop karena udah cukup yakin.',
-  'low-gain': 'Aku stop karena sisa soalnya nggak bakal banyak ngebantu.',
-  max: 'Aku stop karena jatah soalnya abis.',
-}
-
 interface Props {
   game: GameState
   onReplay: () => void
@@ -37,7 +31,6 @@ export function Breakdown({ game, onReplay }: Props) {
   const guess = finalGuess(game)
   const region = regionOf(guess)
   const confidence = game.posterior[guess]
-  const reason = stopReason(game)
   const asked = game.steps.length
 
   const ranking = topRegions(game.posterior, REGIONS.length)
@@ -73,8 +66,7 @@ export function Breakdown({ game, onReplay }: Props) {
             <Stamp name={region.name} />
           </div>
           <p className="result__why">
-            Yakin <strong>{percent(confidence)}</strong> abis <strong>{asked} soal</strong>.{' '}
-            {reason && STOP_COPY[reason]}
+            Yakin <strong>{percent(confidence)}</strong> abis <strong>{asked} soal</strong>.
           </p>
         </section>
 
