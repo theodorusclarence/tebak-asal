@@ -29,7 +29,7 @@ const OPTIONS: Option[] = [
 interface Props {
   id: string
   /** The region the game guessed, which can't be the answer to "where are you really from". */
-  exclude: RegionId
+  exclude?: RegionId
   value: Pick | ''
   /** `query` is what the player typed: picking "Daerah lain" with a query sends it as their place. */
   onChange: (value: Pick | '', query: string) => void
