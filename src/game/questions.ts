@@ -65,13 +65,28 @@ function skip(spec: Spec = {}, fallback = 0.03): Option {
   return { id: 'skip', label: 'Nggak tau / jarang pake', weights: expand(spec), fallback, neutral: true }
 }
 
-/** What locals of one region answer: the neutral share as written, the rest split by weight. */
+/**
+ * A "none of these" answer for questions whose options only fit some regions. Like `skip`,
+ * `spec` and `fallback` are the share of each region that picks it, so it carries the signal a
+ * shrug used to carry while giving everyone else something real to tap.
+ */
+const FIXED = new WeakSet<Option>()
+function none(label: string, spec: Spec, fallback = 0.03): Option {
+  const option = { id: 'none', label, weights: expand(spec), fallback }
+  FIXED.add(option)
+  return option
+}
+
+/** What locals of one region answer: fixed shares (neutral, `none`) as written, the rest split by weight. */
 function localShares(drafts: Option[], region: RegionId): number[] {
   const raw = drafts.map((draft) => Math.max(0, draft.weights[region] ?? draft.fallback ?? 0))
-  const neutral = Math.min(MAX_NEUTRAL, drafts.reduce((sum, draft, i) => sum + (draft.neutral ? raw[i] : 0), 0))
-  const concrete = drafts.reduce((sum, draft, i) => sum + (draft.neutral ? 0 : raw[i]), 0)
+  const isFixed = (draft: Option) => draft.neutral || FIXED.has(draft)
+  const fixedRaw = drafts.reduce((sum, draft, i) => sum + (isFixed(draft) ? raw[i] : 0), 0)
+  const scale = fixedRaw > MAX_NEUTRAL ? MAX_NEUTRAL / fixedRaw : 1
+  const fixed = fixedRaw * scale
+  const concrete = drafts.reduce((sum, draft, i) => sum + (isFixed(draft) ? 0 : raw[i]), 0)
   if (concrete <= 0) throw new Error(`questions.ts: no concrete weight for ${region}`)
-  return drafts.map((draft, i) => (draft.neutral ? neutral : (raw[i] / concrete) * (1 - neutral)))
+  return drafts.map((draft, i) => (isFixed(draft) ? raw[i] * scale : (raw[i] / concrete) * (1 - fixed)))
 }
 
 function q(id: string, category: CategoryId, text: string, drafts: Option[], hint?: string): Question {
@@ -180,10 +195,11 @@ const KOSAKATA: Question[] = [
     o('ambo-ang', 'Ambo / awak & ang / kau', { padang: 0.7, pekanbaru: 0.4, medan: 0.25 }, 0.003),
     o('tiang-cai', 'Tiang / cang & ragane / cai', { bali: 0.65 }, 0.003),
     o('saya-kita', 'Saya & kita’ (iya, “kita” artinya kamu)', { makassar: 0.7, kaltim: 0.08 }, 0.003),
-    skip({
+    none('Ya tetep sama aja kayak biasa', {
       jabo: 0.93, bandung: 0.93, jawa: 0.93, lampung: 0.9, palembang: 0.85, pontianak: 0.85, medan: 0.7, pekanbaru: 0.55,
       kaltim: 0.55, bali: 0.32, makassar: 0.25, padang: 0.25, banjarmasin: 0.17, manado: 0.12,
     }),
+    skip({}, 0.04),
   ], 'Mode kampung halaman: on.'),
 
   q('panggil', 'kosakata', 'Manggil penjual yang kayaknya lebih tua dikit dari kamu:', [
@@ -541,7 +557,7 @@ const TRANSPORTASI: Question[] = [
     }, 0.008),
     o('sepeda', 'Sepeda / sepeda motor', { jatim: 0.38, jateng: 0.12, banjarmasin: 0.18, bali: 0.07, kaltim: 0.05 }, 0.02),
     skip({}, 0.02),
-  ], 'Lunasnya pas udah pengin ganti yang baru.'),
+  ], 'Lunasnya pas udah pengen ganti yang baru.'),
 
   q('air', 'transportasi', 'Kendaraan air yang akrab sama kamu:', [
     o('none', 'Bebek-bebekan di tempat wisata. Udah, itu doang', {
@@ -681,7 +697,7 @@ const KEBIASAAN: Question[] = [
     skip({}, 0.02),
   ]),
 
-  q('main-sabtu', 'kebiasaan', 'Sabtu ini pengin main yang agak niat. Kamu ngajak temen:', [
+  q('main-sabtu', 'kebiasaan', 'Sabtu ini pengen main yang agak niat. Kamu ngajak temen:', [
     o('jakarta', '“Ke Jakarta yuk”', { bodetabek: 0.42, jakarta: 0.02, bandung: 0.04, lampung: 0.04 }, 0.004),
     o('kota', '“Ke kota yuk”', {
       jakarta: 0.03, bodetabek: 0.08, bandung: 0.12, jogja: 0.25, semarang: 0.25, surabaya: 0.15, malang: 0.25, bali: 0.2, medan: 0.2,
@@ -727,10 +743,11 @@ const JAJANAN: Question[] = [
     o('wal', '“Wal” / “Kawal”', { banjarmasin: 0.6, kaltim: 0.42 }, 0.004),
     o('cappo', '“Cappo’” / “Cika’”', { makassar: 0.6, kaltim: 0.04 }, 0.003),
     o('tamang', '“Tamang” / “Bro, ngana…”', { manado: 0.6 }, 0.004),
-    skip({
+    none('Nggak ada, paling “bro” doang', {
       jabo: 0.95, bandung: 0.95, jawa: 0.95, bali: 0.93, lampung: 0.88, palembang: 0.72, pontianak: 0.78, medan: 0.25, padang: 0.42,
       pekanbaru: 0.55, banjarmasin: 0.35, kaltim: 0.42, makassar: 0.35, manado: 0.35,
     }),
+    skip({}, 0.04),
   ]),
 
   q('bakwan', 'jajanan', 'Gorengan isi kol sama wortel itu, kamu nyebutnya:', [
@@ -759,10 +776,11 @@ const JAJANAN: Question[] = [
     o('geh', '“…geh” (“ayo geh”, “iya geh”)', { lampung: 0.62 }, 0.003),
     o('nian', '“…nian” / “cak mano” / “galo-galo”', { palembang: 0.82, lampung: 0.08 }, 0.003),
     o('jak', '“…jak” (“gitu jak”, “iye ke?”)', { pontianak: 0.72 }, 0.003),
-    skip({
+    none('Nggak ada, paling “sih / dong / deh”', {
       jabo: 0.95, bandung: 0.95, jawa: 0.95, bali: 0.95, sulawesi: 0.93, banjarmasin: 0.92, kaltim: 0.85, medan: 0.15, padang: 0.22,
       pekanbaru: 0.25, lampung: 0.32, palembang: 0.12, pontianak: 0.22,
     }),
+    skip({}, 0.04),
   ]),
 
   q('partikel-timur', 'jajanan', 'Kalimat kamu belum sah kalau belum ada:', [
@@ -771,9 +789,10 @@ const JAJANAN: Question[] = [
     o('pang', '“pang / am / lah” (“kada pang”, “iya am”)', { banjarmasin: 0.7, kaltim: 0.18 }, 0.003),
     o('kah', '“kah / nah / bah” (“iya kah?”, “ini nah”)', { kaltim: 0.42, banjarmasin: 0.14, pontianak: 0.06, makassar: 0.03 }, 0.004),
     o('nok', '“nok / gen / ae” (“sing ken ken nok”)', { bali: 0.6 }, 0.003),
-    skip({
+    none('Nggak ada, paling “sih / dong / deh”', {
       jabo: 0.95, bandung: 0.95, jawa: 0.95, sumatra: 0.94, pontianak: 0.85, makassar: 0.12, manado: 0.14, banjarmasin: 0.12, kaltim: 0.28, bali: 0.36,
     }),
+    skip({}, 0.04),
   ]),
 
   q('jajan-sore', 'jajanan', 'Jajanan sore yang “kamu banget”:', [
