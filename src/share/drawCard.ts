@@ -23,6 +23,7 @@ const INK_SOFT = '#5E554C'
 const CREAM = '#EEE7DA'
 const YELLOW = '#FFD23F'
 const RED = '#C8423A'
+const GREEN = '#2F8A55'
 const DISPLAY = '"Bagel Fat One", sans-serif'
 const BODY = 'Nunito, sans-serif'
 const HAND = 'Caveat, cursive'
@@ -122,7 +123,7 @@ function drawMap(ctx: CanvasRenderingContext2D, data: CardData) {
   ctx.fillRect(x - 10, y - 10, 20, 20)
   ctx.globalCompositeOperation = 'source-over'
 
-  ctx.strokeStyle = RED
+  ctx.strokeStyle = GREEN
   ctx.lineCap = 'round'
   ctx.lineWidth = 5 / scale
   ctx.beginPath()

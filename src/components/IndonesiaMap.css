@@ -89,6 +89,9 @@
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
+.map--locked .map__lasso path {
+  stroke: var(--green);
+}
 .map__lasso .map__lasso-echo {
   stroke-width: 1.2px;
   opacity: 0.55;
@@ -97,7 +100,7 @@
 
 .map__mark path {
   fill: none;
-  stroke: var(--red);
+  stroke: var(--green);
   stroke-width: 3.5px;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
@@ -217,9 +220,12 @@
 .map--night .map__dots circle {
   fill: var(--bg);
 }
-.map--night .map__lasso path,
-.map--night .map__mark path {
+.map--night .map__lasso path {
   stroke: #e5574d;
+}
+.map--night.map--locked .map__lasso path,
+.map--night .map__mark path {
+  stroke: #5cc98a;
 }
 .map--night .map__name {
   font-size: 26px;
