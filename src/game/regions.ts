@@ -17,6 +17,7 @@ export const REGIONS: Region[] = [
   { id: 'semarang', name: 'Semarang', label: 'Semarang & Pantura Jateng (Salatiga/Kendal/Demak/Kudus)', population: 6.2, map: { x: 33.9, y: 29.7 } },
   { id: 'surabaya', name: 'Surabaya', label: 'Surabaya Raya (Sidoarjo/Gresik/Mojokerto/Pasuruan)', population: 9.9, map: { x: 38.9, y: 30.3 } },
   { id: 'kediri', name: 'Kediri', label: 'Kediri & Mataraman Jatim (Tulungagung/Blitar/Madiun/Ponorogo/Nganjuk)', population: 10, map: { x: 36.8, y: 31.3 } },
+  { id: 'tapalkuda', name: 'Tapal Kuda', label: 'Tapal Kuda Jatim (Jember/Banyuwangi/Situbondo/Bondowoso/Probolinggo/Lumajang)', population: 8.4, map: { x: 41.6, y: 32.1 } },
   { id: 'malang', name: 'Malang', label: 'Malang Raya (Malang/Batu)', population: 3.7, map: { x: 38.6, y: 31.8 } },
   { id: 'bali', name: 'Bali', label: 'Bali', population: 4.4, map: { x: 44.1, y: 33.0 } },
   { id: 'ntt', name: 'NTT', label: 'NTT (Kupang & sekitarnya)', population: 5.5, map: { x: 62.3, y: 36.2 } },

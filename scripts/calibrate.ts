@@ -36,6 +36,8 @@ const TYPED: Record<string, RegionId> = {
   cilegon: 'serang', pandeglang: 'serang', lebak: 'serang',
   purbalingga: 'banyumas', tegal: 'banyumas', brebes: 'banyumas', kebumen: 'banyumas', cilacap: 'banyumas',
   banjarnegara: 'banyumas', pemalang: 'banyumas',
+  banyuwangi: 'tapalkuda', jember: 'tapalkuda', situbondo: 'tapalkuda', bondowoso: 'tapalkuda', probolinggo: 'tapalkuda',
+  lumajang: 'tapalkuda',
   grobogan: 'semarang', luwu: 'makassar', prabumulih: 'palembang', banyuasin: 'palembang',
 }
 

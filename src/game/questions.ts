@@ -89,6 +89,8 @@ const BASES: Partial<Record<RegionId, Partial<Record<RegionId, number>>>> = {
   madura: { surabaya: 1 },
   // Mataraman Javanese is closer to Solo's than to Surabaya's: https://id.wikipedia.org/wiki/Bahasa_Jawa_Mataraman
   kediri: { solo: 0.5, surabaya: 0.3, malang: 0.2 },
+  // Pendalungan: Madurese and East Javanese mixed, with Osing in Banyuwangi: https://id.wikipedia.org/wiki/Pendalungan
+  tapalkuda: { madura: 0.4, surabaya: 0.35, malang: 0.25 },
   serang: { bandung: 0.5, jabodetabek: 0.5 },
   jambi: { palembang: 0.7, pekanbaru: 0.3 },
   bengkulu: { palembang: 0.5, padang: 0.5 },
@@ -1151,6 +1153,24 @@ const KEBIASAAN: Question[] = [
     // Tulungagung's warkop culture: https://www.detik.com/jatim/budaya/d-8213473/cethe-tulungagung-kopi-rokok-dan-seni
     o('cethe', 'Kopi cethe / kopi ijo', { kediri: 0.4, malang: 0.02, surabaya: 0.02, solo: 0.01 }, 0.002),
   ]),
+
+  // Splits East Java once it is in play; everyone else takes `none`.
+  // Sources: https://id.wikipedia.org/wiki/Pendalungan , https://id.wikipedia.org/wiki/Bahasa_Osing
+  q('bahasa-jatim', 'kebiasaan', 'Ngobrol sama tetangga sebelah rumah, yang keluar:', [
+    o('suroboyoan', 'Jawa ngoko ala Suroboyo/Malang: “koen”, “rek”', {
+      surabaya: 0.85, malang: 0.8, kediri: 0.2, tapalkuda: 0.3, madura: 0.08,
+    }, 0.002),
+    o('kowe', 'Jawa “kowe” ala Solo-Jogja', {
+      kediri: 0.75, solo: 0.9, jogja: 0.9, semarang: 0.85, banyumas: 0.2, cirebon: 0.1, surabaya: 0.05, malang: 0.08,
+    }, 0.004),
+    o('madura', 'Bahasa Madura', { madura: 0.85, tapalkuda: 0.3, surabaya: 0.04 }, 0.001),
+    o('jawa-madura', 'Jawa campur Madura, tergantung tetangganya', { tapalkuda: 0.5, madura: 0.08, surabaya: 0.06, malang: 0.04 }, 0.001),
+    o('osing', 'Osing: “isun”, “riko”, “sing”', { tapalkuda: 0.15 }, 0.0005),
+    none('Bahasa Indonesia / bahasa daerah lain', {
+      surabaya: 0.1, malang: 0.12, kediri: 0.1, tapalkuda: 0.08, madura: 0.1, solo: 0.12, jogja: 0.12, semarang: 0.15, banyumas: 0.5,
+      cirebon: 0.6,
+    }, 0.95),
+  ]),
 ]
 
 /** "Jajanan" doubles as the tie-breaker category: local words that split look-alike regions. */
@@ -1361,6 +1381,21 @@ const JAJANAN: Question[] = [
     o('kembalian', 'Kembalian', { lampung: 0.5, jawa: 0.68 }, 0.95),
     o('susuk', 'Susuk', { lampung: 0.47, jawa: 0.3, jabodetabek: 0.04, palembang: 0.05, bengkulu: 0.06, jambi: 0.04, pekanbaru: 0.02 }, 0.01),
     skip({}, 0.03),
+  ]),
+
+  // Splits East Java once it is in play; everyone else takes `none`.
+  // Sources: https://id.wikipedia.org/wiki/Almond_crispy , https://id.wikipedia.org/wiki/Bandeng_asap ,
+  // https://id.wikipedia.org/wiki/Keripik_tempe , https://id.wikipedia.org/wiki/Tahu_takwa , https://id.wikipedia.org/wiki/Brem ,
+  // https://www.detik.com/jatim/wisata/d-6357524/8-oleh-oleh-khas-bondowoso-salah-satunya-nasi-mamong ,
+  // https://id.wikipedia.org/wiki/Suwar-suwir , https://kikomunal-indonesia.dgip.go.id/home/explore/origin/31526 ,
+  // https://madura.tribunnews.com/travel/230335/3-kuliner-khas-pamekasan-yang-menyimpan-cerita-tradisi-dari-kerupuk-tette-hingga-lopes
+  q('oleh-oleh-jatim', 'jajanan', 'Temen dari luar kota minta dibawain oleh-oleh khas tempat kamu. Kamu beliin:', [
+    o('almond', 'Almond crispy / bandeng asap / kerupuk udang', { surabaya: 0.7, madura: 0.05, tapalkuda: 0.03, malang: 0.03, kediri: 0.02 }, 0.002),
+    o('keripik-tempe', 'Keripik tempe / keripik apel / strudel', { malang: 0.8, surabaya: 0.05, kediri: 0.04, tapalkuda: 0.03 }, 0.003),
+    o('tahu-kuning', 'Tahu kuning / gethuk pisang / brem / sambel pecel', { kediri: 0.8, surabaya: 0.03, malang: 0.03, solo: 0.02 }, 0.002),
+    o('tape', 'Tape / prol tape / suwar-suwir / bagiak', { tapalkuda: 0.8, madura: 0.03, surabaya: 0.03, malang: 0.03 }, 0.001),
+    o('tette', 'Kerupuk tette / jamu Madura', { madura: 0.7, tapalkuda: 0.1, surabaya: 0.03 }, 0.001),
+    none('Yang lain / nggak ada yang khas', { surabaya: 0.25, malang: 0.15, kediri: 0.25, tapalkuda: 0.2, madura: 0.3 }, 0.95),
   ]),
 ]
 
