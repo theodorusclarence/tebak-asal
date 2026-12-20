@@ -26,7 +26,7 @@ const NEXT: Record<Stage, { stage: Stage; after: number } | null> = {
 }
 
 /** How long the result stays before the button taps itself and opens the details. */
-const AUTO_CONTINUE_MS = 3000
+const AUTO_CONTINUE_MS = 1500
 
 interface Props {
   game: GameState
