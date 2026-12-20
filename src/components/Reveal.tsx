@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { finalGuess } from '../game/engine'
 import type { GameState } from '../game/types'
-import { percent, regionOf } from '../lib/copy'
+import { regionOf } from '../lib/copy'
 import { usePrefersReducedMotion } from '../lib/hooks'
 import { ArrowIcon } from './icons'
 import { IndonesiaMap } from './IndonesiaMap'
@@ -114,9 +114,6 @@ export function Reveal({ game, onContinue }: Props) {
                 <span>No. {String(game.steps.length).padStart(3, '0')}</span>
               </div>
               <Stamp name={region.name} slam={!reduced} />
-              <p className="reveal__slip-foot">
-                yakin {percent(game.posterior[guess])} · {game.steps.length} soal
-              </p>
             </div>
           )}
         </div>
