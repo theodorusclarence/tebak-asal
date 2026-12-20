@@ -1,0 +1,93 @@
+import { useRef, useState } from 'react'
+import { Breakdown } from './components/Breakdown'
+import { DebugDrawer } from './components/DebugDrawer'
+import { QuestionScreen } from './components/QuestionScreen'
+import { Reveal } from './components/Reveal'
+import { StartScreen } from './components/StartScreen'
+import { answer, createGame, nextQuestion } from './game/engine'
+import type { GameState, Question } from './game/types'
+
+type Phase = 'start' | 'play' | 'reveal' | 'result'
+
+const DEBUG = new URLSearchParams(window.location.search).get('debug') === '1'
+
+export default function App() {
+  const [phase, setPhase] = useState<Phase>('start')
+  const [game, setGame] = useState<GameState>(createGame)
+  const [question, setQuestion] = useState<Question | null>(null)
+  const [number, setNumber] = useState(1)
+  // Chosen the moment an answer lands, shown once the answered card has animated away.
+  const upNext = useRef<Question | null>(null)
+
+  const start = () => {
+    const fresh = createGame()
+    const first = nextQuestion(fresh)
+    setGame(fresh)
+    setQuestion(first)
+    setNumber(1)
+    setPhase(first ? 'play' : 'reveal')
+    window.scrollTo({ top: 0 })
+  }
+
+  const handleAnswer = (optionId: string) => {
+    if (!question) return
+    const next = answer(game, question.id, optionId)
+    setGame(next)
+    upNext.current = nextQuestion(next)
+  }
+
+  const advance = () => {
+    if (upNext.current) {
+      setQuestion(upNext.current)
+      setNumber((n) => n + 1)
+    } else {
+      setPhase('reveal')
+    }
+  }
+
+  const toResult = () => {
+    setPhase('result')
+    window.scrollTo({ top: 0 })
+  }
+
+  return (
+    <>
+      <InkFilters />
+
+      {phase === 'start' && <StartScreen prior={game.prior} onStart={start} />}
+
+      {(phase === 'play' || phase === 'reveal') && question && (
+        <QuestionScreen
+          game={game}
+          question={question}
+          number={number}
+          onAnswer={handleAnswer}
+          onAdvance={advance}
+          onRestart={() => setPhase('start')}
+          inert={phase === 'reveal'}
+        />
+      )}
+
+      {phase === 'reveal' && <Reveal game={game} onContinue={toResult} />}
+
+      {phase === 'result' && <Breakdown game={game} onReplay={start} />}
+
+      {DEBUG && <DebugDrawer game={game} />}
+    </>
+  )
+}
+
+/** Shared SVG filter that roughens anything stamped in red ink. */
+function InkFilters() {
+  return (
+    <svg className="defs" aria-hidden="true">
+      <filter id="stamp-ink" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="warp" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" result="wobbly" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="11" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.75" result="worn" />
+        <feComposite in="wobbly" in2="worn" operator="in" />
+      </filter>
+    </svg>
+  )
+}

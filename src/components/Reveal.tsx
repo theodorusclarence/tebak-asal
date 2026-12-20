@@ -1,0 +1,127 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { finalGuess } from '../game/engine'
+import type { GameState } from '../game/types'
+import { percent, regionOf } from '../lib/copy'
+import { usePrefersReducedMotion } from '../lib/hooks'
+import { ArrowIcon } from './icons'
+import { IndonesiaMap } from './IndonesiaMap'
+import { Stamp } from './Stamp'
+import './Reveal.css'
+
+/**
+ * dim   → the lights go down
+ * think → suspense: the lasso is still wide
+ * lock  → the lasso collapses onto one point
+ * stamp → the slip slides up and the stamp slams onto it
+ * done  → the way onward appears
+ */
+type Stage = 'dim' | 'think' | 'lock' | 'stamp' | 'done'
+
+const NEXT: Record<Stage, { stage: Stage; after: number } | null> = {
+  dim: { stage: 'think', after: 600 },
+  think: { stage: 'lock', after: 1900 },
+  lock: { stage: 'stamp', after: 1500 },
+  stamp: { stage: 'done', after: 1300 },
+  done: null,
+}
+
+interface Props {
+  game: GameState
+  onContinue: () => void
+}
+
+export function Reveal({ game, onContinue }: Props) {
+  const reduced = usePrefersReducedMotion()
+  const guess = useMemo(() => finalGuess(game), [game])
+  const region = regionOf(guess)
+  const [stage, setStage] = useState<Stage>(reduced ? 'done' : 'dim')
+  const button = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const next = NEXT[stage]
+    if (!next) return
+    const timer = window.setTimeout(() => setStage(next.stage), next.after)
+    return () => clearTimeout(timer)
+  }, [stage])
+
+  useEffect(() => {
+    if (stage === 'done') button.current?.focus({ preventScroll: true })
+  }, [stage])
+
+  const locked = stage !== 'dim' && stage !== 'think'
+  const stamped = stage === 'stamp' || stage === 'done'
+  // Impatient players can tap through the suspense.
+  const skip = () => {
+    if (!stamped) setStage('stamp')
+  }
+
+  return (
+    <div
+      className={`reveal reveal--${stage}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Hasil tebakan"
+      onClick={skip}
+    >
+      <div className="reveal__inner">
+        <div className="reveal__stage">
+          <p className="reveal__line hand" aria-hidden={stamped}>
+            {!locked && (
+              <>
+                Sebentar, kurangkai dulu
+                <span className="reveal__dots">
+                  <i>.</i>
+                  <i>.</i>
+                  <i>.</i>
+                </span>
+              </>
+            )}
+            {locked && !stamped && 'Oke. Ketemu.'}
+          </p>
+
+          <div className="reveal__map">
+            {/* While it "thinks" the net is thrown wide again, so the collapse onto one point always reads. */}
+            <IndonesiaMap
+              posterior={locked ? game.posterior : game.prior}
+              tone="night"
+              lockOn={locked ? guess : undefined}
+              showName={stamped}
+            />
+          </div>
+        </div>
+
+        <div className="reveal__result" aria-live="assertive">
+          {stamped && (
+            <div className="reveal__slip paper">
+              <span className="tape tape--strip reveal__slip-tape" aria-hidden="true" />
+              <div className="reveal__slip-head">
+                <span>Hasil tebakan</span>
+                <span>No. {String(game.steps.length).padStart(3, '0')}</span>
+              </div>
+              <Stamp name={region.name} slam={!reduced} />
+              <p className="reveal__slip-foot">
+                yakin {percent(game.posterior[guess])} · {game.steps.length} pertanyaan
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div className="reveal__next">
+          {stage === 'done' && (
+            <button
+              ref={button}
+              className="btn btn--primary btn--block"
+              onClick={(e) => {
+                e.stopPropagation()
+                onContinue()
+              }}
+            >
+              Lihat bocorannya
+              <ArrowIcon size={22} />
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

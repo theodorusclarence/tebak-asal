@@ -1,0 +1,250 @@
+.map {
+  --map-move: 0.75s;
+  position: relative;
+  border-radius: 4px;
+}
+
+.map--paper {
+  background: var(--map-paper);
+  box-shadow: var(--shadow-paper);
+}
+
+.map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.map__tape {
+  z-index: 1;
+  top: -14px;
+  width: 72px;
+  height: 24px;
+}
+.map__tape--a {
+  left: -34px;
+  transform: rotate(-40deg);
+}
+.map__tape--b {
+  right: -34px;
+  transform: rotate(36deg);
+}
+
+.map__gridline {
+  fill: none;
+  stroke: rgb(34 29 25 / 0.07);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map__sea path,
+.map__sea circle {
+  fill: none;
+  stroke: rgb(34 29 25 / 0.28);
+  stroke-width: 1.2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.map__north {
+  fill: rgb(34 29 25 / 0.4);
+  font-family: var(--font-body);
+  font-size: 2.2px;
+  font-weight: 900;
+  text-anchor: middle;
+}
+
+.map__land path {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Highlighter: multiplies onto the paper so the coastlines stay readable through it. */
+.map__heat {
+  mix-blend-mode: multiply;
+}
+.map__heat circle {
+  transition:
+    transform var(--map-move) var(--ease-out),
+    opacity var(--map-move) var(--ease-out);
+}
+
+.map__dots circle {
+  fill: var(--ink);
+  transition: opacity var(--map-move) var(--ease-out);
+}
+
+.map__lasso {
+  transition: transform var(--map-move) var(--ease-out);
+}
+.map__lasso path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.map__lasso .map__lasso-echo {
+  stroke-width: 1.2px;
+  opacity: 0.55;
+  transform: rotate(14deg) scale(1.06, 1.09);
+}
+
+.map__mark path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.map__mark {
+  animation: mark-in 0.3s 0.5s var(--ease-out) both;
+}
+@keyframes mark-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.map__name {
+  position: absolute;
+  z-index: 2;
+  padding: 0 8px 1px;
+  background: var(--hl);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  --dx: 14px;
+  --dy: 6px;
+  transform: translate(var(--dx), var(--dy)) rotate(-3deg);
+  animation: name-in 0.4s 0.2s var(--ease-out) both;
+}
+.map__name--left {
+  --dx: calc(-100% - 14px);
+}
+.map__name--center {
+  --dx: -50%;
+  --dy: 16px;
+}
+.map__name--up {
+  --dy: calc(-100% - 8px);
+}
+.map__name--center.map__name--up {
+  --dy: calc(-100% - 16px);
+}
+@keyframes name-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.map__note {
+  position: absolute;
+  left: 3.5%;
+  bottom: 1%;
+  color: var(--ink-soft);
+  font-size: 19px;
+  transform: rotate(-2deg);
+  transform-origin: left bottom;
+  animation: rise-in 0.35s var(--ease-out) both;
+}
+
+/* ── Start screen: the lasso wanders, still looking ──────────────────── */
+
+.map--scanning .map__lasso {
+  animation: lasso-scan 16s ease-in-out infinite;
+}
+.map--scanning .map__heat circle {
+  animation: heat-pulse 4.2s ease-in-out infinite;
+}
+@keyframes lasso-scan {
+  0%,
+  100% {
+    transform: translate(13px, 14px) rotate(48deg) scale(10, 5);
+  }
+  22% {
+    transform: translate(33px, 30px) rotate(6deg) scale(10, 3.6);
+  }
+  45% {
+    transform: translate(41px, 15px) rotate(-10deg) scale(8.5, 7.5);
+  }
+  68% {
+    transform: translate(57px, 19px) rotate(80deg) scale(9, 6);
+  }
+  84% {
+    transform: translate(30px, 20px) rotate(20deg) scale(15, 9);
+  }
+}
+@keyframes heat-pulse {
+  50% {
+    opacity: 0.12;
+  }
+}
+
+/* ── Reveal: the same map, lights off ────────────────────────────────── */
+
+.map--night {
+  --map-move: 1.1s;
+}
+.map--night .map__gridline {
+  stroke: rgb(238 231 218 / 0.06);
+}
+.map--night .map__sea path,
+.map--night .map__sea circle {
+  stroke: rgb(238 231 218 / 0.22);
+}
+.map--night .map__north {
+  fill: rgb(238 231 218 / 0.35);
+}
+.map--night .map__land path {
+  fill: rgb(238 231 218 / 0.1);
+  stroke: rgb(238 231 218 / 0.8);
+}
+.map--night .map__heat {
+  mix-blend-mode: normal;
+  opacity: 0.8;
+}
+.map--night .map__dots circle {
+  fill: var(--bg);
+}
+.map--night .map__lasso path,
+.map--night .map__mark path {
+  stroke: #e5574d;
+}
+.map--night .map__name {
+  font-size: 26px;
+}
+
+@media (min-width: 900px) {
+  .map__lasso path {
+    stroke-width: 3px;
+  }
+  .map__land path {
+    stroke-width: 2px;
+  }
+  .map__note {
+    font-size: 26px;
+  }
+  .map__name {
+    font-size: 28px;
+  }
+  .map__tape {
+    width: 112px;
+    height: 32px;
+    top: -18px;
+  }
+  .map__tape--a {
+    left: -54px;
+  }
+  .map__tape--b {
+    right: -54px;
+  }
+}

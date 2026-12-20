@@ -1,0 +1,78 @@
+.conf {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.conf__meter {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.conf__label {
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.conf__track {
+  position: relative;
+  display: block;
+  height: 18px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: var(--paper);
+}
+
+/* Coloured in with a marker: slanted strokes, not a flat fill. */
+.conf__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 6px;
+  background: repeating-linear-gradient(-58deg, var(--hl) 0 5px, #f6c42d 5px 6.5px);
+  transition: width 0.6s var(--ease-out);
+}
+
+.conf__goal {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--red);
+}
+
+/* Only where there is room under the bar; on a phone the question's tape tag sits there. */
+.conf__goal-label {
+  display: none;
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 50%;
+  color: var(--red);
+  font-size: 15px;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+@media (min-width: 900px) {
+  .conf__goal-label {
+    display: block;
+  }
+}
+
+.conf__pct {
+  min-width: 2.6em;
+  font-size: 27px;
+  line-height: 0.8;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

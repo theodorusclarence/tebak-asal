@@ -1,0 +1,128 @@
+.chart {
+  margin: 0;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart__axis {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.chart__grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+}
+.chart__tick {
+  fill: var(--ink-soft);
+  font-size: 9.5px;
+  font-weight: 800;
+}
+.chart__axis-label {
+  fill: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chart__goal {
+  stroke: var(--red);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+}
+.chart__tick--goal {
+  fill: var(--red);
+}
+
+/* Highlighter first, then the pen on top of it. */
+.chart__marker {
+  fill: none;
+  stroke: var(--hl);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart__dot {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+.chart__dot--guess,
+.chart__dot--start {
+  fill: var(--ink);
+}
+.chart__ring {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.2;
+}
+.chart__final {
+  fill: var(--red);
+  font-size: 17px;
+  /* A paper-coloured halo keeps the number readable where it crosses a line. */
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.chart__caption {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+.chart__caption strong {
+  color: var(--ink);
+  font-weight: 900;
+}
+.chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.chart__key {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 2.2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.chart__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.chart__key--guess {
+  background: var(--ink);
+}
+.chart__key--goal {
+  width: 18px;
+  height: 0;
+  border: 0;
+  border-top: 2.2px dashed var(--red);
+  border-radius: 0;
+  background: none;
+}

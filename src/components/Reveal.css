@@ -1,0 +1,182 @@
+.reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px var(--page-pad);
+  background: rgb(27 23 20);
+  color: var(--bg);
+  animation: reveal-dim 0.6s ease-out both;
+}
+@keyframes reveal-dim {
+  from {
+    background: rgb(27 23 20 / 0);
+  }
+}
+
+.reveal__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+}
+/* The whole room jolts when the stamp lands. */
+.reveal--stamp .reveal__inner {
+  animation: reveal-jolt 0.32s 0.6s both;
+}
+@keyframes reveal-jolt {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translate(-5px, 7px) rotate(-0.6deg);
+  }
+  45% {
+    transform: translate(4px, -4px) rotate(0.4deg);
+  }
+  70% {
+    transform: translate(-2px, 2px);
+  }
+}
+
+/* Until the slip arrives, the map holds the middle of the room; then it makes way. */
+.reveal__stage {
+  width: 100%;
+  transform: translateY(170px);
+  transition: transform 0.5s var(--ease-out);
+}
+.reveal--stamp .reveal__stage,
+.reveal--done .reveal__stage {
+  transform: none;
+}
+
+.reveal__line {
+  min-height: 1.2em;
+  font-size: 30px;
+  text-align: center;
+  animation: rise-in 0.5s 0.3s var(--ease-out) both;
+}
+.reveal__dots i {
+  font-style: normal;
+  animation: reveal-dot 1s infinite both;
+}
+.reveal__dots i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.reveal__dots i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+@keyframes reveal-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+.reveal__map {
+  width: 100%;
+  margin-top: 18px;
+  animation: rise-in 0.6s 0.2s var(--ease-out) both;
+}
+/* While it thinks, the lasso can't sit still. */
+.reveal--dim .reveal__map .map__lasso path,
+.reveal--think .reveal__map .map__lasso path {
+  animation: reveal-fidget 0.9s ease-in-out infinite alternate;
+}
+@keyframes reveal-fidget {
+  from {
+    transform: rotate(-9deg) scale(0.96);
+  }
+  to {
+    transform: rotate(9deg) scale(1.05);
+  }
+}
+
+.reveal__result {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 270px;
+  margin-top: 26px;
+}
+
+.reveal__slip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 22px 18px 16px;
+  color: var(--ink);
+  transform: rotate(1.4deg);
+  animation: slip-in 0.42s var(--ease-out) both;
+}
+@keyframes slip-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(4deg);
+  }
+}
+.reveal__slip-tape {
+  top: -12px;
+  left: 50%;
+  margin-left: -42px;
+  transform: rotate(-3deg);
+}
+.reveal__slip-head {
+  display: flex;
+  justify-content: space-between;
+  align-self: stretch;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--line);
+  margin-bottom: 26px;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.reveal__slip-foot {
+  margin-top: 24px;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  font-weight: 800;
+  animation: rise-in 0.4s 0.9s var(--ease-out) both;
+}
+
+.reveal__next {
+  width: 100%;
+  min-height: 62px;
+  margin-top: 26px;
+}
+.reveal__next .btn {
+  border-color: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 4px 0 rgb(238 231 218 / 0.35);
+  animation: rise-in 0.4s var(--ease-out) both;
+}
+.reveal__next .btn:focus-visible {
+  outline-color: var(--bg);
+}
+
+@media (min-width: 900px) {
+  .reveal__inner {
+    max-width: 620px;
+  }
+  .reveal__line {
+    font-size: 38px;
+  }
+  .reveal__slip,
+  .reveal__next {
+    max-width: 440px;
+  }
+}

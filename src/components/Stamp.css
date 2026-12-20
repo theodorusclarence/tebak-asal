@@ -1,0 +1,66 @@
+/* The stamp sizes itself from the paper it lands on, not from the viewport. */
+.stamp-box {
+  container-type: inline-size;
+  width: 100%;
+  text-align: center;
+}
+
+.stamp {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 5px;
+  border: 5px solid var(--red);
+  border-radius: 16px;
+  color: var(--red);
+  text-align: center;
+  transform: rotate(-6deg);
+  /* Rough edges and worn patches, then pressed into the paper. */
+  filter: url(#stamp-ink);
+  mix-blend-mode: multiply;
+}
+
+.stamp__frame {
+  display: block;
+  padding: 10px clamp(16px, 6cqi, 30px) 16px;
+  border: 2px solid var(--red);
+  border-radius: 9px;
+}
+
+.stamp__lead {
+  display: block;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.stamp__name {
+  display: block;
+  font-size: calc(min(17cqi, 84px) * var(--fit, 1));
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.stamp--slam {
+  animation: stamp-slam 0.46s 0.32s both;
+}
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(3.4);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.35);
+  }
+  62% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(0.93);
+    animation-timing-function: ease-out;
+  }
+  82% {
+    transform: rotate(-6deg) scale(1.03);
+  }
+  100% {
+    transform: rotate(-6deg) scale(1);
+  }
+}
