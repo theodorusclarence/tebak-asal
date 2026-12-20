@@ -5,7 +5,7 @@ import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
 import { trackMadeByClick, trackVerdict } from '../lib/analytics'
-import { CATEGORY, count, OTHER, percent, regionName, regionOf, revealedOf } from '../lib/copy'
+import { CATEGORY, cheerOf, count, OTHER, percent, regionName, regionOf, revealedOf } from '../lib/copy'
 import { useGuessStats, useWideLayout } from '../lib/hooks'
 import { ConfidenceChart } from './ConfidenceChart'
 import { CategoryIcon, CheckIcon, CrossIcon, DropIcon, RestartIcon } from './icons'
@@ -118,7 +118,7 @@ export function Breakdown({ game, onReplay }: Props) {
             <div className="verdict__answer">
               <p>
                 <span className="hand verdict__shout">Hehe, ketebak.</span>
-                Logat sama selera kamu emang nggak bisa bohong.
+                {cheerOf(game)}
               </p>
               <button className="link-btn" onClick={() => setVerdict(null)}>
                 Ganti jawaban
