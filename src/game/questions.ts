@@ -404,7 +404,7 @@ const MAKANAN: Question[] = [
 ]
 
 const TRANSPORTASI: Question[] = [
-  q('angkot', 'transportasi', 'Mobil kecil yang ngetem seenak jidat terus ngerem mendadak di depan kamu itu, namanya:', [
+  q('angkot', 'transportasi', 'Mobil kecil yang suka ngetem nungguin penumpang penuh itu, kamu nyebutnya:', [
     o('angkot', 'Angkot', {
       jakarta: 0.8, bodetabek: 0.93, bandung: 0.95, lampung: 0.92, medan: 0.82, padang: 0.9, palembang: 0.8, semarang: 0.78, jogja: 0.5,
       malang: 0.35, surabaya: 0.18, bali: 0.2, pekanbaru: 0.15, pontianak: 0.1, makassar: 0.06, manado: 0.06, banjarmasin: 0.35, kaltim: 0.55,
@@ -414,7 +414,7 @@ const TRANSPORTASI: Question[] = [
     o('oplet', 'Oplet', { pekanbaru: 0.78, pontianak: 0.8, padang: 0.03, medan: 0.02 }, 0.004),
     o('pete', 'Pete-pete', { makassar: 0.9 }, 0.003),
     skip({ jogja: 0.4, banjarmasin: 0.55, kaltim: 0.4, bali: 0.25, semarang: 0.12 }, 0.04),
-  ], 'Lampu sein kiri, beloknya ke kanan.'),
+  ], 'Yang sopirnya hafal semua pelanggannya.'),
 
   q('taksi', 'transportasi', 'Ada yang bilang “naik taksi aja yuk”. Yang kamu bayangin:', [
     o('argo', 'Sedan pakai argo. Mata nempel ke angkanya', {
@@ -664,29 +664,6 @@ const KEBIASAAN: Question[] = [
     }, 0.01),
     skip(),
   ], 'Patokannya tetep “warung yang dulu, sekarang udah tutup”.'),
-
-  q('stereotip', 'kebiasaan', 'Komentar yang paling sering kamu terima dari orang yang baru kenal:', [
-    o('ngegas', '“Biasa aja kali ngomongnya, kok ngegas?”', {
-      medan: 0.65, makassar: 0.55, surabaya: 0.5, manado: 0.3, palembang: 0.4, lampung: 0.25, malang: 0.25, pekanbaru: 0.15, pontianak: 0.12,
-      kaltim: 0.2, banjarmasin: 0.08, padang: 0.15, jabo: 0.12, bali: 0.08, bandung: 0.03, jogja: 0.02, semarang: 0.08,
-    }),
-    o('halus', '“Halus banget, emang bisa marah?”', {
-      jogja: 0.7, bandung: 0.55, semarang: 0.5, banjarmasin: 0.3, bali: 0.25, malang: 0.2, pontianak: 0.1,
-    }, 0.04),
-    o('jauh', '“Rumahmu jauh amat, itu masih Bumi?”', {
-      bodetabek: 0.6, kaltim: 0.25, lampung: 0.2, pontianak: 0.15, banjarmasin: 0.12, pekanbaru: 0.12, manado: 0.1,
-    }, 0.03),
-    o('liburan', '“Enak ya, tiap hari liburan”', {
-      bali: 0.6, malang: 0.15, jogja: 0.12, bandung: 0.12, manado: 0.15, padang: 0.08, lampung: 0.05,
-    }, 0.02),
-    o('jaksel', '“Jaksel banget sih, dikit-dikit ‘which is’”', {
-      jakarta: 0.6, bodetabek: 0.15, bandung: 0.05, surabaya: 0.08,
-    }, 0.02),
-    skip({
-      padang: 0.45, palembang: 0.4, pekanbaru: 0.5, pontianak: 0.5, kaltim: 0.35, manado: 0.35, medan: 0.2, makassar: 0.25,
-      lampung: 0.4, banjarmasin: 0.4, jakarta: 0.15,
-    }, 0.12),
-  ], 'Padahal belum ngapa-ngapain.'),
 
   q('bahasa-rumah', 'kebiasaan', 'Bahasa yang kepake di rumah:', [
     o('indo', 'Indonesia doang (plus Inggris dikit, biar keren)', {
