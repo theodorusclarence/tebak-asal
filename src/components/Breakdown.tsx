@@ -272,8 +272,8 @@ export function Breakdown({ game, onReplay }: Props) {
         </button>
 
         <a
-          className="result__credit hand"
-          href="https://theodorusclarence.com/?utm_source=tebak-asal&utm_medium=referral&utm_campaign=made-by"
+          className="result__credit"
+          href="https://theodorusclarence.com/splash?utm_source=tebak-asal&utm_medium=referral&utm_campaign=made-by"
           target="_blank"
           rel="noopener"
           onClick={trackMadeByClick}

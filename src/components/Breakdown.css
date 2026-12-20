@@ -260,7 +260,8 @@
   margin-top: -32px;
   padding: 0 8px;
   color: var(--ink-soft);
-  font-size: 22px;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
