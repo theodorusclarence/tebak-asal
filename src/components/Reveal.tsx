@@ -25,6 +25,9 @@ const NEXT: Record<Stage, { stage: Stage; after: number } | null> = {
   done: null,
 }
 
+/** How long the result stays before the button taps itself and opens the details. */
+const AUTO_CONTINUE_MS = 5000
+
 interface Props {
   game: GameState
   onContinue: () => void
@@ -47,6 +50,18 @@ export function Reveal({ game, onContinue }: Props) {
   useEffect(() => {
     if (stage === 'done') button.current?.focus({ preventScroll: true })
   }, [stage])
+
+  // The countdown ring on the button fills, then the button taps itself.
+  // Reduced motion gets no ring and no timer: the player taps when ready.
+  const continueRef = useRef(onContinue)
+  useEffect(() => {
+    continueRef.current = onContinue
+  })
+  useEffect(() => {
+    if (stage !== 'done' || reduced) return
+    const timer = window.setTimeout(() => continueRef.current(), AUTO_CONTINUE_MS)
+    return () => clearTimeout(timer)
+  }, [stage, reduced])
 
   const locked = stage !== 'dim' && stage !== 'think'
   const stamped = stage === 'stamp' || stage === 'done'
@@ -116,8 +131,16 @@ export function Reveal({ game, onContinue }: Props) {
                 onContinue()
               }}
             >
-              Liat bocorannya
-              <ArrowIcon size={22} />
+              Liat detail
+              <span className="reveal__timer" aria-hidden="true">
+                {!reduced && (
+                  <svg className="reveal__ring" viewBox="0 0 36 36">
+                    <circle className="reveal__ring-track" cx="18" cy="18" r="16" />
+                    <circle cx="18" cy="18" r="16" pathLength="1" style={{ animationDuration: `${AUTO_CONTINUE_MS}ms` }} />
+                  </svg>
+                )}
+                <ArrowIcon size={18} />
+              </span>
             </button>
           )}
         </div>

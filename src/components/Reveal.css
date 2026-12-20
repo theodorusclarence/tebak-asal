@@ -180,3 +180,38 @@
     max-width: 440px;
   }
 }
+
+/* Countdown around the arrow: fills once, then the button taps itself. */
+.reveal__timer {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.reveal__ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.reveal__ring circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: reveal-timer linear forwards;
+}
+.reveal__ring .reveal__ring-track {
+  stroke: rgb(34 29 25 / 0.18);
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+@keyframes reveal-timer {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
