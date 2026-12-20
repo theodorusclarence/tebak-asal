@@ -71,9 +71,15 @@ body {
     var(--bg);
 }
 
-/* Tape and tilted paper may poke past the page edge; never let that scroll sideways. */
+/* Tape and tilted paper may poke past the page edge; never let that scroll sideways.
+   iOS before 16 (in-app browsers included) skips clip, so it gets hidden instead. */
 #root {
   overflow-x: clip;
+}
+@supports not (overflow-x: clip) {
+  #root {
+    overflow-x: hidden;
+  }
 }
 
 h1,
