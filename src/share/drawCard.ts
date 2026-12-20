@@ -1,8 +1,8 @@
 import { ISLANDS_PATH, MAP_H, MAP_W, PIN_PATH } from '../map/islands'
 
-/** Portrait 9:16, the size Instagram Stories wants. Key content stays out of the top and bottom 250px. */
+/** Portrait 4:5, the tallest image Instagram and Threads show uncropped in the feed. */
 export const CARD_W = 1080
-export const CARD_H = 1920
+export const CARD_H = 1350
 
 export interface CardData {
   /** The guessed region's name, as in "Kamu dari {name}." */
@@ -67,13 +67,17 @@ function highlight(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.restore()
 }
 
-function drawMap(ctx: CanvasRenderingContext2D, data: CardData) {
-  const scale = 9.2
+const MAP_SCALE = 8.8
+/** The map's paper, border included. */
+const MAP_BOX = MAP_H * MAP_SCALE + 28
+
+function drawMap(ctx: CanvasRenderingContext2D, data: CardData, centerY: number) {
+  const scale = MAP_SCALE
   const w = MAP_W * scale
   const h = MAP_H * scale
 
   ctx.save()
-  ctx.translate(CARD_W / 2, 800)
+  ctx.translate(CARD_W / 2, centerY)
   ctx.rotate((-1.5 * Math.PI) / 180)
 
   ctx.save()
@@ -157,13 +161,11 @@ function drawMap(ctx: CanvasRenderingContext2D, data: CardData) {
   ctx.restore()
 }
 
-const STAMP_TOP = 1015
+/** Drawn a little smaller than it is inked, so it sits as wide as the map. */
+const STAMP_SCALE = 0.88
 
-/**
- * The stamp is inked on its own layer so it can be worn down, then multiplied onto the card.
- * Returns the y of its bottom edge so the lines after it can follow.
- */
-function drawStamp(ctx: CanvasRenderingContext2D, name: string): number {
+/** The stamp is inked on its own layer so it can be worn down, then multiplied onto the card. */
+function inkStamp(name: string): HTMLCanvasElement {
   const w = 940
   const layer = document.createElement('canvas')
   const s = layer.getContext('2d')!
@@ -226,13 +228,7 @@ function drawStamp(ctx: CanvasRenderingContext2D, name: string): number {
     s.fill()
   }
 
-  ctx.save()
-  ctx.translate(CARD_W / 2, STAMP_TOP + h / 2)
-  ctx.rotate((-6 * Math.PI) / 180)
-  ctx.globalCompositeOperation = 'multiply'
-  ctx.drawImage(layer, -w / 2, -h / 2)
-  ctx.restore()
-  return STAMP_TOP + h
+  return layer
 }
 
 export async function drawCard(canvas: HTMLCanvasElement, data: CardData): Promise<void> {
@@ -255,9 +251,16 @@ export async function drawCard(canvas: HTMLCanvasElement, data: CardData): Promi
   ctx.fillStyle = 'rgba(34, 29, 25, 0.045)'
   for (let i = 0; i < 16000; i++) ctx.fillRect(random() * CARD_W, random() * CARD_H, 1.5 + random() * 1.5, 1.5)
 
+  // The block is stacked from its parts' heights and centred, since the stamp and the verdict
+  // line come and go with the result.
+  const stamp = inkStamp(data.name)
+  const stampH = stamp.height * STAMP_SCALE
+  const block = 66 + 60 + MAP_BOX + 36 + stampH + 100 + (data.verdict ? 66 : 0) + 104
+  let y = (CARD_H - block) / 2
+
   // Brand, on a strip of masking tape.
   ctx.save()
-  ctx.translate(CARD_W / 2, 262)
+  ctx.translate(CARD_W / 2, y + 33)
   ctx.rotate((-2 * Math.PI) / 180)
   tape(ctx, 470, 66, 'rgba(227, 208, 160, 0.92)')
   ctx.fillStyle = INK
@@ -266,15 +269,20 @@ export async function drawCard(canvas: HTMLCanvasElement, data: CardData): Promi
   ctx.fillText('TEBAK ASAL DAERAH', 2, 11)
   spaced(ctx, 0)
   ctx.restore()
+  y += 66 + 60
 
-  ctx.font = `104px ${DISPLAY}`
-  highlight(ctx, CARD_W / 2 + 6, 494, ctx.measureText('dari mana.').width + 50, 64)
-  ctx.fillStyle = INK
-  ctx.fillText('Tebak', CARD_W / 2, 410)
-  ctx.fillText('dari mana.', CARD_W / 2, 518)
+  drawMap(ctx, data, y + MAP_BOX / 2)
+  y += MAP_BOX + 36
 
-  drawMap(ctx, data)
-  let y = drawStamp(ctx, data.name) + 78
+  ctx.save()
+  ctx.translate(CARD_W / 2, y + stampH / 2)
+  ctx.rotate((-6 * Math.PI) / 180)
+  ctx.scale(STAMP_SCALE, STAMP_SCALE)
+  ctx.globalCompositeOperation = 'multiply'
+  ctx.drawImage(stamp, -stamp.width / 2, -stamp.height / 2)
+  ctx.restore()
+  y += stampH + 100
+
   if (data.verdict) {
     const line =
       data.verdict === 'tepat'
@@ -301,5 +309,5 @@ export async function drawCard(canvas: HTMLCanvasElement, data: CardData): Promi
 
   ctx.fillStyle = INK
   ctx.font = `900 34px ${BODY}`
-  ctx.fillText(`Giliran kamu: ${data.site}`, CARD_W / 2, 1690)
+  ctx.fillText(`Giliran kamu: ${data.site}`, CARD_W / 2, y + 104)
 }

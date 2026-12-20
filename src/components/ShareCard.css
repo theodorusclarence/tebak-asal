@@ -11,17 +11,17 @@
 }
 .share__tape {
   z-index: 1;
-  top: -11px;
-  left: 50%;
-  width: 70px;
-  margin-left: -35px;
-  transform: rotate(4deg);
+  /* On the corner, clear of the card's own brand tape. */
+  top: 2px;
+  right: -18px;
+  width: 64px;
+  transform: rotate(38deg);
 }
 .share__canvas {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 4 / 5;
   border-radius: 6px;
   background: var(--bg);
   box-shadow:
