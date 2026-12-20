@@ -128,20 +128,6 @@ export function IndonesiaMap({ posterior, lockOn, showName, scanning, tone = 'pa
           })}
         </g>
 
-        {locked && (
-          <g className="map__dots">
-            {REGIONS.map((r) => (
-              <circle
-                key={r.id}
-                cx={r.map.x}
-                cy={r.map.y}
-                r="0.55"
-                style={{ opacity: r.id === locked.id ? 1 : 0.18 }}
-              />
-            ))}
-          </g>
-        )}
-
         <g
           className="map__lasso"
           style={{

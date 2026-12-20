@@ -73,11 +73,6 @@
     opacity var(--map-move) var(--ease-out);
 }
 
-.map__dots circle {
-  fill: var(--ink);
-  transition: opacity var(--map-move) var(--ease-out);
-}
-
 .map__lasso {
   transition: transform var(--map-move) var(--ease-out);
 }
@@ -235,9 +230,6 @@
 .map--night .map__heat {
   mix-blend-mode: normal;
   opacity: 0.8;
-}
-.map--night .map__dots circle {
-  fill: var(--bg);
 }
 .map--night .map__lasso path {
   stroke: #e5574d;
