@@ -38,7 +38,7 @@ export function StartScreen({ prior, onStart }: Props) {
         <IndonesiaMap posterior={prior} scanning note="kamu di mana, ya?" />
       </div>
 
-      <p className="start__fine">Cuma buat seru-seruan. Jawabanmu dicatat tanpa nama, biar tebakanku makin jago.</p>
+      <p className="start__fine">Cuma buat seru-seruan. Jawabanmu disave secara anonim, biar tebakanku makin jago.</p>
     </main>
   )
 }
