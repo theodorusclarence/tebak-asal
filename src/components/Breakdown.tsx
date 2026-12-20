@@ -30,6 +30,8 @@ interface Props {
 export function Breakdown({ game, onReplay }: Props) {
   const [verdict, setVerdict] = useState<'tepat' | 'meleset' | null>(null)
   const [actual, setActual] = useState<RegionId | typeof OTHER | ''>('')
+  const [otherPlace, setOtherPlace] = useState('')
+  const [otherSent, setOtherSent] = useState(false)
   const wide = useWideLayout()
 
   const guess = finalGuess(game)
@@ -56,7 +58,7 @@ export function Breakdown({ game, onReplay }: Props) {
         questions={asked}
         confidence={confidence}
         verdict={verdict === 'meleset' && !actual ? null : verdict}
-        actual={actualRegion ? regionOf(actualRegion) : undefined}
+        actualName={actualRegion ? regionOf(actualRegion).name : otherSent ? otherPlace : undefined}
       />
     </section>
   )
@@ -121,6 +123,8 @@ export function Breakdown({ game, onReplay }: Props) {
                   onChange={(e) => {
                     const value = e.target.value as RegionId | typeof OTHER | ''
                     setActual(value)
+                    setOtherPlace('')
+                    setOtherSent(false)
                     if (value) trackVerdict(game, guess, 'meleset', value)
                   }}
                 >
@@ -134,10 +138,42 @@ export function Breakdown({ game, onReplay }: Props) {
                 </select>
               </div>
 
-              {actual === OTHER && (
+              {actual === OTHER && !otherSent && (
+                <form
+                  className="other"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    const place = otherPlace.trim()
+                    if (!place) return
+                    setOtherPlace(place)
+                    setOtherSent(true)
+                    trackVerdict(game, guess, 'meleset', OTHER, place)
+                  }}
+                >
+                  <label className="verdict__label" htmlFor="other-place">
+                    Dari mana tuh? Tulis kota atau kabupatennya.
+                  </label>
+                  <div className="other__row">
+                    <input
+                      id="other-place"
+                      className="other__input"
+                      value={otherPlace}
+                      onChange={(e) => setOtherPlace(e.target.value)}
+                      maxLength={40}
+                      autoComplete="off"
+                      enterKeyHint="send"
+                    />
+                    <button className="btn btn--small btn--primary" type="submit" disabled={!otherPlace.trim()}>
+                      Kirim
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {actual === OTHER && otherSent && (
                 <div className="podium" aria-live="polite">
                   <p className="podium__verdict">
-                    Daerah kamu belum ada di daftarku. Jawaban kamu tetep kesimpen anonim, biar aku bisa belajar.
+                    Oke, <strong>{otherPlace}</strong> belum ada di daftarku. Jawaban kamu kesimpen anonim, biar aku bisa belajar.
                   </p>
                 </div>
               )}
@@ -173,6 +209,8 @@ export function Breakdown({ game, onReplay }: Props) {
                 onClick={() => {
                   setVerdict(null)
                   setActual('')
+                  setOtherPlace('')
+                  setOtherSent(false)
                 }}
               >
                 Ganti jawaban

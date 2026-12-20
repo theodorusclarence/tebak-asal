@@ -279,7 +279,13 @@ export async function drawCard(canvas: HTMLCanvasElement, data: CardData): Promi
         : data.actualName
           ? `Meleset! Aslinya dari ${data.actualName}.`
           : 'Eh, meleset.'
-    ctx.font = `700 ${data.verdict === 'tepat' ? 84 : 68}px ${HAND}`
+    // A typed "Daerah lain" place can be long, so shrink the line until it fits the card.
+    let size = data.verdict === 'tepat' ? 84 : 68
+    ctx.font = `700 ${size}px ${HAND}`
+    while (size > 36 && ctx.measureText(line).width > CARD_W - 120) {
+      size -= 2
+      ctx.font = `700 ${size}px ${HAND}`
+    }
     if (data.verdict === 'tepat') highlight(ctx, CARD_W / 2, y - 22, ctx.measureText(line).width + 60, 60)
     ctx.fillStyle = INK
     ctx.fillText(line, CARD_W / 2, y)

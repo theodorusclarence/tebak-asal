@@ -9,7 +9,8 @@ interface Props {
   questions: number
   confidence: number
   verdict: 'tepat' | 'meleset' | null
-  actual?: Region
+  /** Where the player is really from, after a miss. */
+  actualName?: string
 }
 
 const FILE_NAME = 'tebak-asal-daerah.png'
@@ -17,7 +18,7 @@ const FILE_NAME = 'tebak-asal-daerah.png'
 const toBlob = (canvas: HTMLCanvasElement) =>
   new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
 
-export function ShareCard({ guess, questions, confidence, verdict, actual }: Props) {
+export function ShareCard({ guess, questions, confidence, verdict, actualName }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const file = useRef<File | null>(null)
   // Where the share sheet can carry the image, it replaces the text-only links below.
@@ -29,11 +30,10 @@ export function ShareCard({ guess, questions, confidence, verdict, actual }: Pro
   const text =
     verdict === 'tepat'
       ? `Ditebak dari ${guess.name} cuma dari ${questions} soal receh, eh bener. Kamu ketebak juga nggak?`
-      : verdict === 'meleset' && actual
-        ? `Ditebak dari ${guess.name}, padahal aslinya ${actual.name}. Kamu ketebak nggak?`
+      : verdict === 'meleset' && actualName
+        ? `Ditebak dari ${guess.name}, padahal aslinya ${actualName}. Kamu ketebak nggak?`
         : `Katanya sih dari ${guess.name}. Coba, kamu ditebak dari mana?`
 
-  const actualName = actual?.name
   useEffect(() => {
     let stale = false
     if (!canvas.current) return

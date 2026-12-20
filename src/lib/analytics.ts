@@ -44,9 +44,15 @@ export function trackAnswer(game: GameState) {
 
 /**
  * One event per verdict carrying every answer, so calibrating weights needs no joins. `actual` is
- * 'lainnya' when the player's home isn't one of the regions.
+ * 'lainnya' when the player's home isn't one of the regions; `actualOther` is the place they type.
  */
-export function trackVerdict(game: GameState, guess: RegionId, verdict: 'tepat' | 'meleset', actual?: RegionId | 'lainnya') {
+export function trackVerdict(
+  game: GameState,
+  guess: RegionId,
+  verdict: 'tepat' | 'meleset',
+  actual?: RegionId | 'lainnya',
+  actualOther?: string,
+) {
   const ranking = topRegions(game.posterior, REGIONS.length).map((r) => r.region)
   capture('game_verdict', {
     game_id: gameId,
@@ -54,6 +60,7 @@ export function trackVerdict(game: GameState, guess: RegionId, verdict: 'tepat' 
     guess,
     actual: verdict === 'tepat' ? guess : actual,
     actual_rank: actual === 'lainnya' ? null : actual ? ranking.indexOf(actual) + 1 : 1,
+    actual_other: actualOther,
     confidence: game.posterior[guess],
     questions: game.steps.length,
     answers: Object.fromEntries(game.steps.map((s) => [s.questionId, s.optionId])),
