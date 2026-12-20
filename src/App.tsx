@@ -37,6 +37,8 @@ export default function App() {
     setGame(next)
     trackAnswer(next)
     upNext.current = nextQuestion(next)
+    // Here and not in advance(): the card's timer calls a stale advance that still holds the old game.
+    if (!upNext.current) trackReveal(next, finalGuess(next), stopReason(next))
   }
 
   const advance = () => {
@@ -44,7 +46,6 @@ export default function App() {
       setQuestion(upNext.current)
       setNumber((n) => n + 1)
     } else {
-      trackReveal(game, finalGuess(game), stopReason(game))
       setPhase('reveal')
     }
   }
