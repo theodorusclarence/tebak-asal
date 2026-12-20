@@ -162,7 +162,10 @@ input {
   justify-content: center;
   gap: 10px;
   min-height: 56px;
-  padding: 10px 26px;
+  /* Bagel Fat One's capitals sit 0.075em below the middle of its line box. The extra bottom
+     padding lifts the label 0.05em (Chrome snaps more to a whole pixel), and the top margin
+     below keeps icons centred. */
+  padding: 10px 26px calc(10px + 0.1em);
   border: 2.5px solid var(--ink);
   border-radius: 16px;
   background: var(--paper);
@@ -184,6 +187,9 @@ input {
   flex: none;
   stroke-width: 3;
 }
+.btn > * {
+  margin-top: 0.1em;
+}
 /* Glyphs sit ~3px inside their box, so pull a leading icon outward to centre the ink, not the box. */
 .btn > svg {
   margin-inline-start: -3px;
@@ -202,7 +208,7 @@ input {
 }
 .btn--small {
   min-height: 48px;
-  padding: 8px 18px;
+  padding: 8px 18px calc(8px + 0.1em);
   font-size: 17px;
   border-radius: 14px;
 }
