@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { finalGuess } from '../game/engine'
 import type { GameState } from '../game/types'
-import { revealedOf } from '../lib/copy'
+import { regionOf } from '../lib/copy'
 import { usePageVisible, usePrefersReducedMotion } from '../lib/hooks'
 import { ArrowIcon } from './icons'
 import { IndonesiaMap } from './IndonesiaMap'
@@ -36,7 +36,7 @@ interface Props {
 export function Reveal({ game, onContinue }: Props) {
   const reduced = usePrefersReducedMotion()
   const guess = useMemo(() => finalGuess(game), [game])
-  const region = useMemo(() => revealedOf(game), [game])
+  const region = regionOf(guess)
   const [stage, setStage] = useState<Stage>(reduced ? 'done' : 'dim')
   // In a background tab the show holds its place; it carries on when the player comes back.
   const visible = usePageVisible()
@@ -118,7 +118,6 @@ export function Reveal({ game, onContinue }: Props) {
               tone="night"
               lockOn={locked ? guess : undefined}
               showName={stamped}
-              name={region.name}
             />
           </div>
         </div>

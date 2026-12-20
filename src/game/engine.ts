@@ -1,8 +1,7 @@
 import { LEARNED, type AnswerCounts } from './learned'
-import { PLACE_QUESTIONS, PLACES } from './places'
 import { QUESTIONS } from './questions'
 import { REGIONS } from './regions'
-import type { GameState, Leak, Place, PlaceQuestion, Posterior, Question, RegionId } from './types'
+import type { GameState, Leak, Posterior, Question, RegionId } from './types'
 
 export const CONFIG: {
   minQuestions: number
@@ -12,10 +11,6 @@ export const CONFIG: {
   floor: number
   priorFlatten: number
   priorAnswers: number
-  placeFrom: number
-  maxPlaceQuestions: number
-  placeConfidentAt: number
-  placeRevealAt: number
 } = {
   /** No stop for confidence or low gain before this many answers. */
   minQuestions: 8,
@@ -31,19 +26,10 @@ export const CONFIG: {
   priorFlatten: 0.3,
   /** How many real answers the drafted weights count for when real answers (LEARNED) are blended in. */
   priorAnswers: 20,
-  /** After the region stops, ask place questions only when the region guess is at least this sure. */
-  placeFrom: 0.8,
-  /** Most place questions in one game. */
-  maxPlaceQuestions: 3,
-  /** Stop asking place questions once one place reaches this probability. */
-  placeConfidentAt: 0.9,
-  /** The reveal names the place from this probability; below it, the region. */
-  placeRevealAt: 0.7,
 }
 
 const REGION_IDS: RegionId[] = REGIONS.map((region) => region.id)
 const QUESTION_BY_ID = new Map<string, Question>(QUESTIONS.map((question) => [question.id, question]))
-const PLACE_QUESTION_BY_ID = new Map<string, PlaceQuestion>(PLACE_QUESTIONS.map((question) => [question.id, question]))
 
 function mapRegions(value: (region: RegionId) => number): Posterior {
   const out = {} as Posterior
@@ -135,15 +121,10 @@ export function createGame(): GameState {
   return { prior, posterior: prior, steps: [], asked: new Set() }
 }
 
-/** Answering a place question records the step and leaves the region posterior as it was. */
 export function answer(state: GameState, questionId: string, optionId: string): GameState {
   if (state.asked.has(questionId)) throw new Error(`Question ${questionId} was already answered`)
-  let posterior = state.posterior
-  if (PLACE_QUESTION_BY_ID.has(questionId)) placeLikelihood(questionId, optionId) // throws on an unknown answer
-  else {
-    const row = likelihood(questionId, optionId)
-    posterior = normalise(mapRegions((region) => state.posterior[region] * row[region]))
-  }
+  const row = likelihood(questionId, optionId)
+  const posterior = normalise(mapRegions((region) => state.posterior[region] * row[region]))
   const step = { questionId, optionId, posterior, top: topRegions(posterior, 1)[0], entropy: entropy(posterior) }
   return {
     prior: state.prior,
@@ -235,27 +216,7 @@ function bestAskable(state: GameState): { questionId: string; gain: number } | n
   )
 }
 
-/** The game up to its first place question: the region stage is over once one is asked. */
-const REGION_STAGE = new WeakMap<GameState, GameState>()
-
-function regionStage(state: GameState): GameState {
-  const first = state.steps.findIndex((step) => PLACE_QUESTION_BY_ID.has(step.questionId))
-  if (first < 0) return state
-  let stage = REGION_STAGE.get(state)
-  if (!stage) {
-    const steps = state.steps.slice(0, first)
-    stage = { prior: state.prior, posterior: state.posterior, steps, asked: new Set(steps.map((step) => step.questionId)) }
-    REGION_STAGE.set(state, stage)
-  }
-  return stage
-}
-
-/** Why the region questions stopped, or null while they go on. Place questions may follow. */
 export function stopReason(state: GameState): 'confident' | 'low-gain' | 'max' | null {
-  return regionStopReason(regionStage(state))
-}
-
-function regionStopReason(state: GameState): 'confident' | 'low-gain' | 'max' | null {
   const count = state.steps.length
   if (count >= CONFIG.maxQuestions) return 'max'
   const settled = count >= CONFIG.minQuestions
@@ -267,108 +228,19 @@ function regionStopReason(state: GameState): 'confident' | 'low-gain' | 'max' | 
   return null
 }
 
-export function nextQuestion(state: GameState): Question<string> | null {
-  if (!stopReason(state)) return QUESTION_BY_ID.get(bestAskable(state)!.questionId)!
-  return nextPlaceQuestion(state)
+export function nextQuestion(state: GameState): Question | null {
+  if (stopReason(state)) return null
+  return QUESTION_BY_ID.get(bestAskable(state)!.questionId)!
 }
 
 export function finalGuess(state: GameState): RegionId {
   return topRegions(state.posterior, 1)[0].region
 }
 
-/**
- * P(option | place): each place normalised over the options, PLACE_MOVED of it answering like the
- * region as a whole (people move within a metro), then floored and renormalised.
- */
-const PLACE_MOVED = 0.2
-
-const PLACE_TABLES = new Map(
-  PLACE_QUESTIONS.map((question) => {
-    const places = PLACES[question.region]!
-    const total = places.reduce((sum, place) => sum + place.population, 0)
-    const local = new Map(
-      places.map((place) => {
-        const raw = question.options.map((option) => Math.max(0, option.weights[place.id] ?? option.fallback ?? 0))
-        const sum = raw.reduce((a, b) => a + b, 0)
-        return [place.id, raw.map((weight) => weight / sum)]
-      }),
-    )
-    const regional = question.options.map((_, i) =>
-      places.reduce((sum, place) => sum + (place.population / total) * local.get(place.id)![i], 0),
-    )
-    const rows = new Map<string, Record<string, number>>(question.options.map((option) => [option.id, {}]))
-    for (const place of places) {
-      const shares = local.get(place.id)!.map((share, i) => Math.max((1 - PLACE_MOVED) * share + PLACE_MOVED * regional[i], CONFIG.floor))
-      const sum = shares.reduce((a, b) => a + b, 0)
-      question.options.forEach((option, i) => {
-        rows.get(option.id)![place.id] = shares[i] / sum
-      })
-    }
-    return [question.id, rows]
-  }),
-)
-
-/** P(option | place) for one answer to a place question. Exported for the simulator. */
-export function placeLikelihood(questionId: string, optionId: string): Record<string, number> {
-  const row = PLACE_TABLES.get(questionId)?.get(optionId)
-  if (!row) throw new Error(`Unknown answer ${questionId}/${optionId}`)
-  return row
-}
-
-/** How likely each place of the guessed region is, after the place questions answered so far. */
-export function placePosterior(state: GameState): { place: Place; p: number }[] | null {
-  const region = finalGuess(state)
-  const places = PLACES[region]
-  if (!places) return null
-  const weights = places.map((place) => {
-    let weight = Math.pow(place.population, CONFIG.priorFlatten)
-    for (const step of state.steps) {
-      if (PLACE_QUESTION_BY_ID.get(step.questionId)?.region === region) weight *= placeLikelihood(step.questionId, step.optionId)[place.id]
-    }
-    return weight
-  })
-  const total = weights.reduce((a, b) => a + b, 0)
-  return places.map((place, i) => ({ place, p: weights[i] / total })).sort((a, b) => b.p - a.p)
-}
-
-function placeGain(posterior: { place: Place; p: number }[], question: PlaceQuestion): number {
-  const h = (ps: number[]) => -ps.reduce((sum, p) => sum + (p > 0 ? p * Math.log2(p) : 0), 0)
-  const current = h(posterior.map((entry) => entry.p))
-  let expected = 0
-  for (const option of question.options) {
-    const row = placeLikelihood(question.id, option.id)
-    const joint = posterior.map((entry) => entry.p * row[entry.place.id])
-    const pAnswer = joint.reduce((a, b) => a + b, 0)
-    if (pAnswer > 0) expected += pAnswer * h(joint.map((j) => j / pAnswer))
-  }
-  return current - expected
-}
-
-/** Once the region stage is over and sure enough, the place question that best splits its places. */
-function nextPlaceQuestion(state: GameState): PlaceQuestion | null {
-  const region = finalGuess(state)
-  const posterior = placePosterior(state)
-  if (!posterior || state.posterior[region] < CONFIG.placeFrom || posterior[0].p >= CONFIG.placeConfidentAt) return null
-  const asked = state.steps.filter((step) => PLACE_QUESTION_BY_ID.has(step.questionId)).length
-  if (asked >= CONFIG.maxPlaceQuestions) return null
-  const best = PLACE_QUESTIONS.filter((question) => question.region === region && !state.asked.has(question.id))
-    .map((question) => ({ question, gain: placeGain(posterior, question) }))
-    .sort((a, b) => b.gain - a.gain)[0]
-  return best && best.gain >= CONFIG.minGain ? best.question : null
-}
-
-/** The place the reveal names, once place questions made one likely enough. */
-export function finalPlace(state: GameState): Place | null {
-  if (!state.steps.some((step) => PLACE_QUESTION_BY_ID.has(step.questionId))) return null
-  const top = placePosterior(state)?.[0]
-  return top && top.p >= CONFIG.placeRevealAt ? top.place : null
-}
-
 /** Answers that pointed toward `guess`, strongest first. Answers that pointed away are left out. */
 export function leaks(state: GameState, guess: RegionId, n = 3): Leak[] {
   return state.steps
-    .flatMap((step, i) => {
-      if (PLACE_QUESTION_BY_ID.has(step.questionId)) return []
+    .map((step, i) => {
       const before = i === 0 ? state.prior : state.steps[i - 1].posterior
       const row = likelihood(step.questionId, step.optionId)
       let marginal = 0

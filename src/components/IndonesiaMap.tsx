@@ -11,8 +11,6 @@ interface Props {
   lockOn?: RegionId
   /** Write the place name next to the locked point. Only ever set after the reveal. */
   showName?: boolean
-  /** The name to write instead of the region's, when the game named a place inside it. */
-  name?: string
   /** Idle "searching" animation for the start screen. */
   scanning?: boolean
   tone?: 'paper' | 'night'
@@ -41,19 +39,18 @@ const WAVES: [number, number][] = [
   [5, 24],
 ]
 
-export function IndonesiaMap({ posterior, lockOn, showName, name, scanning, tone = 'paper', note }: Props) {
+export function IndonesiaMap({ posterior, lockOn, showName, scanning, tone = 'paper', note }: Props) {
   const id = useId()
   const heatId = `${id}heat`
   const gridId = `${id}grid`
   const focus = lockOn ? lockedFocus(lockOn) : focusOf(posterior)
   const locked = lockOn ? REGIONS.find((r) => r.id === lockOn)! : null
-  const label = name ?? locked?.name ?? ''
 
   // Where the name tag goes: beside the point when it fits, otherwise centred over it.
   // Widths are a rough share of the map's width, sized for the narrowest phone layout.
   let namePlacement = ''
   if (locked) {
-    const width = label.length * 3.4 + 6
+    const width = locked.name.length * 3.4 + 6
     const side = locked.map.x + width < 98 ? 'right' : locked.map.x - width > 2 ? 'left' : 'center'
     namePlacement = `map__name--${side} map__name--${locked.map.y > 22 ? 'up' : 'down'}`
   }
@@ -76,7 +73,7 @@ export function IndonesiaMap({ posterior, lockOn, showName, name, scanning, tone
         role="img"
         aria-label={
           locked && showName
-            ? `Peta Indonesia dengan tanda di ${label}.`
+            ? `Peta Indonesia dengan tanda di ${locked.name}.`
             : 'Peta Indonesia. Sorotannya makin sempit tiap kamu jawab.'
         }
       >
@@ -158,7 +155,7 @@ export function IndonesiaMap({ posterior, lockOn, showName, name, scanning, tone
           style={{ left: `${locked.map.x}%`, top: `${(locked.map.y / MAP_H) * 100}%` }}
           aria-hidden="true"
         >
-          {label}
+          {locked.name}
         </span>
       )}
 

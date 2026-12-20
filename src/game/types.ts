@@ -16,37 +16,23 @@ export interface Region {
   map: { x: number; y: number }
 }
 
-/** A city inside a region that the game can name once it settles on the region (src/game/places.ts). */
-export interface Place {
-  id: string
-  name: string
-  /** Relative population weight before flattening, like a region's. */
-  population: number
-}
-
 export type CategoryId = 'kosakata' | 'makanan' | 'transportasi' | 'kebiasaan' | 'jajanan'
 
-/** `K` is what the weights are keyed by: region ids, or place ids for a place question. */
-export interface Option<K extends string = RegionId> {
+export interface Option {
   id: string
   label: string
   /** Likelihood P(answer | region) before the floor. Regions left out use `fallback`. */
-  weights: Partial<Record<K, number>>
+  weights: Partial<Record<RegionId, number>>
   fallback?: number
   /** True for the "Tidak tahu / jarang pakai" option. */
   neutral?: boolean
 }
 
-export interface Question<K extends string = RegionId> {
+export interface Question {
   id: string
   category: CategoryId
   text: string
-  options: Option<K>[]
-}
-
-/** Asked only after the game settles on `region`, to tell its places apart. Weights are by place id. */
-export interface PlaceQuestion extends Question<string> {
-  region: RegionId
+  options: Option[]
 }
 
 export type Posterior = Record<RegionId, number>

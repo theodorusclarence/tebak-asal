@@ -1,10 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { finalGuess, finalPlace, leaks, topRegions } from '../game/engine'
+import { finalGuess, leaks, topRegions } from '../game/engine'
 import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
 import { trackMadeByClick, trackVerdict } from '../lib/analytics'
-import { CATEGORY, count, OTHER, percent, regionOf, revealedOf } from '../lib/copy'
+import { CATEGORY, count, OTHER, percent, regionOf } from '../lib/copy'
 import { useGuessStats, useWideLayout } from '../lib/hooks'
 import { ConfidenceChart } from './ConfidenceChart'
 import { CategoryIcon, CheckIcon, CrossIcon, DropIcon, RestartIcon } from './icons'
@@ -40,8 +40,7 @@ export function Breakdown({ game, onReplay }: Props) {
   const { games: crowdGames, guesses: crowdGuesses } = useGuessStats()
 
   const guess = finalGuess(game)
-  const region = revealedOf(game)
-  const place = finalPlace(game)
+  const region = regionOf(guess)
   const confidence = game.posterior[guess]
   const asked = game.steps.length
 
@@ -81,7 +80,7 @@ export function Breakdown({ game, onReplay }: Props) {
       </h1>
       <div className="result__lead">
         <section className="result__hero" aria-label="Tebakanku">
-          <IndonesiaMap posterior={game.posterior} lockOn={guess} showName name={region.name} />
+          <IndonesiaMap posterior={game.posterior} lockOn={guess} showName />
           <div className="result__stamp">
             <Stamp name={region.name} />
           </div>
@@ -131,8 +130,7 @@ export function Breakdown({ game, onReplay }: Props) {
               <Suspense fallback={<div style={{ alignSelf: 'stretch', minHeight: 57 }} />}>
               <RegionPicker
                 id="actual-region"
-                // After a named place, the player may be from its region but another city.
-                exclude={place ? undefined : guess}
+                exclude={guess}
                 value={actual}
                 onChange={(value, query) => {
                   const place = value === OTHER ? query.slice(0, 40) : ''
@@ -185,15 +183,7 @@ export function Breakdown({ game, onReplay }: Props) {
                 </div>
               )}
 
-              {actualRegion === guess && (
-                <div className="podium" aria-live="polite">
-                  <p className="podium__verdict">
-                    Masih <strong>{regionOf(guess).label.split(' (')[0]}</strong>, cuma beda kota. Dikit lagi!
-                  </p>
-                </div>
-              )}
-
-              {actualRegion && actualRegion !== guess && (
+              {actualRegion && (
                 <div className="podium" aria-live="polite">
                   <p className="podium__verdict">
                     {actualRank <= 3 ? (

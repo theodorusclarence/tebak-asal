@@ -1,19 +1,15 @@
 /**
  * Calibration run for the engine: simulated players from each region answer by sampling from
- * that region's likelihoods, and the engine guesses. Players from a region with places come from
- * one of them, by population, and answer place questions like it.
+ * that region's likelihoods, and the engine guesses.
  *
  *   npx tsx scripts/simulate.ts                 2000 players per region
  *   npx tsx scripts/simulate.ts --n=5000 --seed=7
  *   npx tsx scripts/simulate.ts --questions     also print how often each question is asked
  */
-import {
-  CONFIG, answer, createGame, finalGuess, finalPlace, likelihood, nextQuestion, placeLikelihood, rankQuestions, stopReason, topRegions,
-} from '../src/game/engine'
-import { PLACE_QUESTIONS, PLACES } from '../src/game/places'
+import { CONFIG, answer, createGame, finalGuess, likelihood, nextQuestion, rankQuestions, stopReason, topRegions } from '../src/game/engine'
 import { QUESTIONS } from '../src/game/questions'
 import { REGIONS } from '../src/game/regions'
-import type { Place, Question, RegionId } from '../src/game/types'
+import type { Question, RegionId } from '../src/game/types'
 
 function flag(name: string, fallback: number): number {
   const arg = process.argv.find((value) => value.startsWith(`--${name}=`))
@@ -36,31 +32,14 @@ function createRandom(seed: number): () => number {
   }
 }
 
-function sampleOption(question: Question<string>, region: RegionId, place: Place | null, random: () => number): string {
-  const placeQuestion = PLACE_QUESTIONS.find((q) => q.id === question.id)
-  // Someone from another region has none of its local answers, and takes the last, catch-all one.
-  if (placeQuestion && (!place || placeQuestion.region !== region)) return question.options[question.options.length - 1].id
+function sampleOption(question: Question, region: RegionId, random: () => number): string {
   let roll = random()
   for (const option of question.options) {
-    roll -= placeQuestion ? placeLikelihood(question.id, option.id)[place!.id] : likelihood(question.id, option.id)[region as RegionId]
+    roll -= likelihood(question.id, option.id)[region]
     if (roll <= 0) return option.id
   }
   return question.options[question.options.length - 1].id
 }
-
-function samplePlace(region: RegionId, random: () => number): Place | null {
-  const places = PLACES[region]
-  if (!places) return null
-  let roll = random() * places.reduce((sum, place) => sum + place.population, 0)
-  for (const place of places) {
-    roll -= place.population
-    if (roll <= 0) return place
-  }
-  return places[places.length - 1]
-}
-
-/** Per true place: games that named it, named another place, or named only the region. */
-const placeResults = new Map<string, { named: number; wrong: number; regionOnly: number; games: number }>()
 
 const random = createRandom(SEED)
 const ids = REGIONS.map((region) => region.id)
@@ -82,22 +61,12 @@ for (const truth of ids) {
   const result: RegionResult = { correct: 0, top3: 0, questions: 0, stops: { confident: 0, 'low-gain': 0, max: 0 }, guesses: new Map() }
   for (let game = 0; game < GAMES; game++) {
     let state = createGame()
-    const place = samplePlace(truth, random)
     for (let question = nextQuestion(state); question; question = nextQuestion(state)) {
       if (state.steps.length === 0) firstAsked.set(question.id, (firstAsked.get(question.id) ?? 0) + 1)
       asked.set(question.id, (asked.get(question.id) ?? 0) + 1)
-      state = answer(state, question.id, sampleOption(question, truth, place, random))
+      state = answer(state, question.id, sampleOption(question, truth, random))
     }
     const guess = finalGuess(state)
-    if (place) {
-      const named = finalPlace(state)
-      const tally = placeResults.get(place.id) ?? { named: 0, wrong: 0, regionOnly: 0, games: 0 }
-      tally.games++
-      if (named?.id === place.id && guess === truth) tally.named++
-      else if (named) tally.wrong++
-      else tally.regionOnly++
-      placeResults.set(place.id, tally)
-    }
     if (guess === truth) result.correct++
     if (topRegions(state.posterior, 3).some((entry) => entry.region === truth)) result.top3++
     result.questions += state.steps.length
@@ -155,18 +124,6 @@ console.log(`Mean questions: ${(questionSum / ids.length).toFixed(2)} (weighted 
 console.log('\nConfusion summary (true → guessed, share of that region\'s games):')
 for (const { truth, guess, rate } of confusions.sort((a, b) => b.rate - a.rate).slice(0, 12)) {
   console.log(`  ${truth.padEnd(11)} → ${guess.padEnd(11)} ${pct(rate)}`)
-}
-
-console.log('\nPlaces (share of players from each place whose reveal named it, another place, or only the region):')
-console.log('place          named   wrong  region only')
-for (const [region, places] of Object.entries(PLACES)) {
-  for (const place of places!) {
-    const tally = placeResults.get(place.id)
-    if (!tally) continue
-    console.log(
-      `${`${place.id} (${region})`.padEnd(13)} ${pct(tally.named / tally.games)}  ${pct(tally.wrong / tally.games)}  ${pct(tally.regionOnly / tally.games)}`,
-    )
-  }
 }
 
 if (SHOW_QUESTIONS) {
