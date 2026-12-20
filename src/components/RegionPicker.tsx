@@ -2,13 +2,14 @@ import { Combobox } from '@base-ui/react/combobox'
 import { Drawer } from '@base-ui/react/drawer'
 import { useMemo, useRef, useState } from 'react'
 import { REGIONS } from '../game/regions'
-import type { RegionId } from '../game/types'
+import type { Place, RegionId } from '../game/types'
 import { OTHER } from '../lib/copy'
 import { useWideLayout } from '../lib/hooks'
 import { ArrowIcon, CheckIcon } from './icons'
 import './RegionPicker.css'
 
-export type Pick = RegionId | typeof OTHER
+/** A region, "Daerah lain", or a city inside the guessed region (`place:<id>`). */
+export type Pick = RegionId | typeof OTHER | `place:${string}`
 
 interface Option {
   id: Pick
@@ -29,14 +30,16 @@ const OPTIONS: Option[] = [
 interface Props {
   id: string
   /** The region the game guessed, which can't be the answer to "where are you really from". */
-  exclude?: RegionId
+  exclude: RegionId
+  /** After a named city: the region's other cities, listed first in place of the region itself. */
+  places?: Place[]
   value: Pick | ''
   /** `query` is what the player typed: picking "Daerah lain" with a query sends it as their place. */
   onChange: (value: Pick | '', query: string) => void
 }
 
 /** A searchable list of regions: a dropdown on wide screens, a bottom drawer on phones. */
-export function RegionPicker({ id, exclude, value, onChange }: Props) {
+export function RegionPicker({ id, exclude, places, value, onChange }: Props) {
   const wide = useWideLayout()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -44,15 +47,18 @@ export function RegionPicker({ id, exclude, value, onChange }: Props) {
   const popup = useRef<HTMLDivElement>(null)
   const { contains } = Combobox.useFilter()
 
-  const items = useMemo(
-    () =>
-      Combobox.createItems(
-        OPTIONS.filter((o) => o.id !== exclude),
-        { getValue: (o) => o.id, getLabel: (o) => o.name },
-      ),
-    [exclude],
-  )
-  const selected = OPTIONS.find((o) => o.id === value)
+  const options = useMemo(() => {
+    const region = OPTIONS.find((o) => o.id === exclude)!
+    const cities = (places ?? []).map((place): Option => ({
+      id: `place:${place.id}`,
+      name: place.name,
+      detail: region.name,
+      search: `${place.name} ${region.name}`,
+    }))
+    return [...cities, ...OPTIONS.filter((o) => o.id !== exclude)]
+  }, [exclude, places])
+  const items = useMemo(() => Combobox.createItems(options, { getValue: (o) => o.id, getLabel: (o) => o.name }), [options])
+  const selected = options.find((o) => o.id === value)
 
   // "Daerah lain" stays at the bottom whatever the player types, so a miss always has somewhere to go.
   const filter = (option: Option, query: string) =>
