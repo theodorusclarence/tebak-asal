@@ -115,7 +115,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 22px 18px 16px;
+  padding: 22px 18px 28px;
   color: var(--ink);
   transform: rotate(1.4deg);
   animation: slip-in 0.42s var(--ease-out) both;
