@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { finalGuess, finalPlace, leaks, topRegions } from '../game/engine'
+import { PLACES } from '../game/places'
 import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
@@ -47,7 +48,9 @@ export function Breakdown({ game, onReplay }: Props) {
 
   const ranking = topRegions(game.posterior, REGIONS.length)
   const podium = ranking.slice(0, 3)
-  const actualRegion = actual === OTHER ? '' : actual
+  // Picking another city of the guessed region keeps the region and says which city.
+  const actualPlace = actual.startsWith('place:') ? PLACES[guess]?.find((p) => `place:${p.id}` === actual) : undefined
+  const actualRegion: RegionId | '' = actual === OTHER ? '' : actualPlace ? guess : (actual as RegionId | '')
   const actualRank = actualRegion ? ranking.findIndex((r) => r.region === actualRegion) + 1 : 0
 
   const crowd = Object.entries(crowdGuesses) as [RegionId, number][]
@@ -69,7 +72,7 @@ export function Breakdown({ game, onReplay }: Props) {
         questions={asked}
         confidence={confidence}
         verdict={verdict === 'meleset' && !actual ? null : verdict}
-        actualName={actualRegion ? regionOf(actualRegion).name : otherSent ? otherPlace : undefined}
+        actualName={actualPlace?.name ?? (actualRegion ? regionOf(actualRegion).name : otherSent ? otherPlace : undefined)}
       />
     </section>
   )
@@ -131,8 +134,8 @@ export function Breakdown({ game, onReplay }: Props) {
               <Suspense fallback={<div style={{ alignSelf: 'stretch', minHeight: 57 }} />}>
               <RegionPicker
                 id="actual-region"
-                // After a named place, the player may be from its region but another city.
-                exclude={place ? undefined : guess}
+                exclude={guess}
+                places={place ? PLACES[guess]!.filter((p) => p.id !== place.id) : undefined}
                 value={actual}
                 onChange={(value, query) => {
                   const place = value === OTHER ? query.slice(0, 40) : ''
@@ -140,7 +143,8 @@ export function Breakdown({ game, onReplay }: Props) {
                   setOtherPlace(place)
                   setOtherSent(!!place)
                   if (place) trackVerdict(game, guess, 'meleset', OTHER, place)
-                  else if (value) trackVerdict(game, guess, 'meleset', value)
+                  else if (value.startsWith('place:')) trackVerdict(game, guess, 'meleset', guess, undefined, value.slice(6))
+                  else if (value) trackVerdict(game, guess, 'meleset', value as RegionId)
                 }}
               />
               </Suspense>
@@ -185,10 +189,10 @@ export function Breakdown({ game, onReplay }: Props) {
                 </div>
               )}
 
-              {actualRegion === guess && (
+              {actualPlace && (
                 <div className="podium" aria-live="polite">
                   <p className="podium__verdict">
-                    Masih <strong>{regionOf(guess).label.split(' (')[0]}</strong>, cuma beda kota. Dikit lagi!
+                    Ooh, <strong>{actualPlace.name}</strong>. Masih {regionOf(guess).label.split(' (')[0]}, cuma beda kota. Dikit lagi!
                   </p>
                 </div>
               )}

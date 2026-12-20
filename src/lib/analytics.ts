@@ -52,6 +52,7 @@ export function trackVerdict(
   verdict: 'tepat' | 'meleset',
   actual?: RegionId | 'lainnya',
   actualOther?: string,
+  actualPlace?: string,
 ) {
   const ranking = topRegions(game.posterior, REGIONS.length).map((r) => r.region)
   capture('game_verdict', {
@@ -62,6 +63,7 @@ export function trackVerdict(
     actual_rank: actual === 'lainnya' ? null : actual ? ranking.indexOf(actual) + 1 : 1,
     actual_other: actualOther,
     guess_place: finalPlace(game)?.id ?? null,
+    actual_place: verdict === 'tepat' ? (finalPlace(game)?.id ?? null) : (actualPlace ?? null),
     confidence: game.posterior[guess],
     questions: game.steps.length,
     answers: Object.fromEntries(game.steps.map((s) => [s.questionId, s.optionId])),
