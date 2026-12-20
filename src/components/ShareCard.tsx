@@ -112,7 +112,7 @@ export function ShareCard({ guess, questions, confidence, verdict, actual }: Pro
         {canShare && (
           <button className="btn btn--small" onClick={share} disabled={!ready}>
             <ShareIcon />
-            {canShareImage ? 'Share ke X / WA' : 'Share'}
+            Share
           </button>
         )}
         {!canShareImage && (
