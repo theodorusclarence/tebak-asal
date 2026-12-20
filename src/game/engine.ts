@@ -1,3 +1,4 @@
+import { LEARNED, type AnswerCounts } from './learned'
 import { QUESTIONS } from './questions'
 import { REGIONS } from './regions'
 import type { GameState, Leak, Posterior, Question, RegionId } from './types'
@@ -9,6 +10,7 @@ export const CONFIG: {
   minGain: number
   floor: number
   priorFlatten: number
+  priorAnswers: number
 } = {
   /** No stop for confidence or low gain before this many answers. */
   minQuestions: 8,
@@ -22,6 +24,8 @@ export const CONFIG: {
   floor: 0.02,
   /** prior ∝ population ^ priorFlatten. */
   priorFlatten: 0.3,
+  /** How many real answers the drafted weights count for when real answers (LEARNED) are blended in. */
+  priorAnswers: 20,
 }
 
 const REGION_IDS: RegionId[] = REGIONS.map((region) => region.id)
@@ -40,7 +44,7 @@ function normalise(weights: Posterior): Posterior {
 }
 
 /** One question's likelihoods, P(option | region), as a flat option × region table. */
-interface Table {
+export interface Table {
   optionIds: string[]
   /** p[option * regionCount + region] */
   p: Float64Array
@@ -48,15 +52,25 @@ interface Table {
   rows: Map<string, Record<RegionId, number>>
 }
 
-/** P(option | region): each region normalised over the options, then floored and renormalised. */
-function buildTable(question: Question): Table {
+/**
+ * P(option | region): each region normalised over the options, blended with the answers real
+ * players from that region gave (`counts`, worth `CONFIG.priorAnswers` against the draft), then
+ * floored and renormalised. Exported for scripts/calibrate.ts, which scores held-out games.
+ */
+export function buildTable(question: Question, counts: AnswerCounts[string] | undefined = LEARNED[question.id]): Table {
   const regionCount = REGION_IDS.length
   const p = new Float64Array(question.options.length * regionCount)
 
   REGION_IDS.forEach((region, r) => {
     const raw = question.options.map((option) => Math.max(0, option.weights[region] ?? option.fallback ?? 0))
     const rawTotal = raw.reduce((sum, weight) => sum + weight, 0)
-    const floored = raw.map((weight) => Math.max(rawTotal > 0 ? weight / rawTotal : 0, CONFIG.floor))
+    const seen = counts?.[region] ?? {}
+    const seenTotal = question.options.reduce((sum, option) => sum + (seen[option.id] ?? 0), 0)
+    const floored = raw.map((weight, i) => {
+      const drafted = rawTotal > 0 ? weight / rawTotal : 0
+      const share = ((seen[question.options[i].id] ?? 0) + CONFIG.priorAnswers * drafted) / (seenTotal + CONFIG.priorAnswers)
+      return Math.max(share, CONFIG.floor)
+    })
     const total = floored.reduce((sum, share) => sum + share, 0)
     floored.forEach((share, i) => {
       p[i * regionCount + r] = share / total
@@ -77,7 +91,7 @@ function buildTable(question: Question): Table {
 const TABLES = new Map<string, Table>(QUESTIONS.map((question) => [question.id, buildTable(question)]))
 
 /**
- * P(option | region) for one answer, after normalisation and the floor.
+ * P(option | region) for one answer, after normalisation, real answers and the floor.
  * Not part of the game API; the simulator and tuning tools read it.
  */
 export function likelihood(questionId: string, optionId: string): Record<RegionId, number> {
