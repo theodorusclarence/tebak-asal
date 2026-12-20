@@ -1,0 +1,170 @@
+import { Combobox } from '@base-ui/react/combobox'
+import { Drawer } from '@base-ui/react/drawer'
+import { useMemo, useRef, useState } from 'react'
+import { REGIONS } from '../game/regions'
+import type { RegionId } from '../game/types'
+import { OTHER } from '../lib/copy'
+import { useWideLayout } from '../lib/hooks'
+import { ArrowIcon, CheckIcon } from './icons'
+import './RegionPicker.css'
+
+export type Pick = RegionId | typeof OTHER
+
+interface Option {
+  id: Pick
+  name: string
+  detail: string
+  /** Everything a player might type to find this row, cities included. */
+  search: string
+}
+
+const OPTIONS: Option[] = [
+  ...REGIONS.map((r) => {
+    const [name, detail = ''] = r.label.split(/ \((.*)\)$/)
+    return { id: r.id, name, detail: detail.replaceAll('/', ', '), search: `${r.name} ${r.label}` }
+  }).sort((a, b) => a.name.localeCompare(b.name, 'id')),
+  { id: OTHER, name: 'Daerah lain', detail: 'Nggak ada di daftar? Tulis sendiri', search: '' },
+]
+
+interface Props {
+  id: string
+  /** The region the game guessed, which can't be the answer to "where are you really from". */
+  exclude: RegionId
+  value: Pick | ''
+  /** `query` is what the player typed: picking "Daerah lain" with a query sends it as their place. */
+  onChange: (value: Pick | '', query: string) => void
+}
+
+/** A searchable list of regions: a dropdown on wide screens, a bottom drawer on phones. */
+export function RegionPicker({ id, exclude, value, onChange }: Props) {
+  const wide = useWideLayout()
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const typed = query.trim()
+  const popup = useRef<HTMLDivElement>(null)
+  const { contains } = Combobox.useFilter()
+
+  const items = useMemo(
+    () =>
+      Combobox.createItems(
+        OPTIONS.filter((o) => o.id !== exclude),
+        { getValue: (o) => o.id, getLabel: (o) => o.name },
+      ),
+    [exclude],
+  )
+  const selected = OPTIONS.find((o) => o.id === value)
+
+  // "Daerah lain" stays at the bottom whatever the player types, so a miss always has somewhere to go.
+  const filter = (option: Option, query: string) =>
+    option.id === OTHER || contains(option, query, (o) => o.search)
+
+  const select = (next: Pick | null) => {
+    onChange(next ?? '', typed)
+    setOpen(false)
+  }
+
+  const list = (
+    <Combobox.List className="picker__list">
+      {(option: Option) => (
+        option.id === OTHER && typed ? (
+          // Once something is typed, the way out is a send button for exactly that text.
+          <Combobox.Item key={option.id} value={option.id} className="picker__item picker__item--send">
+            <span className="picker__text">
+              <span className="picker__name">Kirim “{typed}”</span>
+              <span className="picker__detail">Nggak ada di daftar? Pakai yang kamu ketik</span>
+            </span>
+            <span className="picker__send" aria-hidden="true">
+              <ArrowIcon size={18} />
+            </span>
+          </Combobox.Item>
+        ) : (
+        <Combobox.Item
+          key={option.id}
+          value={option.id}
+          className={`picker__item${option.id === OTHER ? ' picker__item--other' : ''}`}
+        >
+          <span className="picker__text">
+            <span className="picker__name">{option.name}</span>
+            {option.detail && <span className="picker__detail">{option.detail}</span>}
+          </span>
+          <Combobox.ItemIndicator className="picker__check">
+            <CheckIcon size={18} />
+          </Combobox.ItemIndicator>
+        </Combobox.Item>
+        )
+      )}
+    </Combobox.List>
+  )
+
+  if (wide) {
+    return (
+      <Combobox.Root
+        items={items}
+        value={value || null}
+        onValueChange={select}
+        filter={filter}
+        onInputValueChange={setQuery}
+        open={open}
+        onOpenChange={setOpen}
+        // Scroll the page so the whole dropdown shows, instead of a few rows when the field sits low.
+        onOpenChangeComplete={(isOpen) => isOpen && popup.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })}
+        autoHighlight
+      >
+        <Combobox.InputGroup className="picker__field picker__field--input">
+          <Combobox.Input id={id} className="picker__input" placeholder="Ketik kota atau daerah kamu…" />
+          <Combobox.Trigger className="picker__caret" aria-label="Lihat semua daerah" />
+        </Combobox.InputGroup>
+        <Combobox.Portal>
+          <Combobox.Positioner className="picker__positioner" sideOffset={10} collisionAvoidance={{ side: 'none' }}>
+            <Combobox.Popup className="picker__popup" ref={popup}>{list}</Combobox.Popup>
+          </Combobox.Positioner>
+        </Combobox.Portal>
+      </Combobox.Root>
+    )
+  }
+
+  return (
+    // The drawer owns open and close; the combobox only filters and selects inside it.
+    <Combobox.Root
+      items={items}
+      value={value || null}
+      onValueChange={select}
+      filter={filter}
+      onInputValueChange={setQuery}
+      inline
+      autoHighlight
+      open={open}
+      onOpenChange={setOpen}
+    >
+      <Drawer.Root open={open} onOpenChange={setOpen}>
+        <Drawer.Trigger id={id} className="picker__field picker__field--button">
+          <span className={selected ? 'picker__value' : 'picker__placeholder'}>
+            {selected?.name ?? 'Pilih daerah kamu…'}
+          </span>
+          <span className="picker__caret" aria-hidden="true" />
+        </Drawer.Trigger>
+        <Drawer.VirtualKeyboardProvider>
+          <Drawer.Portal>
+            <Drawer.Backdrop className="sheet__backdrop" />
+            <Drawer.Viewport className="sheet__viewport">
+              {/* A tap opens the list without the keyboard; tapping the search field brings it up. */}
+              <Drawer.Popup className="sheet" initialFocus={(type) => type !== 'touch'}>
+                <div className="sheet__head">
+                  <span className="sheet__grip" aria-hidden="true" />
+                  <Drawer.Title className="sheet__title display">Aslinya dari mana?</Drawer.Title>
+                  <Combobox.Input
+                    className="picker__field picker__input sheet__search"
+                    placeholder="Cari kota atau daerah…"
+                    aria-label="Cari kota atau daerah"
+                    enterKeyHint="search"
+                  />
+                </div>
+                <Drawer.Content className="sheet__body">{list}</Drawer.Content>
+              </Drawer.Popup>
+            </Drawer.Viewport>
+          </Drawer.Portal>
+        </Drawer.VirtualKeyboardProvider>
+      </Drawer.Root>
+    </Combobox.Root>
+  )
+}

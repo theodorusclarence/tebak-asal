@@ -9,6 +9,9 @@ export const CATEGORY: Record<CategoryId, { label: string; tape: string }> = {
   jajanan: { label: 'Jajanan', tape: 'tape--sun' },
 }
 
+/** The verdict picker's way out for players whose home isn't one of the regions. */
+export const OTHER = 'lainnya'
+
 export function regionOf(id: RegionId): Region {
   return REGIONS.find((r) => r.id === id)!
 }

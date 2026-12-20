@@ -83,37 +83,6 @@
   font-weight: 800;
 }
 
-.verdict__select {
-  position: relative;
-  align-self: stretch;
-}
-.verdict__select::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 18px;
-  width: 10px;
-  height: 10px;
-  margin-top: -8px;
-  border: solid var(--ink);
-  border-width: 0 3px 3px 0;
-  transform: rotate(45deg);
-  pointer-events: none;
-}
-.verdict__select select {
-  width: 100%;
-  min-height: 54px;
-  padding: 8px 44px 8px 14px;
-  border: 2.5px solid var(--ink);
-  border-radius: 14px;
-  background: var(--paper);
-  box-shadow: 0 3px 0 var(--ink);
-  font-size: 17px;
-  font-weight: 800;
-  appearance: none;
-  cursor: pointer;
-}
-
 .podium {
   align-self: stretch;
   animation: rise-in 0.35s var(--ease-out) both;

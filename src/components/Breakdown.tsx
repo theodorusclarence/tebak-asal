@@ -1,20 +1,22 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { finalGuess, leaks, topRegions } from '../game/engine'
 import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
 import { trackMadeByClick, trackVerdict } from '../lib/analytics'
-import { CATEGORY, count, percent, regionOf } from '../lib/copy'
+import { CATEGORY, count, OTHER, percent, regionOf } from '../lib/copy'
 import { useGuessStats, useWideLayout } from '../lib/hooks'
 import { ConfidenceChart } from './ConfidenceChart'
 import { CategoryIcon, CheckIcon, CrossIcon, DropIcon, RestartIcon } from './icons'
 import { IndonesiaMap } from './IndonesiaMap'
 import { ShareCard } from './ShareCard'
+import type { Pick } from './RegionPicker'
 import { Stamp } from './Stamp'
 import './Breakdown.css'
 
-/** The verdict picker's way out for players whose home isn't one of the regions. */
-const OTHER = 'lainnya'
+// Base UI only matters after "Meleset", so it loads in its own chunk instead of with the first page.
+const loadPicker = () => import('./RegionPicker')
+const RegionPicker = lazy(() => loadPicker().then((m) => ({ default: m.RegionPicker })))
 
 interface Props {
   game: GameState
@@ -23,7 +25,7 @@ interface Props {
 
 export function Breakdown({ game, onReplay }: Props) {
   const [verdict, setVerdict] = useState<'tepat' | 'meleset' | null>(null)
-  const [actual, setActual] = useState<RegionId | typeof OTHER | ''>('')
+  const [actual, setActual] = useState<Pick | ''>('')
   const [otherPlace, setOtherPlace] = useState('')
   const [otherSent, setOtherSent] = useState(false)
   const wide = useWideLayout()
@@ -32,6 +34,8 @@ export function Breakdown({ game, onReplay }: Props) {
   // The reveal's button is gone, so focus lands on the result's title instead of the page body.
   useEffect(() => {
     title.current?.focus({ preventScroll: true })
+    // Fetch the picker now, so it's ready by the time the player taps "Meleset".
+    loadPicker()
   }, [])
   const { games: crowdGames, guesses: crowdGuesses } = useGuessStats()
 
@@ -123,27 +127,21 @@ export function Breakdown({ game, onReplay }: Props) {
                 <span className="hand verdict__shout">Waduh.</span>
                 Aslinya dari mana nih?
               </label>
-              <div className="verdict__select">
-                <select
-                  id="actual-region"
-                  value={actual}
-                  onChange={(e) => {
-                    const value = e.target.value as RegionId | typeof OTHER | ''
-                    setActual(value)
-                    setOtherPlace('')
-                    setOtherSent(false)
-                    if (value) trackVerdict(game, guess, 'meleset', value)
-                  }}
-                >
-                  <option value="">Pilih daerah kamu…</option>
-                  {REGIONS.filter((r) => r.id !== guess).map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.label}
-                    </option>
-                  ))}
-                  <option value={OTHER}>Daerah lain</option>
-                </select>
-              </div>
+              <Suspense fallback={<div style={{ alignSelf: 'stretch', minHeight: 57 }} />}>
+              <RegionPicker
+                id="actual-region"
+                exclude={guess}
+                value={actual}
+                onChange={(value, query) => {
+                  const place = value === OTHER ? query.slice(0, 40) : ''
+                  setActual(value)
+                  setOtherPlace(place)
+                  setOtherSent(!!place)
+                  if (place) trackVerdict(game, guess, 'meleset', OTHER, place)
+                  else if (value) trackVerdict(game, guess, 'meleset', value)
+                }}
+              />
+              </Suspense>
 
               {actual === OTHER && !otherSent && (
                 <form
