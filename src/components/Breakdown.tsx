@@ -278,7 +278,7 @@ export function Breakdown({ game, onReplay }: Props) {
           rel="noopener"
           onClick={trackMadeByClick}
         >
-          made by clarence
+          made by <span className="result__credit-name">clarence</span>
         </a>
       </div>
     </main>

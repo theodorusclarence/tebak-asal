@@ -262,10 +262,14 @@
   color: var(--ink-soft);
   font-size: 14px;
   font-weight: 700;
+  text-decoration: none;
+  white-space: pre;
+  transition: color 0.12s var(--ease-out);
+}
+.result__credit-name {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
-  transition: color 0.12s var(--ease-out);
 }
 @media (hover: hover) {
   .result__credit:hover {
