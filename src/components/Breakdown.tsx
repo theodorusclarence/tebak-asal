@@ -3,6 +3,7 @@ import { finalGuess, leaks, stopReason, topRegions } from '../game/engine'
 import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
+import { trackVerdict } from '../lib/analytics'
 import { CATEGORY, percent, regionOf } from '../lib/copy'
 import { useWideLayout } from '../lib/hooks'
 import { ConfidenceChart } from './ConfidenceChart'
@@ -77,7 +78,10 @@ export function Breakdown({ game, onReplay }: Props) {
 
           {verdict === null && (
             <div className="verdict__choices">
-              <button className="btn btn--primary" onClick={() => setVerdict('tepat')}>
+              <button className="btn btn--primary" onClick={() => {
+                  setVerdict('tepat')
+                  trackVerdict(game, guess, 'tepat')
+                }}>
                 <CheckIcon />
                 Tepat!
               </button>
@@ -110,7 +114,11 @@ export function Breakdown({ game, onReplay }: Props) {
                 <select
                   id="actual-region"
                   value={actual}
-                  onChange={(e) => setActual(e.target.value as RegionId | '')}
+                  onChange={(e) => {
+                    const value = e.target.value as RegionId | ''
+                    setActual(value)
+                    if (value) trackVerdict(game, guess, 'meleset', value)
+                  }}
                 >
                   <option value="">Pilih daerahmu…</option>
                   {REGIONS.filter((r) => r.id !== guess).map((r) => (

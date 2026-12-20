@@ -25,7 +25,7 @@ export function ShareCard({ guess, questions, confidence, verdict, actual }: Pro
   const site = (window.location.host + window.location.pathname).replace(/\/$/, '')
   const text =
     verdict === 'tepat'
-      ? `Aku ditebak dari ${guess.name} cuma dari ${questions} pertanyaan receh, dan TEPAT. Kamu ketebak juga nggak?`
+      ? `Aku ditebak dari ${guess.name} cuma dari ${questions} pertanyaan receh, dan bener. Kamu ketebak juga nggak?`
       : verdict === 'meleset' && actual
         ? `Aku ditebak dari ${guess.name}, padahal aslinya ${actual.name}. Kamu ketebak nggak?`
         : `Katanya aku dari ${guess.name}. Coba, kamu ditebak dari mana?`

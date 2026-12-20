@@ -20,7 +20,7 @@ export function StartScreen({ prior, onStart }: Props) {
           <span className="hl">dari mana.</span>
         </h1>
         <p className="start__pitch">
-          Jawab {CONFIG.minQuestions}–{CONFIG.maxQuestions} pertanyaan receh soal kebiasaan, makanan, dan bahasa
+          Jawab {CONFIG.minQuestions} sampai {CONFIG.maxQuestions} pertanyaan receh soal kebiasaan, makanan, dan bahasa
           sehari-hari. Aku cuma nebak sekali, di akhir.
         </p>
         <button className="btn btn--primary btn--big start__go" onClick={onStart}>
@@ -30,7 +30,7 @@ export function StartScreen({ prior, onStart }: Props) {
         <p className="start__note paper">
           <span className="tape tape--strip tape--rose start__note-tape" aria-hidden="true" />
           <span className="hand">Nggak tahu jawabannya?</span>
-          Pilih <strong>“Tidak tahu”</strong> aja. Itu jawaban yang sah, dan tebakanku malah jadi lebih jujur.
+          Pilih <strong>“Tidak tahu”</strong> aja. Jawaban asal-asalan malah bikin tebakanku nyasar.
         </p>
       </div>
 

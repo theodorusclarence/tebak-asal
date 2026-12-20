@@ -50,7 +50,7 @@ export function DebugDrawer({ game }: { game: GameState }) {
 
       <div className="debug__scroll fade-bottom">
         <p className="debug__stats">
-          langkah {game.steps.length} · entropi {data.entropy.toFixed(2)} bit · stop: {data.stop ?? '–'}
+          langkah {game.steps.length} · entropi {data.entropy.toFixed(2)} bit · stop: {data.stop ?? 'belum'}
         </p>
         <h3>Posterior</h3>
         <ul className="debug__bars">

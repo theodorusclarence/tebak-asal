@@ -11,6 +11,7 @@
     "deploy": "pnpm build && wrangler deploy"
   },
   "dependencies": {
+    "posthog-js": "^1.467.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

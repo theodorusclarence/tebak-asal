@@ -13,6 +13,16 @@ pnpm build
 pnpm run deploy   # Cloudflare Workers static assets, needs wrangler login or CLOUDFLARE_API_TOKEN
 ```
 
+## Analytics
+
+OneDollarStats counts page views by domain, so add the deployed domain in its dashboard.
+
+PostHog records every answer so the weights can be recalibrated from real players. Set `VITE_POSTHOG_KEY` (and `VITE_POSTHOG_HOST` outside the US cloud) when building; without a key PostHog never loads. Events, all tied by `game_id`:
+
+- `question_answered`: `question_id`, `option_id`, `position`, `top_region`, `top_p`
+- `game_revealed`: `guess`, `confidence`, `questions`, `stop_reason`
+- `game_verdict`: `verdict`, `guess`, `actual`, `actual_rank`, and `answers` as a question → option map
+
 ## Tune
 
 - `src/game/regions.ts`: regions, population weights, map points.
