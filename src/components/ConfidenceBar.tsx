@@ -10,14 +10,14 @@ export function ConfidenceBar({ value }: { value: number }) {
       <div
         className="conf__meter"
         role="meter"
-        aria-label="Keyakinan"
+        aria-label="Yakinnya"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(value * 100)}
         aria-valuetext={`${Math.round(value * 100)} persen yakin`}
       >
         <span className="conf__label" aria-hidden="true">
-          Keyakinan
+          Yakinnya
         </span>
         <span className="conf__track">
           <span className="conf__fill" style={{ width: `${Math.max(3, value * 100)}%` }} />

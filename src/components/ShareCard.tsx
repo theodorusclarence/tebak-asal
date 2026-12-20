@@ -25,10 +25,10 @@ export function ShareCard({ guess, questions, confidence, verdict, actual }: Pro
   const site = (window.location.host + window.location.pathname).replace(/\/$/, '')
   const text =
     verdict === 'tepat'
-      ? `Aku ditebak dari ${guess.name} cuma dari ${questions} pertanyaan receh, dan bener. Kamu ketebak juga nggak?`
+      ? `Ditebak dari ${guess.name} cuma dari ${questions} soal receh, eh bener. Kamu ketebak juga nggak?`
       : verdict === 'meleset' && actual
-        ? `Aku ditebak dari ${guess.name}, padahal aslinya ${actual.name}. Kamu ketebak nggak?`
-        : `Katanya aku dari ${guess.name}. Coba, kamu ditebak dari mana?`
+        ? `Ditebak dari ${guess.name}, padahal aslinya ${actual.name}. Kamu ketebak nggak?`
+        : `Katanya sih dari ${guess.name}. Coba, kamu ditebak dari mana?`
 
   const actualName = actual?.name
   useEffect(() => {
@@ -91,16 +91,16 @@ export function ShareCard({ guess, questions, confidence, verdict, actual }: Pro
       <div className="share__actions">
         <button className="btn btn--primary btn--small" onClick={download} disabled={!ready}>
           <DownloadIcon />
-          Unduh gambar
+          Simpen foto
         </button>
         {canShare && (
           <button className="btn btn--small" onClick={share} disabled={!ready}>
             <ShareIcon />
-            Bagikan
+            Share
           </button>
         )}
         <p className="share__links">
-          <span>atau lewat teks:</span>
+          <span>atau kirim teksnya:</span>
           <a href={`https://twitter.com/intent/tweet?text=${message}`} target="_blank" rel="noreferrer">
             X
           </a>

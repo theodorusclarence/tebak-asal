@@ -38,7 +38,7 @@ export function ConfidenceChart({ game, guess }: { game: GameState; guess: Regio
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Grafik keyakinan: dari ${percent(start.p)} di awal menjadi ${percent(last.p)} setelah ${n} pertanyaan.`}
+        aria-label={`Grafik yakinnya gue: dari ${percent(start.p)} di awal jadi ${percent(last.p)} abis ${n} soal.`}
       >
         {/* Axes, a little crooked on purpose. */}
         <path className="chart__axis" d={`M${LEFT - 2} ${TOP - 6}Q${LEFT - 3.5} 70 ${LEFT - 1.5} ${BOTTOM + 3}`} />
@@ -84,7 +84,7 @@ export function ConfidenceChart({ game, guess }: { game: GameState; guess: Regio
           ) : null,
         )}
         <text className="chart__axis-label" x={RIGHT + 6} y={H - 6} textAnchor="end">
-          pertanyaan ke-
+          soal ke-
         </text>
       </svg>
 
@@ -94,7 +94,7 @@ export function ConfidenceChart({ game, guess }: { game: GameState; guess: Regio
             <i className="chart__key chart__key--guess" /> {regionOf(guess).name}
           </span>
           <span>
-            <i className="chart__key" /> sempat ngira daerah lain
+            <i className="chart__key" /> sempet ngira daerah lain
           </span>
           <span>
             <i className="chart__key chart__key--goal" /> garis yakin
@@ -102,12 +102,12 @@ export function ConfidenceChart({ game, guess }: { game: GameState; guess: Regio
         </span>
         {detours.length > 0 ? (
           <>
-            Sempat ngira kamu dari <strong>{detours.join(', ')}</strong>, sebelum mantap di{' '}
+            Sempet ngira kamu dari <strong>{detours.join(', ')}</strong>, baru mantep di{' '}
             <strong>{regionOf(guess).name}</strong>.
           </>
         ) : (
           <>
-            Dari jawaban pertama, tebakanku nggak pernah pindah dari <strong>{regionOf(guess).name}</strong>.
+            Dari jawaban pertama, tebakan gue nggak pindah-pindah dari <strong>{regionOf(guess).name}</strong>.
           </>
         )}
       </figcaption>

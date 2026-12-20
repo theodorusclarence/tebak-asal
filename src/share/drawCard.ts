@@ -267,7 +267,7 @@ export async function drawCard(canvas: HTMLCanvasElement, data: CardData): Promi
   ctx.font = `104px ${DISPLAY}`
   highlight(ctx, CARD_W / 2 + 6, 494, ctx.measureText('dari mana.').width + 50, 64)
   ctx.fillStyle = INK
-  ctx.fillText('Aku tebak kamu', CARD_W / 2, 410)
+  ctx.fillText('Gue tebak kamu', CARD_W / 2, 410)
   ctx.fillText('dari mana.', CARD_W / 2, 518)
 
   drawMap(ctx, data)
@@ -278,7 +278,7 @@ export async function drawCard(canvas: HTMLCanvasElement, data: CardData): Promi
         ? 'Tepat sasaran!'
         : data.actualName
           ? `Meleset! Aslinya dari ${data.actualName}.`
-          : 'Meleset, ternyata.'
+          : 'Eh, meleset.'
     ctx.font = `700 ${data.verdict === 'tepat' ? 84 : 68}px ${HAND}`
     if (data.verdict === 'tepat') highlight(ctx, CARD_W / 2, y - 22, ctx.measureText(line).width + 60, 60)
     ctx.fillStyle = INK
@@ -288,9 +288,9 @@ export async function drawCard(canvas: HTMLCanvasElement, data: CardData): Promi
 
   ctx.fillStyle = INK_SOFT
   ctx.font = `800 36px ${BODY}`
-  ctx.fillText(`${data.questions} pertanyaan  ·  yakin ${Math.round(data.confidence * 100)}%`, CARD_W / 2, y)
+  ctx.fillText(`${data.questions} soal  ·  yakin ${Math.round(data.confidence * 100)}%`, CARD_W / 2, y)
 
   ctx.fillStyle = INK
   ctx.font = `900 34px ${BODY}`
-  ctx.fillText(`Coba tebak asalmu: ${data.site}`, CARD_W / 2, 1690)
+  ctx.fillText(`Giliran kamu: ${data.site}`, CARD_W / 2, 1690)
 }

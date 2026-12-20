@@ -68,7 +68,7 @@ export function Reveal({ game, onContinue }: Props) {
           <p className="reveal__line hand" aria-hidden={stamped}>
             {!locked && (
               <>
-                Sebentar, kurangkai dulu
+                Bentar, gue mikir dulu
                 <span className="reveal__dots">
                   <i>.</i>
                   <i>.</i>
@@ -76,7 +76,7 @@ export function Reveal({ game, onContinue }: Props) {
                 </span>
               </>
             )}
-            {locked && !stamped && 'Oke. Ketemu.'}
+            {locked && !stamped && 'Nah, ketemu.'}
           </p>
 
           <div className="reveal__map">
@@ -100,7 +100,7 @@ export function Reveal({ game, onContinue }: Props) {
               </div>
               <Stamp name={region.name} slam={!reduced} />
               <p className="reveal__slip-foot">
-                yakin {percent(game.posterior[guess])} · {game.steps.length} pertanyaan
+                yakin {percent(game.posterior[guess])} · {game.steps.length} soal
               </p>
             </div>
           )}
@@ -116,7 +116,7 @@ export function Reveal({ game, onContinue }: Props) {
                 onContinue()
               }}
             >
-              Lihat bocorannya
+              Liat bocorannya
               <ArrowIcon size={22} />
             </button>
           )}

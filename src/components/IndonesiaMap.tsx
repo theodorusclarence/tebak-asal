@@ -74,7 +74,7 @@ export function IndonesiaMap({ posterior, lockOn, showName, scanning, tone = 'pa
         aria-label={
           locked && showName
             ? `Peta Indonesia dengan tanda di ${locked.name}.`
-            : 'Peta Indonesia. Sorotannya menyempit setiap kamu menjawab.'
+            : 'Peta Indonesia. Sorotannya makin sempit tiap kamu jawab.'
         }
       >
         <defs>

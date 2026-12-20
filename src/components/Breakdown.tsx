@@ -14,9 +14,9 @@ import { Stamp } from './Stamp'
 import './Breakdown.css'
 
 const STOP_COPY = {
-  confident: 'Aku berhenti karena udah cukup yakin.',
-  'low-gain': 'Aku berhenti karena pertanyaan sisanya nggak bakal banyak membantu.',
-  max: 'Aku berhenti karena jatah pertanyaannya habis.',
+  confident: 'Gue stop karena udah cukup yakin.',
+  'low-gain': 'Gue stop karena sisa soalnya nggak bakal banyak ngebantu.',
+  max: 'Gue stop karena jatah soalnya abis.',
 }
 
 interface Props {
@@ -46,7 +46,7 @@ export function Breakdown({ game, onReplay }: Props) {
   // which keeps the two columns about the same height.
   const share = (
     <section className="result__section">
-      <h2 className="result__heading display">Bagikan Hasil</h2>
+      <h2 className="result__heading display">Share hasilnya</h2>
       <ShareCard
         guess={region}
         questions={asked}
@@ -61,20 +61,20 @@ export function Breakdown({ game, onReplay }: Props) {
     <main className="result">
       <h1 className="visually-hidden">Hasil: Kamu dari {region.name}.</h1>
       <div className="result__lead">
-        <section className="result__hero" aria-label="Tebakanku">
+        <section className="result__hero" aria-label="Tebakan gue">
           <IndonesiaMap posterior={game.posterior} lockOn={guess} showName />
           <div className="result__stamp">
             <Stamp name={region.name} />
           </div>
           <p className="result__why">
-            Yakin <strong>{percent(confidence)}</strong> setelah <strong>{asked} pertanyaan</strong>.{' '}
+            Yakin <strong>{percent(confidence)}</strong> abis <strong>{asked} soal</strong>.{' '}
             {reason && STOP_COPY[reason]}
           </p>
         </section>
 
         <section className="verdict paper">
           <span className="tape tape--strip tape--sun verdict__tape" aria-hidden="true" />
-          <h2 className="verdict__title display">Tepat atau meleset?</h2>
+          <h2 className="verdict__title display">Bener atau meleset?</h2>
 
           {verdict === null && (
             <div className="verdict__choices">
@@ -83,7 +83,7 @@ export function Breakdown({ game, onReplay }: Props) {
                   trackVerdict(game, guess, 'tepat')
                 }}>
                 <CheckIcon />
-                Tepat!
+                Bener!
               </button>
               <button className="btn" onClick={() => setVerdict('meleset')}>
                 <CrossIcon />
@@ -96,10 +96,10 @@ export function Breakdown({ game, onReplay }: Props) {
             <div className="verdict__answer">
               <p>
                 <span className="hand verdict__shout">Hehe, ketebak.</span>
-                Logat dan seleramu nggak bisa bohong.
+                Logat sama selera kamu emang nggak bisa bohong.
               </p>
               <button className="link-btn" onClick={() => setVerdict(null)}>
-                Ubah jawaban
+                Ganti jawaban
               </button>
             </div>
           )}
@@ -108,7 +108,7 @@ export function Breakdown({ game, onReplay }: Props) {
             <div className="verdict__answer">
               <label className="verdict__label" htmlFor="actual-region">
                 <span className="hand verdict__shout">Waduh.</span>
-                Aslinya kamu dari mana?
+                Aslinya dari mana nih?
               </label>
               <div className="verdict__select">
                 <select
@@ -120,7 +120,7 @@ export function Breakdown({ game, onReplay }: Props) {
                     if (value) trackVerdict(game, guess, 'meleset', value)
                   }}
                 >
-                  <option value="">Pilih daerahmu…</option>
+                  <option value="">Pilih daerah kamu…</option>
                   {REGIONS.filter((r) => r.id !== guess).map((r) => (
                     <option key={r.id} value={r.id}>
                       {r.label}
@@ -135,12 +135,12 @@ export function Breakdown({ game, onReplay }: Props) {
                     {actualRank <= 3 ? (
                       <>
                         <strong>{regionOf(actual).name}</strong> ada di{' '}
-                        <span className="hl">peringkat {actualRank}</span> tebakanku. Tipis!
+                        <span className="hl">urutan {actualRank}</span> tebakan gue. Tipis!
                       </>
                     ) : (
                       <>
-                        <strong>{regionOf(actual).name}</strong> ada <span className="hl">di luar 3 besar</span>{' '}
-                        (peringkat {actualRank} dari {ranking.length}). Kali ini aku kecolongan.
+                        <strong>{regionOf(actual).name}</strong> malah <span className="hl">di luar 3 besar</span>{' '}
+                        (urutan {actualRank} dari {ranking.length}). Kali ini gue kecolongan.
                       </>
                     )}
                   </p>
@@ -162,7 +162,7 @@ export function Breakdown({ game, onReplay }: Props) {
                   setActual('')
                 }}
               >
-                Ubah jawaban
+                Ganti jawaban
               </button>
             </div>
           )}
@@ -175,7 +175,7 @@ export function Breakdown({ game, onReplay }: Props) {
         {leakList.length > 0 && (
           <section className="result__section">
             <h2 className="result__heading display">
-              Petunjuk yang paling <span className="hl">membocorkanmu</span>
+              Jawaban yang paling <span className="hl">ngebocorin kamu</span>
             </h2>
             <ol className="leaks">
               {leakList.map((leak, i) => {
@@ -196,7 +196,7 @@ export function Breakdown({ game, onReplay }: Props) {
                       </span>
                       <p className="leak__question">{question.text}</p>
                       <p className="leak__answer">
-                        <span className="visually-hidden">Jawabanmu: </span>
+                        <span className="visually-hidden">Jawaban kamu: </span>
                         <span className="hl">{option.label}</span>
                       </p>
                     </div>
@@ -214,7 +214,7 @@ export function Breakdown({ game, onReplay }: Props) {
 
         {asked > 0 && (
           <section className="result__section">
-            <h2 className="result__heading display">Seberapa yakin aku, dari jawaban ke jawaban</h2>
+            <h2 className="result__heading display">Seyakin apa gue tiap kamu jawab</h2>
             <div className="result__sheet paper">
               <ConfidenceChart game={game} guess={guess} />
             </div>

@@ -39,7 +39,7 @@ export function QuestionScreen({ game, question, number, onAnswer, onAdvance, on
             <RestartIcon size={22} />
           </button>
         </div>
-        <p className="play__keys hand">Bisa juga jawab pakai keyboard: tekan hurufnya.</p>
+        <p className="play__keys hand">Bisa juga pake keyboard, pencet hurufnya aja.</p>
       </div>
 
       <QuestionCard key={question.id} question={question} number={number} onAnswer={onAnswer} onAdvance={onAdvance} />
