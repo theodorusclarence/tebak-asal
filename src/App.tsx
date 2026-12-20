@@ -4,8 +4,9 @@ import { DebugDrawer } from './components/DebugDrawer'
 import { QuestionScreen } from './components/QuestionScreen'
 import { Reveal } from './components/Reveal'
 import { StartScreen } from './components/StartScreen'
-import { answer, createGame, nextQuestion } from './game/engine'
+import { answer, createGame, finalGuess, nextQuestion, stopReason } from './game/engine'
 import type { GameState, Question } from './game/types'
+import { trackAnswer, trackReveal, trackStart } from './lib/analytics'
 
 type Phase = 'start' | 'play' | 'reveal' | 'result'
 
@@ -23,6 +24,7 @@ export default function App() {
     const fresh = createGame()
     const first = nextQuestion(fresh)
     setGame(fresh)
+    trackStart()
     setQuestion(first)
     setNumber(1)
     setPhase(first ? 'play' : 'reveal')
@@ -33,6 +35,7 @@ export default function App() {
     if (!question) return
     const next = answer(game, question.id, optionId)
     setGame(next)
+    trackAnswer(next)
     upNext.current = nextQuestion(next)
   }
 
@@ -41,6 +44,7 @@ export default function App() {
       setQuestion(upNext.current)
       setNumber((n) => n + 1)
     } else {
+      trackReveal(game, finalGuess(game), stopReason(game))
       setPhase('reveal')
     }
   }
