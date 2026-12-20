@@ -11,11 +11,11 @@ export const CONFIG: {
   priorFlatten: number
 } = {
   /** No stop for confidence or low gain before this many answers. */
-  minQuestions: 7,
+  minQuestions: 8,
   /** Hard stop. */
-  maxQuestions: 15,
+  maxQuestions: 25,
   /** Stop once the top region reaches this probability. */
-  confidentAt: 0.88,
+  confidentAt: 0.95,
   /** Stop once the best askable question is expected to remove fewer bits than this. */
   minGain: 0.03,
   /** Lowest P(answer | region), so one odd answer never zeroes the true region. */
@@ -171,7 +171,15 @@ export function rankQuestions(state: GameState): { questionId: string; gain: num
 const OPENER = 'angkot'
 
 /** Questions that feel like the same question. A game asks at most one of each family. */
-const FAMILIES = [['partikel-jawa', 'partikel-sumatra', 'partikel-timur']]
+const FAMILIES = [
+  ['partikel-jawa', 'partikel-sumatra', 'partikel-timur'],
+  ['tidak', 'tidak-timur'],
+  ['banget', 'banget-timur'],
+  ['aku-kamu-daerah', 'aku-kamu-jawa'],
+  ['sarapan', 'sarapan-jawa'],
+  ['bakwan', 'tahu-isi'],
+  ['lauk-ikan', 'kangen-masakan'],
+]
 
 function blockedByFamily(state: GameState, questionId: string): boolean {
   const family = FAMILIES.find((members) => members.includes(questionId))

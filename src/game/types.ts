@@ -1,7 +1,8 @@
 export type RegionId =
   | 'jabodetabek' | 'bandung' | 'jogja' | 'semarang' | 'surabaya' | 'malang' | 'bali' | 'ntt' | 'aceh' | 'medan'
   | 'padang' | 'palembang' | 'pekanbaru' | 'lampung' | 'makassar' | 'manado' | 'pontianak' | 'banjarmasin' | 'kaltim'
-  | 'ambon' | 'papua'
+  | 'ambon' | 'papua' | 'solo' | 'banyumas' | 'cirebon' | 'madura' | 'serang' | 'jambi' | 'bengkulu' | 'bangka'
+  | 'batam' | 'lombok' | 'palu' | 'kendari' | 'gorontalo' | 'palangkaraya' | 'ternate'
 
 export interface Region {
   id: RegionId

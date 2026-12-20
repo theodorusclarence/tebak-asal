@@ -1,8 +1,8 @@
 # Tebak Asal Daerah
 
-A mobile web game in Indonesian. It asks 7 to 15 everyday questions about slang, food and habits, never geography, then says one guess: "Kamu dari [Daerah]."
+A mobile web game in Indonesian. It asks 8 to 25 everyday questions about slang, food and habits, never geography, then says one guess: "Kamu dari [Daerah]."
 
-It runs fully in the browser. A Bayesian engine starts from a flattened population prior over 21 regions, picks each next question by expected information gain, and stops once one region reaches 88% after at least 7 answers.
+It runs fully in the browser. A Bayesian engine starts from a flattened population prior over 36 regions, picks each next question by expected information gain, and stops once one region reaches 95% after at least 8 answers. Newer regions borrow weights from the regions they sound most like (`BASES` in `src/game/questions.ts`) until a question names them.
 
 ## Run
 
