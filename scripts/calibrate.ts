@@ -20,9 +20,23 @@ const PROJECT_ID = process.env.POSTHOG_PROJECT_ID ?? '831460'
 const HOST = process.env.POSTHOG_HOST ?? 'https://us.posthog.com'
 /** Region ids from earlier versions of the game, mapped to the region that covers them now. */
 const RENAMED: Record<string, RegionId> = { jakarta: 'jabodetabek', bodetabek: 'jabodetabek' }
+/** Places players typed after "Daerah lain" that an existing region covers, lowercased without "kabupaten"/"kota". */
+const TYPED: Record<string, RegionId> = {
+  mojokerto: 'surabaya', sidoarjo: 'surabaya', gresik: 'surabaya', pasuruan: 'surabaya',
+  purwakarta: 'bandung', sukabumi: 'bandung', banjar: 'bandung', ciamis: 'bandung', garut: 'bandung', tasikmalaya: 'bandung',
+  cianjur: 'bandung', sumedang: 'bandung',
+  salatiga: 'semarang', kendal: 'semarang', demak: 'semarang', kudus: 'semarang',
+  purworejo: 'jogja', magelang: 'jogja', klaten: 'jogja',
+  kediri: 'kediri', tulungagung: 'kediri', blitar: 'kediri', madiun: 'kediri', ponorogo: 'kediri', nganjuk: 'kediri',
+  trenggalek: 'kediri', magetan: 'kediri', ngawi: 'kediri', pacitan: 'kediri',
+  indramayu: 'cirebon', banjarbaru: 'banjarmasin', martapura: 'banjarmasin', tanjungpinang: 'batam', bintan: 'batam',
+  'palangka raya': 'palangkaraya',
+}
 
 interface Verdict {
   actual: string | null
+  /** The place typed after "Daerah lain". */
+  other?: string | null
   answers: Record<string, string> | string | null
   at?: string
 }
@@ -32,7 +46,7 @@ async function fetchVerdicts(): Promise<Verdict[]> {
   if (!key) throw new Error('Set POSTHOG_PERSONAL_API_KEY (query:read) or pass --file=verdicts.json')
   const query = `
     select argMax(properties.actual, timestamp) as actual, argMax(properties.answers, timestamp) as answers,
-      max(timestamp) as at
+      max(timestamp) as at, argMax(properties.actual_other, timestamp) as other
     from events
     where event = 'game_verdict' and properties.game_id is not null
     group by properties.game_id
@@ -43,8 +57,8 @@ async function fetchVerdicts(): Promise<Verdict[]> {
     body: JSON.stringify({ query: { kind: 'HogQLQuery', query } }),
   })
   if (!response.ok) throw new Error(`PostHog ${response.status}: ${await response.text()}`)
-  const { results } = (await response.json()) as { results: [string | null, string | null, string][] }
-  return results.map(([actual, answers, at]) => ({ actual, answers, at }))
+  const { results } = (await response.json()) as { results: [string | null, string | null, string, string | null][] }
+  return results.map(([actual, answers, at, other]) => ({ actual, answers, at, other }))
 }
 
 const fileArg = process.argv.find((arg) => arg.startsWith('--file='))
@@ -55,7 +69,9 @@ const optionsOf = new Map(QUESTIONS.map((question) => [question.id, new Set(ques
 
 /** Games with a known home region, keeping only answers to questions and options that still exist. */
 const games = verdicts.flatMap((verdict) => {
-  const actual = RENAMED[verdict.actual ?? ''] ?? verdict.actual
+  const typed = (verdict.other ?? '').toLowerCase().replace(/^(kabupaten|kab\.?|kota)\s+/, '').trim()
+  const fromTyped = verdict.actual === 'lainnya' ? (TYPED[typed] ?? (regionIds.has(typed) ? typed : null)) : null
+  const actual = fromTyped ?? RENAMED[verdict.actual ?? ''] ?? verdict.actual
   if (!actual || !regionIds.has(actual)) return []
   const answers = typeof verdict.answers === 'string' ? JSON.parse(verdict.answers) : (verdict.answers ?? {})
   const kept = Object.entries(answers as Record<string, string>).filter(([q, o]) => optionsOf.get(q)?.has(o))

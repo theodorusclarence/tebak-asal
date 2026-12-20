@@ -87,6 +87,8 @@ const BASES: Partial<Record<RegionId, Partial<Record<RegionId, number>>>> = {
   banyumas: { semarang: 0.5, jogja: 0.5 },
   cirebon: { semarang: 0.5, bandung: 0.5 },
   madura: { surabaya: 1 },
+  // Mataraman Javanese is closer to Solo's than to Surabaya's: https://id.wikipedia.org/wiki/Bahasa_Jawa_Mataraman
+  kediri: { solo: 0.5, surabaya: 0.3, malang: 0.2 },
   serang: { bandung: 0.5, jabodetabek: 0.5 },
   jambi: { palembang: 0.7, pekanbaru: 0.3 },
   bengkulu: { palembang: 0.5, padang: 0.5 },
@@ -307,7 +309,7 @@ const KOSAKATA: Question[] = [
       aceh: 0.5, ntt: 0.08, ambon: 0.05, papua: 0.08, cirebon: 0.25, batam: 0.3, bengkulu: 0.05, jambi: 0.05, bangka: 0.08, lombok: 0.5,
     }),
     o('ora', '“Ora sik” / “Orak ah” / “Ore”', {
-      jateng: 0.6, surabaya: 0.1, malang: 0.08, lampung: 0.15, kaltim: 0.03, bali: 0.02, cirebon: 0.2, serang: 0.15,
+      jateng: 0.6, surabaya: 0.1, malang: 0.08, kediri: 0.4, lampung: 0.15, kaltim: 0.03, bali: 0.02, cirebon: 0.2, serang: 0.15,
     }, 0.004),
     o('beli', '“Beli/bli ah”', { cirebon: 0.7, banyumas: 0.08 }, 0.001),
     o('ndak', '“Ndak bisa” / “Nda’ dulu”', {
@@ -349,11 +351,11 @@ const KOSAKATA: Question[] = [
       serang: 0.45, cirebon: 0.15, banyumas: 0.15, madura: 0.3, batam: 0.2, bangka: 0.3,
     }),
     o('pol', '“Enak pol” / “enak tenan”', {
-      jateng: 0.55, solo: 0.6, surabaya: 0.45, malang: 0.58, madura: 0.2, banyumas: 0.1, lampung: 0.2, bali: 0.1, kaltim: 0.06,
+      jateng: 0.55, solo: 0.6, surabaya: 0.45, malang: 0.58, kediri: 0.5, madura: 0.2, banyumas: 0.1, lampung: 0.2, bali: 0.1, kaltim: 0.06,
       jabodetabek: 0.01,
     }, 0.01),
     o('pisan', '“Enak pisan”', { bandung: 0.5, cirebon: 0.6, serang: 0.45, jabodetabek: 0.015, lampung: 0.02 }, 0.003),
-    o('temen', '“Enak temen” / “enak nemen”', { banyumas: 0.75, surabaya: 0.15, cirebon: 0.25, madura: 0.1, malang: 0.03 }, 0.002),
+    o('temen', '“Enak temen” / “enak nemen”', { kediri: 0.25, banyumas: 0.75, surabaya: 0.15, cirebon: 0.25, madura: 0.1, malang: 0.03 }, 0.002),
     o('kali', '“Enak kali!” / “mangat that!”', { medan: 0.82, pekanbaru: 0.35, padang: 0.05, pontianak: 0.05, aceh: 0.75, batam: 0.45 }, 0.01),
     o('nian', '“Lemak nian” / “lamak bana”', {
       palembang: 0.82, padang: 0.72, pekanbaru: 0.22, lampung: 0.06, jambi: 0.8, bengkulu: 0.8, bangka: 0.4,
@@ -660,14 +662,15 @@ const MAKANAN: Question[] = [
   // https://www.detik.com/jabar/cirebon-raya/d-8712093/5-kuliner-sarapan-murah-meriah-di-dekat-stasiun-kejaksan-cirebon ,
   // https://nativeindonesia.com/kuliner-madura
   q('sarapan-jawa', 'makanan', 'Sarapan yang dijual pagi-pagi deket rumah dan cepet abis:', [
-    o('liwet', 'Nasi liwet / timlo', { solo: 0.7, jogja: 0.05, semarang: 0.05 }, 0.002),
+    o('liwet', 'Nasi liwet / timlo', { solo: 0.7, jogja: 0.05, semarang: 0.05, kediri: 0.05 }, 0.002),
     o('nasi-ayam', 'Nasi ayam / nasi pindang / mie kopyok', { semarang: 0.65, solo: 0.02, banyumas: 0.05, cirebon: 0.05 }, 0.002),
     o('gudeg', 'Gudeg', { jogja: 0.65, solo: 0.15, semarang: 0.15, banyumas: 0.05, cirebon: 0.02 }, 0.003),
     o('sroto', 'Sroto + mendoan', { banyumas: 0.7 }, 0.001),
     o('jamblang', 'Nasi jamblang / docang / nasi lengko', { cirebon: 0.75 }, 0.001),
     o('serpang', 'Nasi serpang / kaldu kokot', { madura: 0.6 }, 0.001),
-    o('pecel', 'Nasi pecel / lontong kupang / rawon', {
-      surabaya: 0.75, malang: 0.75, madura: 0.2, jogja: 0.1, solo: 0.1, semarang: 0.1, lampung: 0.2, bali: 0.1,
+    // Pecel tumpang is Kediri's: https://www.detik.com/jatim/kuliner/d-7372446/resep-nasi-pecel-tumpang-kuliner-khas-kediri
+    o('pecel', 'Nasi pecel / sego tumpang / rawon', {
+      surabaya: 0.75, malang: 0.75, kediri: 0.85, madura: 0.2, jogja: 0.1, solo: 0.1, semarang: 0.1, lampung: 0.2, bali: 0.1,
     }, 0.02),
     o('puyung', 'Nasi balap puyung', { lombok: 0.4 }, 0.001),
     none('Nasi uduk / lontong / nasi kuning / yang lain', {
@@ -923,7 +926,7 @@ const TRANSPORTASI: Question[] = [
       jogja: 0.9, solo: 0.9, semarang: 0.85, surabaya: 0.85, malang: 0.8, madura: 0.15, banyumas: 0.1, cirebon: 0.05, lampung: 0.1,
       bali: 0.03, kaltim: 0.03,
     }, 0.003),
-    o('maring', '“Arep maring endi?” / “Arep ning endi?”', { banyumas: 0.85, cirebon: 0.8, serang: 0.3, semarang: 0.05 }, 0.001),
+    o('maring', '“Arep maring endi?” / “Arep ning endi?”', { kediri: 0.3, banyumas: 0.85, cirebon: 0.8, serang: 0.3, semarang: 0.05 }, 0.001),
     o('dimma', '“Be’en entar dimma?”', { madura: 0.8 }, 0.001),
     o('mano', '“Nak ke mano?” / “Pai ka mano?”', {
       palembang: 0.78, jambi: 0.75, bengkulu: 0.72, padang: 0.78, pekanbaru: 0.4, lampung: 0.05, bangka: 0.05,
@@ -1144,7 +1147,8 @@ const KEBIASAAN: Question[] = [
       jabodetabek: 0.65, bandung: 0.55, malang: 0.3, serang: 0.35, lampung: 0.5, palembang: 0.42, jambi: 0.35, bengkulu: 0.36, medan: 0.15,
       padang: 0.2, pekanbaru: 0.2, batam: 0.15, bangka: 0.2, aceh: 0.1,
     }, 0.4),
-    skip({}, 0.04),
+    // Tulungagung's warkop culture: https://www.detik.com/jatim/budaya/d-8213473/cethe-tulungagung-kopi-rokok-dan-seni
+    o('cethe', 'Kopi cethe / kopi ijo', { kediri: 0.4, malang: 0.02, surabaya: 0.02, solo: 0.01 }, 0.002),
   ]),
 ]
 
