@@ -2,7 +2,17 @@
 
 A mobile web game in Indonesian. It asks 8 to 25 everyday questions about slang, food and habits, never geography, then says one guess: "Kamu dari [Daerah]."
 
-The game runs fully in the browser; a small Worker only answers `/api/stats`. A Bayesian engine starts from a flattened population prior over 36 regions, picks each next question by expected information gain, and stops once one region reaches 95% after at least 8 answers. Newer regions borrow weights from the regions they sound most like (`BASES` in `src/game/questions.ts`) until a question names them.
+**Play it at [tebak-asal.thcl.dev](https://tebak-asal.thcl.dev).**
+
+https://github.com/user-attachments/assets/69519b79-6063-4539-bc5f-1ee204cb0ebe
+
+## What the game saves
+
+No account, no name, no email. The game sends PostHog which option you picked for each question, a random ID for the round, the final guess and, if you tell it, whether the guess was right and where you're actually from. That's what makes the guesses better over time: `pnpm calibrate` turns those answers into the weights in `src/game/learned.ts`. OneDollarStats counts page views. Everything else stays in your browser, and every event is listed under [Analytics](#analytics).
+
+## How it works
+
+The game runs fully in the browser; a small Worker only answers `/api/stats`. A Bayesian engine starts from a flattened population prior over 38 regions, picks each next question by expected information gain, and stops once one region reaches 95% after at least 8 answers. Newer regions borrow weights from the regions they sound most like (`BASES` in `src/game/questions.ts`) until a question names them.
 
 ## Run
 
@@ -12,6 +22,8 @@ pnpm dev          # add ?debug=1 for live posteriors and per-question gain
 pnpm build
 pnpm run deploy   # Cloudflare Workers static assets, needs wrangler login or CLOUDFLARE_API_TOKEN
 ```
+
+`pnpm dev` never loads PostHog. `pnpm build` reads the public project key from `.env.production`, so if you deploy your own copy, replace that key with your own project's or delete the file, or your players' answers land in this game's analytics.
 
 ## Analytics
 
@@ -31,4 +43,8 @@ The result page's "Pemain lain aku tebak dari mana" reads guess counts from `/ap
 - `src/game/questions.ts`: the question bank and its per-region weights. `OUTSIDER_SHARE` blends every region with the national average.
 - `src/game/engine.ts`: prior, update, question choice, stopping rule (`CONFIG`).
 - `npx tsx scripts/simulate.ts --n=2000 --seed=1` simulates players per region and prints accuracy, question count and the main confusions.
-- `pnpm calibrate` learns from real games: it reads every game's last `game_verdict` from PostHog (needs `POSTHOG_PERSONAL_API_KEY` with query:read), counts which answers players from each region gave, and writes `src/game/learned.ts`. The engine blends those counts into the drafted weights, which count as `CONFIG.priorAnswers` (20) real answers. It prints real-game accuracy with and without the counts, scoring each game without its own answers, and leaves the file alone when the counts make that worse. It also refreshes `src/game/stats.ts`, the guess-count snapshot below. Commit the new `learned.ts` and `stats.ts` and push to deploy them.
+- `pnpm calibrate` learns from real games: it reads every game's last `game_verdict` from PostHog (needs `POSTHOG_PERSONAL_API_KEY` with query:read), counts which answers players from each region gave, and writes `src/game/learned.ts`. The engine blends those counts into the drafted weights, which count as `CONFIG.priorAnswers` (20) real answers. It prints real-game accuracy with and without the counts, scoring each game without its own answers, and leaves the file alone when the counts make that worse. It also refreshes `src/game/stats.ts`, the guess-count snapshot. Commit the new `learned.ts` and `stats.ts` and push to deploy them.
+
+## License
+
+[MIT](LICENSE). The fonts in `src/fonts` keep their own SIL Open Font License.

@@ -33,7 +33,15 @@ export function StartScreen({ prior, onStart }: Props) {
         <IndonesiaMap posterior={prior} scanning note="kamu di mana ya?" />
       </div>
 
-      <p className="start__fine">Cuma buat seru-seruan. Jawaban kamu disave secara anonim, biar tebakanku makin jago.</p>
+      <p className="start__fine">
+        Cuma buat seru-seruan. Jawaban kamu disave secara anonim, biar tebakanku makin jago.
+        <br />
+        Kodenya open source, cek di{' '}
+        <a href="https://github.com/theodorusclarence/tebak-asal" target="_blank" rel="noopener">
+          GitHub
+        </a>
+        .
+      </p>
     </main>
   )
 }
