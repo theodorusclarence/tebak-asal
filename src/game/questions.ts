@@ -600,20 +600,6 @@ const KEBIASAAN: Question[] = [
     skip({ bali: 0.5, palembang: 0.25 }),
   ], 'Yang kalau dipanggil nama doang, langsung dilaporin ke ibu.'),
 
-  q('gimana', 'kebiasaan', 'Temen cerita motornya mogok di tengah jalan. Balasan pertama kamu:', [
-    o('gimana', '“Lah, terus gimana?”', {
-      jakarta: 0.93, bodetabek: 0.9, lampung: 0.62, bandung: 0.38, kaltim: 0.55, bali: 0.4, jateng: 0.12, surabaya: 0.1, malang: 0.12,
-      makassar: 0.25, manado: 0.15, banjarmasin: 0.15, padang: 0.15, pekanbaru: 0.3, medan: 0.12, palembang: 0.1, pontianak: 0.2,
-    }),
-    o('piye', '“Lha terus piye?”', { jateng: 0.82, lampung: 0.2, surabaya: 0.05, malang: 0.08, kaltim: 0.04, bali: 0.03 }, 0.004),
-    o('yoopo', '“Lha yoopo se?”', { surabaya: 0.8, malang: 0.75 }, 0.004),
-    o('kumaha', '“Kumaha atuh?”', { bandung: 0.56, bodetabek: 0.05 }, 0.003),
-    o('cemana', '“Cemana jadinya?” / “Cak mano?” / “Cam mane?”', {
-      medan: 0.82, palembang: 0.82, pontianak: 0.7, pekanbaru: 0.5, padang: 0.08, lampung: 0.05, kaltim: 0.03,
-    }, 0.005),
-    skip({ padang: 0.6, banjarmasin: 0.68, makassar: 0.5, manado: 0.65, bali: 0.45, kaltim: 0.22, pekanbaru: 0.15 }, 0.04),
-  ], 'Bantuin dorong? Nanti dulu. Kepo dulu.'),
-
   q('cuaca', 'kebiasaan', 'Keluhan cuaca yang paling sering keluar dari mulut kamu:', [
     o('panas', '“Panasnya kayak simulasi neraka”', {
       surabaya: 0.78, semarang: 0.68, jakarta: 0.52, bodetabek: 0.58, medan: 0.5, makassar: 0.62, pontianak: 0.55, banjarmasin: 0.5,

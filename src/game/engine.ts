@@ -167,7 +167,7 @@ export function rankQuestions(state: GameState): { questionId: string; gain: num
   return ranked(state).map((entry) => ({ ...entry }))
 }
 
-/** Every game opens with this question, picked by the owner over the top-gain one (`gimana`). */
+/** Every game opens with this question, picked by the owner over the top-gain one. */
 const OPENER = 'angkot'
 
 /** The best unasked question that is not in the same category as the one just answered. */
