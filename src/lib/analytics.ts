@@ -1,4 +1,4 @@
-import { topRegions } from '../game/engine'
+import { finalPlace, topRegions } from '../game/engine'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
 
@@ -61,6 +61,7 @@ export function trackVerdict(
     actual: verdict === 'tepat' ? guess : actual,
     actual_rank: actual === 'lainnya' ? null : actual ? ranking.indexOf(actual) + 1 : 1,
     actual_other: actualOther,
+    guess_place: finalPlace(game)?.id ?? null,
     confidence: game.posterior[guess],
     questions: game.steps.length,
     answers: Object.fromEntries(game.steps.map((s) => [s.questionId, s.optionId])),
@@ -75,6 +76,7 @@ export function trackReveal(game: GameState, guess: RegionId, stop: string | nul
   capture('game_revealed', {
     game_id: gameId,
     guess,
+    guess_place: finalPlace(game)?.id ?? null,
     confidence: game.posterior[guess],
     questions: game.steps.length,
     stop_reason: stop,

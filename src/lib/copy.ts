@@ -1,5 +1,6 @@
+import { finalGuess, finalPlace } from '../game/engine'
 import { REGIONS } from '../game/regions'
-import type { CategoryId, Region, RegionId } from '../game/types'
+import type { CategoryId, GameState, Region, RegionId } from '../game/types'
 
 export const CATEGORY: Record<CategoryId, { label: string; tape: string }> = {
   kosakata: { label: 'Kata-kata', tape: 'tape--sky' },
@@ -14,6 +15,13 @@ export const OTHER = 'lainnya'
 
 export function regionOf(id: RegionId): Region {
   return REGIONS.find((r) => r.id === id)!
+}
+
+/** The guessed region as the reveal shows it: under its place's name when the game named one. */
+export function revealedOf(game: GameState): Region {
+  const region = regionOf(finalGuess(game))
+  const place = finalPlace(game)
+  return place ? { ...region, name: place.name } : region
 }
 
 export const percent = (p: number) => `${Math.round(p * 100)}%`
