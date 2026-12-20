@@ -226,12 +226,15 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  /* Base UI sets the keyboard's height here, so the drawer sits on top of it instead of under it. */
+  padding-bottom: var(--drawer-keyboard-inset, 0px);
 }
 
 .sheet {
   /* Extra paper below the layout viewport: fills the strip under Safari's floating toolbar,
-     and an overshooting swipe never shows a gap. */
-  --bleed: 160px;
+     and an overshooting swipe never shows a gap. It also runs under the keyboard, so the page
+     never shows between the two while the keyboard slides. */
+  --bleed: calc(160px + var(--drawer-keyboard-inset, 0px));
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -244,8 +247,17 @@
   background: var(--paper);
   outline: 0;
   transform: translateY(var(--drawer-swipe-movement-y));
-  transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+  transition:
+    transform 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+    height 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 0.3s cubic-bezier(0.32, 0.72, 0, 1);
   will-change: transform;
+}
+/* Searching: the whole screen above the keyboard, so more than a row or two of results shows. */
+.sheet[data-full] {
+  height: calc(100dvh - var(--drawer-keyboard-inset, 0px) + var(--bleed));
+  padding-top: env(safe-area-inset-top);
+  border-radius: 0;
 }
 .sheet[data-starting-style],
 .sheet[data-ending-style] {

@@ -17,14 +17,23 @@ interface Option {
   detail: string
   /** Everything a player might type to find this row, cities included. */
   search: string
+  /** Whole names that count as this row, lowercased: typing one exactly hides the "Kirim" row. */
+  names: string[]
 }
 
 const OPTIONS: Option[] = [
   ...REGIONS.map((r) => {
     const [name, detail = ''] = r.label.split(/ \((.*)\)$/)
-    return { id: r.id, name, detail: detail.replaceAll('/', ', '), search: `${r.name} ${r.label}` }
+    const cities = detail.replace(/^[^:]*: /, '').split('/')
+    return {
+      id: r.id,
+      name,
+      detail: detail.replaceAll('/', ', '),
+      search: `${r.name} ${r.label}`,
+      names: [r.name, name, ...cities].map((n) => n.trim().toLowerCase()),
+    }
   }).sort((a, b) => a.name.localeCompare(b.name, 'id')),
-  { id: OTHER, name: 'Daerah lain', detail: 'Nggak ada di daftar? Tulis sendiri', search: '' },
+  { id: OTHER, name: 'Daerah lain', detail: 'Nggak ada di daftar? Tulis sendiri', search: '', names: [] },
 ]
 
 interface Props {
@@ -42,6 +51,8 @@ interface Props {
 export function RegionPicker({ id, exclude, places, value, onChange }: Props) {
   const wide = useWideLayout()
   const [open, setOpen] = useState(false)
+  // Once the search field takes focus, the drawer fills the screen above the keyboard until it closes.
+  const [full, setFull] = useState(false)
   const [query, setQuery] = useState('')
   const typed = query.trim()
   const popup = useRef<HTMLDivElement>(null)
@@ -54,15 +65,18 @@ export function RegionPicker({ id, exclude, places, value, onChange }: Props) {
       name: place.name,
       detail: region.name,
       search: `${place.name} ${region.name}`,
+      names: [place.name.toLowerCase()],
     }))
     return [...cities, ...OPTIONS.filter((o) => o.id !== exclude)]
   }, [exclude, places])
   const items = useMemo(() => Combobox.createItems(options, { getValue: (o) => o.id, getLabel: (o) => o.name }), [options])
   const selected = options.find((o) => o.id === value)
 
-  // "Daerah lain" stays at the bottom whatever the player types, so a miss always has somewhere to go.
+  // "Daerah lain" stays at the bottom whatever the player types, so a miss always has somewhere to go,
+  // unless what they typed is exactly a listed name: then sending it as typed would only duplicate that row.
+  const exact = typed ? options.some((o) => o.names.includes(typed.toLowerCase())) : false
   const filter = (option: Option, query: string) =>
-    option.id === OTHER || contains(option, query, (o) => o.search)
+    option.id === OTHER ? !exact : contains(option, query, (o) => o.search)
 
   const select = (next: Pick | null) => {
     onChange(next ?? '', typed)
@@ -142,7 +156,13 @@ export function RegionPicker({ id, exclude, places, value, onChange }: Props) {
       open={open}
       onOpenChange={setOpen}
     >
-      <Drawer.Root open={open} onOpenChange={setOpen}>
+      <Drawer.Root
+        open={open}
+        onOpenChange={(next) => {
+          setOpen(next)
+          if (!next) setFull(false)
+        }}
+      >
         <Drawer.Trigger id={id} className="picker__field picker__field--button">
           <span className={selected ? 'picker__value' : 'picker__placeholder'}>
             {selected?.name ?? 'Pilih daerah kamu…'}
@@ -154,12 +174,13 @@ export function RegionPicker({ id, exclude, places, value, onChange }: Props) {
             <Drawer.Backdrop className="sheet__backdrop" />
             <Drawer.Viewport className="sheet__viewport">
               {/* A tap opens the list without the keyboard; tapping the search field brings it up. */}
-              <Drawer.Popup className="sheet" initialFocus={(type) => type !== 'touch'}>
+              <Drawer.Popup className="sheet" data-full={full || undefined} initialFocus={(type) => type !== 'touch'}>
                 <div className="sheet__head">
                   <span className="sheet__grip" aria-hidden="true" />
                   <Drawer.Title className="sheet__title display">Aslinya dari mana?</Drawer.Title>
                   <Combobox.Input
                     className="picker__field picker__input sheet__search"
+                    onFocus={() => setFull(true)}
                     placeholder="Cari kota atau daerah…"
                     aria-label="Cari kota atau daerah"
                     enterKeyHint="search"
