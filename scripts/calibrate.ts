@@ -31,6 +31,11 @@ const TYPED: Record<string, RegionId> = {
   trenggalek: 'kediri', magetan: 'kediri', ngawi: 'kediri', pacitan: 'kediri',
   indramayu: 'cirebon', banjarbaru: 'banjarmasin', martapura: 'banjarmasin', tanjungpinang: 'batam', bintan: 'batam',
   'palangka raya': 'palangkaraya',
+  jakarta: 'jabodetabek', cibitung: 'jabodetabek', cikarang: 'jabodetabek', matraman: 'jabodetabek',
+  cilegon: 'serang', pandeglang: 'serang', lebak: 'serang',
+  purbalingga: 'banyumas', tegal: 'banyumas', brebes: 'banyumas', kebumen: 'banyumas', cilacap: 'banyumas',
+  banjarnegara: 'banyumas', pemalang: 'banyumas',
+  grobogan: 'semarang', luwu: 'makassar', prabumulih: 'palembang', banyuasin: 'palembang',
 }
 
 interface Verdict {
@@ -94,7 +99,7 @@ function rankOf(game: (typeof games)[number], counts: AnswerCounts | null): numb
   const posterior = { ...createGame().prior }
   for (const [questionId, optionId] of game.answers) {
     const question = QUESTIONS.find((q) => q.id === questionId)!
-    const row = buildTable(question, counts ? counts[questionId] : undefined).rows.get(optionId)!
+    const row = buildTable(question, counts?.[questionId] ?? {}).rows.get(optionId)!
     for (const region of REGIONS) posterior[region.id] *= row[region.id]
   }
   return topRegions(posterior, REGIONS.length).findIndex((entry) => entry.region === game.actual) + 1

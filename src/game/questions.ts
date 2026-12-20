@@ -574,7 +574,8 @@ const MAKANAN: Question[] = [
     o('pempek', 'Pempek / laksan / burgo, iya pagi-pagi', {
       palembang: 0.55, lampung: 0.1, jambi: 0.12, bengkulu: 0.08, bangka: 0.04, batam: 0.01,
     }, 0.005),
-    o('gemuk', 'Nasi gemuk / nasi lemak', { jambi: 0.55, batam: 0.5, pekanbaru: 0.1, palembang: 0.04, bengkulu: 0.05, medan: 0.03 }, 0.003),
+    // Sold for breakfast all over Palembang too: https://palembang.tribunnews.com/2020/07/17/asal-usul-nasi-gemuk-ternyata-hidangan-sakral-di-palembang-kelas-hotel-bintang-5-untuk-perayaan-ini
+    o('gemuk', 'Nasi gemuk / nasi lemak', { jambi: 0.55, batam: 0.5, pekanbaru: 0.1, palembang: 0.3, bengkulu: 0.05, medan: 0.03 }, 0.003),
     o('bakmi', 'Bakmi / mie koba', { bangka: 0.55, batam: 0.05, palembang: 0.03 }, 0.002),
     o('rebus', 'Ubi / kasbi / kasoami / pisang rebus', { papua: 0.35, ambon: 0.3, ntt: 0.25, kendari: 0.25, ternate: 0.3, lombok: 0.01 }, 0.01),
     skip({
