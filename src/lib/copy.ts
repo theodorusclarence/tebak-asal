@@ -15,6 +15,9 @@ export function regionOf(id: RegionId): Region {
 
 export const percent = (p: number) => `${Math.round(p * 100)}%`
 
+/** Whole numbers with Indonesian thousands dots: 12345 → "12.345". */
+export const count = (n: number) => n.toLocaleString('id-ID')
+
 /** The handwritten aside on the map: how warm the trail is, never where it leads. */
 export function trailNote(confidence: number, answered: number): string {
   if (answered === 0) return 'masih gelap…'

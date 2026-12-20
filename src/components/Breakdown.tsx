@@ -4,7 +4,7 @@ import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
 import { trackMadeByClick, trackVerdict } from '../lib/analytics'
-import { CATEGORY, percent, regionOf } from '../lib/copy'
+import { CATEGORY, count, percent, regionOf } from '../lib/copy'
 import { useGuessStats, useWideLayout } from '../lib/hooks'
 import { ConfidenceChart } from './ConfidenceChart'
 import { CategoryIcon, CheckIcon, CrossIcon, DropIcon, RestartIcon } from './icons'
@@ -287,12 +287,12 @@ export function Breakdown({ game, onReplay }: Props) {
             <p className="crowd__line">
               {guessedHere > 0 ? (
                 <>
-                  Dari {crowdGames} pemain, <strong>{atLeastOne(guessedHere / crowdGames)}</strong> aku tebak dari{' '}
+                  Dari {count(crowdGames)} pemain, <strong>{atLeastOne(guessedHere / crowdGames)}</strong> aku tebak dari{' '}
                   <strong>{region.name}</strong>, sama kayak kamu.
                 </>
               ) : (
                 <>
-                  Dari {crowdGames} pemain, belum ada yang aku tebak dari <strong>{region.name}</strong>. Kamu yang
+                  Dari {count(crowdGames)} pemain, belum ada yang aku tebak dari <strong>{region.name}</strong>. Kamu yang
                   pertama!
                 </>
               )}
