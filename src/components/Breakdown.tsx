@@ -5,7 +5,7 @@ import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
 import { trackMadeByClick, trackVerdict } from '../lib/analytics'
 import { CATEGORY, percent, regionOf } from '../lib/copy'
-import { useWideLayout } from '../lib/hooks'
+import { useGuessStats, useWideLayout } from '../lib/hooks'
 import { ConfidenceChart } from './ConfidenceChart'
 import { CategoryIcon, CheckIcon, CrossIcon, DropIcon, RestartIcon } from './icons'
 import { IndonesiaMap } from './IndonesiaMap'
@@ -33,6 +33,7 @@ export function Breakdown({ game, onReplay }: Props) {
   useEffect(() => {
     title.current?.focus({ preventScroll: true })
   }, [])
+  const { games: crowdGames, guesses: crowdGuesses } = useGuessStats()
 
   const guess = finalGuess(game)
   const region = regionOf(guess)
@@ -43,6 +44,12 @@ export function Breakdown({ game, onReplay }: Props) {
   const podium = ranking.slice(0, 3)
   const actualRegion = actual === OTHER ? '' : actual
   const actualRank = actualRegion ? ranking.findIndex((r) => r.region === actualRegion) + 1 : 0
+
+  const crowd = Object.entries(crowdGuesses) as [RegionId, number][]
+  const crowdTop = crowd.slice(0, 5)
+  const crowdMax = (crowd[0]?.[1] ?? 0) / crowdGames
+  const guessedHere = crowdGuesses[guess] ?? 0
+  const guessRank = guessedHere > 0 ? crowd.findIndex(([id]) => id === guess) + 1 : crowd.length + 1
 
   const leakList = leaks(game, guess, 3)
   const strongest = Math.max(...leakList.map((l) => l.score), 0)
@@ -272,6 +279,35 @@ export function Breakdown({ game, onReplay }: Props) {
           </section>
         )}
 
+        <section className="result__section">
+          <h2 className="result__heading display">
+            Pemain lain aku <span className="hl">tebak dari mana</span>
+          </h2>
+          <div className="result__sheet paper">
+            <p className="crowd__line">
+              {guessedHere > 0 ? (
+                <>
+                  Dari {crowdGames} pemain, <strong>{atLeastOne(guessedHere / crowdGames)}</strong> aku tebak dari{' '}
+                  <strong>{region.name}</strong>, sama kayak kamu.
+                </>
+              ) : (
+                <>
+                  Dari {crowdGames} pemain, belum ada yang aku tebak dari <strong>{region.name}</strong>. Kamu yang
+                  pertama!
+                </>
+              )}
+            </p>
+            <ol className="podium__list">
+              {crowdTop.map(([id, n], i) => (
+                <PodiumRow key={id} rank={i + 1} region={id} p={n / crowdGames} max={crowdMax} mine={id === guess} />
+              ))}
+              {guessRank > crowdTop.length && (
+                <PodiumRow rank={guessRank} region={guess} p={guessedHere / crowdGames} max={crowdMax} mine outside />
+              )}
+            </ol>
+          </div>
+        </section>
+
         {!wide && share}
 
         <button className="btn btn--block result__replay" onClick={onReplay}>
@@ -297,12 +333,15 @@ function PodiumRow({
   rank,
   region,
   p,
+  max = 1,
   mine,
   outside,
 }: {
   rank: number
   region: RegionId
   p: number
+  /** The share that fills the bar. */
+  max?: number
   mine?: boolean
   outside?: boolean
 }) {
@@ -314,9 +353,12 @@ function PodiumRow({
         {mine && <span className="podium__you hand">← kamu</span>}
       </span>
       <span className="podium__bar" aria-hidden="true">
-        <span style={{ width: `${Math.max(2, p * 100)}%` }} />
+        <span style={{ width: `${Math.max(2, (p / max) * 100)}%` }} />
       </span>
-      <span className="podium__p">{percent(p)}</span>
+      <span className="podium__p">{atLeastOne(p)}</span>
     </li>
   )
 }
+
+/** Rounds like percent(), but a share that rounds to nothing still reads as "<1%". */
+const atLeastOne = (p: number) => (p > 0 && p < 0.005 ? '<1%' : percent(p))

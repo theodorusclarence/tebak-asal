@@ -183,6 +183,15 @@
   text-align: right;
 }
 
+/* ── Who else got this guess ─────────────────────────────────────────── */
+
+.crowd__line {
+  text-wrap: pretty;
+}
+.crowd__line strong {
+  font-weight: 900;
+}
+
 /* ── Sections ────────────────────────────────────────────────────────── */
 
 .result__heading {
