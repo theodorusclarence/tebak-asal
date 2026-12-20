@@ -1,4 +1,5 @@
 import { finalGuess, finalPlace } from '../game/engine'
+import { PLACES } from '../game/places'
 import { REGIONS } from '../game/regions'
 import type { CategoryId, GameState, Region, RegionId } from '../game/types'
 
@@ -17,11 +18,19 @@ export function regionOf(id: RegionId): Region {
   return REGIONS.find((r) => r.id === id)!
 }
 
+/**
+ * A region's name for the player. Regions with places go by their wider name ("Surabaya Raya"),
+ * so naming the region never reads like naming its main city.
+ */
+export function regionName(id: RegionId): string {
+  const region = regionOf(id)
+  return PLACES[id] ? region.label.split(' (')[0] : region.name
+}
+
 /** The guessed region as the reveal shows it: under its place's name when the game named one. */
 export function revealedOf(game: GameState): Region {
-  const region = regionOf(finalGuess(game))
-  const place = finalPlace(game)
-  return place ? { ...region, name: place.name } : region
+  const guess = finalGuess(game)
+  return { ...regionOf(guess), name: finalPlace(game)?.name ?? regionName(guess) }
 }
 
 export const percent = (p: number) => `${Math.round(p * 100)}%`
