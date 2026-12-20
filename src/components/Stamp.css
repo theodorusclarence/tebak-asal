@@ -43,6 +43,13 @@
   text-wrap: balance;
 }
 
+.stamp__city {
+  display: block;
+  margin-top: 4px;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
 .stamp--slam {
   animation: stamp-slam 0.46s 0.32s both;
 }

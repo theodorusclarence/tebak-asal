@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { finalGuess } from '../game/engine'
 import type { GameState } from '../game/types'
-import { regionOf } from '../lib/copy'
+import { stampOf } from '../lib/copy'
 import { usePrefersReducedMotion } from '../lib/hooks'
 import { ArrowIcon } from './icons'
 import { IndonesiaMap } from './IndonesiaMap'
@@ -36,7 +36,7 @@ interface Props {
 export function Reveal({ game, onContinue }: Props) {
   const reduced = usePrefersReducedMotion()
   const guess = useMemo(() => finalGuess(game), [game])
-  const region = regionOf(guess)
+  const stamp = stampOf(guess)
   const [stage, setStage] = useState<Stage>(reduced ? 'done' : 'dim')
   const button = useRef<HTMLButtonElement>(null)
 
@@ -113,7 +113,7 @@ export function Reveal({ game, onContinue }: Props) {
                 <span>Hasil tebakan</span>
                 <span>No. {String(game.steps.length).padStart(3, '0')}</span>
               </div>
-              <Stamp name={region.name} slam={!reduced} />
+              <Stamp {...stamp} slam={!reduced} />
             </div>
           )}
         </div>

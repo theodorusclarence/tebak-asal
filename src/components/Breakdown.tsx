@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { finalGuess, leaks, stopReason, topRegions } from '../game/engine'
+import { areaConfidence, finalGuess, leaks, sameArea, stopReason, topRegions } from '../game/engine'
 import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
 import { trackVerdict } from '../lib/analytics'
-import { CATEGORY, percent, regionOf } from '../lib/copy'
+import { CATEGORY, percent, regionOf, stampOf } from '../lib/copy'
 import { useWideLayout } from '../lib/hooks'
 import { ConfidenceChart } from './ConfidenceChart'
 import { CategoryIcon, CheckIcon, CrossIcon, DropIcon, RestartIcon } from './icons'
@@ -36,7 +36,8 @@ export function Breakdown({ game, onReplay }: Props) {
 
   const guess = finalGuess(game)
   const region = regionOf(guess)
-  const confidence = game.posterior[guess]
+  const stamp = stampOf(guess)
+  const confidence = areaConfidence(game.posterior, guess)
   const reason = stopReason(game)
   const asked = game.steps.length
 
@@ -44,6 +45,7 @@ export function Breakdown({ game, onReplay }: Props) {
   const podium = ranking.slice(0, 3)
   const actualRegion = actual === OTHER ? '' : actual
   const actualRank = actualRegion ? ranking.findIndex((r) => r.region === actualRegion) + 1 : 0
+  const nearMiss = !!actualRegion && sameArea(actualRegion, guess)
 
   const leakList = leaks(game, guess, 3)
   const strongest = Math.max(...leakList.map((l) => l.score), 0)
@@ -58,6 +60,7 @@ export function Breakdown({ game, onReplay }: Props) {
         questions={asked}
         confidence={confidence}
         verdict={verdict === 'meleset' && !actual ? null : verdict}
+        nearMiss={nearMiss}
         actualName={actualRegion ? regionOf(actualRegion).name : otherSent ? otherPlace : undefined}
       />
     </section>
@@ -65,12 +68,14 @@ export function Breakdown({ game, onReplay }: Props) {
 
   return (
     <main className="result">
-      <h1 className="visually-hidden">Hasil: Kamu dari {region.name}.</h1>
+      <h1 className="visually-hidden">
+        Hasil: Kamu dari {stamp.name}.{stamp.city && ` Kayaknya ${stamp.city}.`}
+      </h1>
       <div className="result__lead">
         <section className="result__hero" aria-label="Tebakanku">
           <IndonesiaMap posterior={game.posterior} lockOn={guess} showName />
           <div className="result__stamp">
-            <Stamp name={region.name} />
+            <Stamp {...stamp} />
           </div>
           <p className="result__why">
             Yakin <strong>{percent(confidence)}</strong> abis <strong>{asked} soal</strong>.{' '}
@@ -181,7 +186,12 @@ export function Breakdown({ game, onReplay }: Props) {
               {actualRegion && (
                 <div className="podium" aria-live="polite">
                   <p className="podium__verdict">
-                    {actualRank <= 3 ? (
+                    {nearMiss ? (
+                      <>
+                        <span className="hl">Nyaris!</span> {region.area}-nya bener, cuma kotanya meleset. Aslinya{' '}
+                        <strong>{regionOf(actualRegion).name}</strong>.
+                      </>
+                    ) : actualRank <= 3 ? (
                       <>
                         <strong>{regionOf(actualRegion).name}</strong> ada di{' '}
                         <span className="hl">urutan {actualRank}</span> tebakanku. Tipis!

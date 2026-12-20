@@ -5,6 +5,9 @@ import type { Region } from './types'
  * metro area or province depending on what the name covers. The engine flattens it
  * (population ^ CONFIG.priorFlatten) before using it as a prior.
  *
+ * `area` groups neighbouring regions the game can mix up. The reveal names the area first and the
+ * region as its best guess inside it.
+ *
  * `map` uses the projection of the island outlines in src/map/islands.ts:
  *   x = (longitude − 94.5°E) × 2.13,  y = (6.5°N − latitude) × 2.13 + 1
  * Aceh and Papua sit mid-province instead of on Banda Aceh and Jayapura, which are so close to
@@ -13,10 +16,10 @@ import type { Region } from './types'
 export const REGIONS: Region[] = [
   { id: 'jabodetabek', name: 'Jabodetabek', label: 'Jabodetabek (Jakarta/Bogor/Depok/Tangerang/Bekasi)', population: 33, map: { x: 26.3, y: 28.0 } },
   { id: 'bandung', name: 'Bandung', label: 'Bandung & Priangan', population: 8.8, map: { x: 27.9, y: 29.5 } },
-  { id: 'jogja', name: 'Jogja', label: 'Jogja (DIY & sekitarnya)', population: 3.8, map: { x: 33.8, y: 31.5 } },
-  { id: 'semarang', name: 'Semarang', label: 'Semarang & Pantura Jateng', population: 6.2, map: { x: 33.9, y: 29.7 } },
-  { id: 'surabaya', name: 'Surabaya', label: 'Surabaya (plus Sidoarjo/Gresik)', population: 9.9, map: { x: 38.9, y: 30.3 } },
-  { id: 'malang', name: 'Malang', label: 'Malang Raya (Malang/Batu)', population: 3.7, map: { x: 38.6, y: 31.8 } },
+  { id: 'jogja', name: 'Jogja', label: 'Jogja (DIY & sekitarnya)', area: 'Jateng & DIY', population: 3.8, map: { x: 33.8, y: 31.5 } },
+  { id: 'semarang', name: 'Semarang', label: 'Semarang & Pantura Jateng', area: 'Jateng & DIY', population: 6.2, map: { x: 33.9, y: 29.7 } },
+  { id: 'surabaya', name: 'Surabaya', label: 'Surabaya (plus Sidoarjo/Gresik)', area: 'Jawa Timur', population: 9.9, map: { x: 38.9, y: 30.3 } },
+  { id: 'malang', name: 'Malang', label: 'Malang Raya (Malang/Batu)', area: 'Jawa Timur', population: 3.7, map: { x: 38.6, y: 31.8 } },
   { id: 'bali', name: 'Bali', label: 'Bali', population: 4.4, map: { x: 44.1, y: 33.0 } },
   { id: 'ntt', name: 'NTT', label: 'NTT (Kupang & sekitarnya)', population: 5.5, map: { x: 62.3, y: 36.2 } },
   { id: 'aceh', name: 'Aceh', label: 'Aceh', population: 5.4, map: { x: 5.4, y: 5.6 } },

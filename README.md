@@ -1,6 +1,6 @@
 # Tebak Asal Daerah
 
-A mobile web game in Indonesian. It asks 7 to 15 everyday questions about slang, food and habits, never geography, then says one guess: "Kamu dari [Daerah]."
+A mobile web game in Indonesian. It asks 7 to 15 everyday questions about slang, food and habits, never geography, then says one guess: "Kamu dari [Daerah]." Neighbouring regions it often mixes up share an area (Jateng & DIY, Jawa Timur); then the stamp names the area and adds "kayaknya [Kota]", and a miss inside that area counts as "Nyaris!".
 
 It runs fully in the browser. A Bayesian engine starts from a flattened population prior over 21 regions, picks each next question by expected information gain, and stops once one region reaches 88% after at least 7 answers.
 
@@ -21,7 +21,7 @@ PostHog records every answer so the weights can be recalibrated from real player
 
 - `question_answered`: `question_id`, `option_id`, `position`, `top_region`, `top_p`
 - `game_revealed`: `guess`, `confidence`, `questions`, `stop_reason`
-- `game_verdict`: `verdict`, `guess`, `actual` (`lainnya` when the player picked "Daerah lain"), `actual_other` (the place they then typed), `actual_rank`, and `answers` as a question → option map
+- `game_verdict`: `verdict`, `guess`, `actual` (`lainnya` when the player picked "Daerah lain"), `actual_other` (the place they then typed), `same_area` (a miss inside the guessed area), `actual_rank`, and `answers` as a question → option map
 
 ## Tune
 

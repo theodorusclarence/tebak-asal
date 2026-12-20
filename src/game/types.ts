@@ -9,6 +9,8 @@ export interface Region {
   name: string
   /** Longer label for pickers, e.g. "Malang Raya (Malang/Batu)" */
   label: string
+  /** The wider area the reveal names when several regions share it, e.g. "Jawa Timur". */
+  area?: string
   /** Relative population weight before flattening. */
   population: number
   /** Map position in the 0–100 × 0–40 viewBox of the Indonesia SVG. */

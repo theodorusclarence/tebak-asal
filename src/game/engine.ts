@@ -211,8 +211,32 @@ export function nextQuestion(state: GameState): Question | null {
   return QUESTION_BY_ID.get(bestAskable(state)!.questionId)!
 }
 
+const AREA_OF = new Map<RegionId, string>(REGIONS.map((region) => [region.id, region.area ?? region.id]))
+
+/** Chance that the player is from `region`'s area, or from `region` itself when it has none. */
+export function areaConfidence(posterior: Posterior, region: RegionId): number {
+  let total = 0
+  for (const id of REGION_IDS) if (AREA_OF.get(id) === AREA_OF.get(region)) total += posterior[id]
+  return total
+}
+
+export function sameArea(a: RegionId, b: RegionId): boolean {
+  return AREA_OF.get(a) === AREA_OF.get(b)
+}
+
+/** The likeliest region inside the likeliest area, so the area the reveal names is the best bet. */
 export function finalGuess(state: GameState): RegionId {
-  return topRegions(state.posterior, 1)[0].region
+  const ranking = topRegions(state.posterior, REGION_IDS.length)
+  let best = ranking[0]
+  let bestArea = areaConfidence(state.posterior, best.region)
+  for (const entry of ranking) {
+    const p = areaConfidence(state.posterior, entry.region)
+    if (p > bestArea) {
+      best = entry
+      bestArea = p
+    }
+  }
+  return best.region
 }
 
 /** Answers that pointed toward `guess`, strongest first. Answers that pointed away are left out. */

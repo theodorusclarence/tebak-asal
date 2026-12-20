@@ -13,6 +13,12 @@ export function regionOf(id: RegionId): Region {
   return REGIONS.find((r) => r.id === id)!
 }
 
+/** What the stamp says: the area first, and the region inside it when it has one. */
+export function stampOf(id: RegionId): { name: string; city?: string } {
+  const region = regionOf(id)
+  return region.area ? { name: region.area, city: region.name } : { name: region.name }
+}
+
 export const percent = (p: number) => `${Math.round(p * 100)}%`
 
 /** The handwritten aside on the map: how warm the trail is, never where it leads. */

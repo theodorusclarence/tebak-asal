@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Region } from '../game/types'
+import { stampOf } from '../lib/copy'
 import { CARD_H, CARD_W, drawCard } from '../share/drawCard'
 import { DownloadIcon, ShareIcon } from './icons'
 import './ShareCard.css'
@@ -9,6 +10,8 @@ interface Props {
   questions: number
   confidence: number
   verdict: 'tepat' | 'meleset' | null
+  /** The miss landed in the right area, just the wrong region. */
+  nearMiss?: boolean
   /** Where the player is really from, after a miss. */
   actualName?: string
 }
@@ -18,7 +21,7 @@ const FILE_NAME = 'tebak-asal-daerah.png'
 const toBlob = (canvas: HTMLCanvasElement) =>
   new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
 
-export function ShareCard({ guess, questions, confidence, verdict, actualName }: Props) {
+export function ShareCard({ guess, questions, confidence, verdict, nearMiss, actualName }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const file = useRef<File | null>(null)
   // Where the share sheet can carry the image, it replaces the text-only links below.
@@ -27,22 +30,27 @@ export function ShareCard({ guess, questions, confidence, verdict, actualName }:
 
   const url = window.location.origin + window.location.pathname
   const site = (window.location.host + window.location.pathname).replace(/\/$/, '')
+  const { name, city } = stampOf(guess.id)
   const text =
     verdict === 'tepat'
-      ? `Ditebak dari ${guess.name} cuma dari ${questions} soal receh, eh bener. Kamu ketebak juga nggak?`
+      ? `Ditebak dari ${name} cuma dari ${questions} soal receh, eh bener. Kamu ketebak juga nggak?`
       : verdict === 'meleset' && actualName
-        ? `Ditebak dari ${guess.name}, padahal aslinya ${actualName}. Kamu ketebak nggak?`
-        : `Katanya sih dari ${guess.name}. Coba, kamu ditebak dari mana?`
+        ? nearMiss
+          ? `Ditebak dari ${name}, nyaris! Aslinya ${actualName}. Kamu ketebak nggak?`
+          : `Ditebak dari ${name}, padahal aslinya ${actualName}. Kamu ketebak nggak?`
+        : `Katanya sih dari ${name}${city ? `, kayaknya ${city}` : ''}. Coba, kamu ditebak dari mana?`
 
   useEffect(() => {
     let stale = false
     if (!canvas.current) return
     drawCard(canvas.current, {
-      name: guess.name,
+      name,
+      city,
       point: guess.map,
       questions,
       confidence,
       verdict,
+      nearMiss,
       actualName,
       site,
     })
@@ -56,7 +64,7 @@ export function ShareCard({ guess, questions, confidence, verdict, actualName }:
     return () => {
       stale = true
     }
-  }, [guess, questions, confidence, verdict, actualName, site])
+  }, [guess, name, city, questions, confidence, verdict, nearMiss, actualName, site])
 
   // iPhones save downloads to Files; sharing the image alone offers "Save Image" to Photos.
   const save = async () => {
@@ -100,7 +108,7 @@ export function ShareCard({ guess, questions, confidence, verdict, actualName }:
           height={CARD_H}
           className={`share__canvas${ready ? ' share__canvas--ready' : ''}`}
           role="img"
-          aria-label={`Kartu hasil: Kamu dari ${guess.name}.`}
+          aria-label={`Kartu hasil: Kamu dari ${name}.`}
         />
       </div>
 

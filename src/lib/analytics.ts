@@ -1,4 +1,4 @@
-import { topRegions } from '../game/engine'
+import { sameArea, topRegions } from '../game/engine'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
 
@@ -61,6 +61,7 @@ export function trackVerdict(
     actual: verdict === 'tepat' ? guess : actual,
     actual_rank: actual === 'lainnya' ? null : actual ? ranking.indexOf(actual) + 1 : 1,
     actual_other: actualOther,
+    same_area: actual && actual !== 'lainnya' ? sameArea(actual, guess) : undefined,
     confidence: game.posterior[guess],
     questions: game.steps.length,
     answers: Object.fromEntries(game.steps.map((s) => [s.questionId, s.optionId])),

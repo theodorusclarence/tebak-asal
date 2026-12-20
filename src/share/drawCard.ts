@@ -5,13 +5,17 @@ export const CARD_W = 1080
 export const CARD_H = 1920
 
 export interface CardData {
-  /** The guessed region's name, as in "Kamu dari {name}." */
+  /** The guessed area's or region's name, as in "Kamu dari {name}." */
   name: string
+  /** The best guess inside the area, written under the stamp: "kayaknya {city}". */
+  city?: string
   /** The guessed region's map point. */
   point: { x: number; y: number }
   questions: number
   confidence: number
   verdict: 'tepat' | 'meleset' | null
+  /** The miss landed in the right area, just the wrong region. */
+  nearMiss?: boolean
   /** The player's real region, when the guess missed and they told us. */
   actualName?: string
   /** Shown at the bottom, e.g. "tebak.example.com". */
@@ -160,7 +164,7 @@ const STAMP_TOP = 1015
  * The stamp is inked on its own layer so it can be worn down, then multiplied onto the card.
  * Returns the y of its bottom edge so the lines after it can follow.
  */
-function drawStamp(ctx: CanvasRenderingContext2D, name: string): number {
+function drawStamp(ctx: CanvasRenderingContext2D, name: string, city?: string): number {
   const w = 940
   const layer = document.createElement('canvas')
   const s = layer.getContext('2d')!
@@ -172,16 +176,18 @@ function drawStamp(ctx: CanvasRenderingContext2D, name: string): number {
   }
 
   // One line when it stays big; a long two-word name ("Kalimantan Timur") breaks in two instead.
+  // A stamp with a city line under it stays on one line longer, so the card keeps its height.
   let lines = [text]
   let size = fitted(text, 196)
   const spaces = [...text.matchAll(/ /g)].map((m) => m.index)
-  if (size < 140 && spaces.length > 0) {
+  if (size < (city ? 100 : 140) && spaces.length > 0) {
     const split = spaces.reduce((best, i) => (Math.abs(i - text.length / 2) < Math.abs(best - text.length / 2) ? i : best))
     lines = [text.slice(0, split), text.slice(split + 1)]
     size = Math.min(...lines.map((line) => fitted(line, 132)))
   }
   const advance = size * 0.98
-  const h = Math.round(150 + lines.length * advance + 60)
+  const cityH = city ? 84 : 0
+  const h = Math.round(150 + lines.length * advance + cityH + 60)
 
   layer.width = w
   layer.height = h
@@ -202,6 +208,10 @@ function drawStamp(ctx: CanvasRenderingContext2D, name: string): number {
   s.stroke()
 
   lines.forEach((line, i) => s.fillText(line, w / 2, 150 + (i + 0.78) * advance))
+  if (city) {
+    s.font = `700 64px ${HAND}`
+    s.fillText(`kayaknya ${city}`, w / 2, 150 + lines.length * advance + 52)
+  }
   s.font = `900 40px ${BODY}`
   spaced(s, 11)
   s.fillText('KAMU DARI', w / 2 + 5, 118)
@@ -271,13 +281,13 @@ export async function drawCard(canvas: HTMLCanvasElement, data: CardData): Promi
   ctx.fillText('dari mana.', CARD_W / 2, 518)
 
   drawMap(ctx, data)
-  let y = drawStamp(ctx, data.name) + 78
+  let y = drawStamp(ctx, data.name, data.city) + 78
   if (data.verdict) {
     const line =
       data.verdict === 'tepat'
         ? 'Tepat sasaran!'
         : data.actualName
-          ? `Meleset! Aslinya dari ${data.actualName}.`
+          ? `${data.nearMiss ? 'Nyaris!' : 'Meleset!'} Aslinya dari ${data.actualName}.`
           : 'Eh, meleset.'
     // A typed "Daerah lain" place can be long, so shrink the line until it fits the card.
     let size = data.verdict === 'tepat' ? 84 : 68
