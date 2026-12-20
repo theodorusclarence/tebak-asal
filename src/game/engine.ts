@@ -167,8 +167,15 @@ export function rankQuestions(state: GameState): { questionId: string; gain: num
   return ranked(state).map((entry) => ({ ...entry }))
 }
 
+/** Every game opens with this question, picked by the owner over the top-gain one (`gimana`). */
+const OPENER = 'angkot'
+
 /** The best unasked question that is not in the same category as the one just answered. */
 function bestAskable(state: GameState): { questionId: string; gain: number } | null {
+  if (state.steps.length === 0) {
+    const opener = ranked(state).find((entry) => entry.questionId === OPENER)
+    if (opener) return opener
+  }
   const last = state.steps.at(-1)
   const lastCategory = last ? QUESTION_BY_ID.get(last.questionId)!.category : null
   return ranked(state).find((entry) => QUESTION_BY_ID.get(entry.questionId)!.category !== lastCategory) ?? null
