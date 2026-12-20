@@ -68,7 +68,7 @@ export function Reveal({ game, onContinue }: Props) {
           <p className="reveal__line hand" aria-hidden={stamped}>
             {!locked && (
               <>
-                Bentar, gue mikir dulu
+                Bentar, aku mikir dulu
                 <span className="reveal__dots">
                   <i>.</i>
                   <i>.</i>

@@ -267,7 +267,7 @@ export async function drawCard(canvas: HTMLCanvasElement, data: CardData): Promi
   ctx.font = `104px ${DISPLAY}`
   highlight(ctx, CARD_W / 2 + 6, 494, ctx.measureText('dari mana.').width + 50, 64)
   ctx.fillStyle = INK
-  ctx.fillText('Gue tebak kamu', CARD_W / 2, 410)
+  ctx.fillText('Tebak', CARD_W / 2, 410)
   ctx.fillText('dari mana.', CARD_W / 2, 518)
 
   drawMap(ctx, data)

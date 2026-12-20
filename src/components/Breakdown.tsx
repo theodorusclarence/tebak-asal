@@ -14,9 +14,9 @@ import { Stamp } from './Stamp'
 import './Breakdown.css'
 
 const STOP_COPY = {
-  confident: 'Gue stop karena udah cukup yakin.',
-  'low-gain': 'Gue stop karena sisa soalnya nggak bakal banyak ngebantu.',
-  max: 'Gue stop karena jatah soalnya abis.',
+  confident: 'Aku stop karena udah cukup yakin.',
+  'low-gain': 'Aku stop karena sisa soalnya nggak bakal banyak ngebantu.',
+  max: 'Aku stop karena jatah soalnya abis.',
 }
 
 interface Props {
@@ -61,7 +61,7 @@ export function Breakdown({ game, onReplay }: Props) {
     <main className="result">
       <h1 className="visually-hidden">Hasil: Kamu dari {region.name}.</h1>
       <div className="result__lead">
-        <section className="result__hero" aria-label="Tebakan gue">
+        <section className="result__hero" aria-label="Tebakanku">
           <IndonesiaMap posterior={game.posterior} lockOn={guess} showName />
           <div className="result__stamp">
             <Stamp name={region.name} />
@@ -135,12 +135,12 @@ export function Breakdown({ game, onReplay }: Props) {
                     {actualRank <= 3 ? (
                       <>
                         <strong>{regionOf(actual).name}</strong> ada di{' '}
-                        <span className="hl">urutan {actualRank}</span> tebakan gue. Tipis!
+                        <span className="hl">urutan {actualRank}</span> tebakanku. Tipis!
                       </>
                     ) : (
                       <>
                         <strong>{regionOf(actual).name}</strong> malah <span className="hl">di luar 3 besar</span>{' '}
-                        (urutan {actualRank} dari {ranking.length}). Kali ini gue kecolongan.
+                        (urutan {actualRank} dari {ranking.length}). Kali ini aku kecolongan.
                       </>
                     )}
                   </p>
@@ -214,7 +214,7 @@ export function Breakdown({ game, onReplay }: Props) {
 
         {asked > 0 && (
           <section className="result__section">
-            <h2 className="result__heading display">Seyakin apa gue tiap kamu jawab</h2>
+            <h2 className="result__heading display">Seyakin apa aku tiap kamu jawab</h2>
             <div className="result__sheet paper">
               <ConfidenceChart game={game} guess={guess} />
             </div>

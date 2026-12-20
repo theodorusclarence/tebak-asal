@@ -38,7 +38,7 @@ export function ConfidenceChart({ game, guess }: { game: GameState; guess: Regio
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Grafik yakinnya gue: dari ${percent(start.p)} di awal jadi ${percent(last.p)} abis ${n} soal.`}
+        aria-label={`Grafik yakinnya aku: dari ${percent(start.p)} di awal jadi ${percent(last.p)} abis ${n} soal.`}
       >
         {/* Axes, a little crooked on purpose. */}
         <path className="chart__axis" d={`M${LEFT - 2} ${TOP - 6}Q${LEFT - 3.5} 70 ${LEFT - 1.5} ${BOTTOM + 3}`} />
@@ -107,7 +107,7 @@ export function ConfidenceChart({ game, guess }: { game: GameState; guess: Regio
           </>
         ) : (
           <>
-            Dari jawaban pertama, tebakan gue nggak pindah-pindah dari <strong>{regionOf(guess).name}</strong>.
+            Dari jawaban pertama, tebakanku nggak pindah-pindah dari <strong>{regionOf(guess).name}</strong>.
           </>
         )}
       </figcaption>
