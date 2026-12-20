@@ -3,7 +3,7 @@ import { finalGuess, leaks, topRegions } from '../game/engine'
 import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
-import { trackVerdict } from '../lib/analytics'
+import { trackMadeByClick, trackVerdict } from '../lib/analytics'
 import { CATEGORY, percent, regionOf } from '../lib/copy'
 import { useWideLayout } from '../lib/hooks'
 import { ConfidenceChart } from './ConfidenceChart'
@@ -270,6 +270,16 @@ export function Breakdown({ game, onReplay }: Props) {
           <RestartIcon />
           Main lagi
         </button>
+
+        <a
+          className="result__credit hand"
+          href="https://theodorusclarence.com/?utm_source=tebak-asal&utm_medium=referral&utm_campaign=made-by"
+          target="_blank"
+          rel="noopener"
+          onClick={trackMadeByClick}
+        >
+          made by clarence
+        </a>
       </div>
     </main>
   )
