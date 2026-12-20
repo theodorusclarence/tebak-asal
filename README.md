@@ -21,7 +21,7 @@ PostHog records every answer so the weights can be recalibrated from real player
 
 - `question_answered`: `question_id`, `option_id`, `position`, `top_region`, `top_p`
 - `game_revealed`: `guess`, `confidence`, `questions`, `stop_reason`
-- `game_verdict`: `verdict`, `guess`, `actual`, `actual_rank`, and `answers` as a question → option map
+- `game_verdict`: `verdict`, `guess`, `actual` (`lainnya` when the player picked "Daerah lain"), `actual_rank`, and `answers` as a question → option map
 
 ## Tune
 

@@ -13,6 +13,9 @@ import { ShareCard } from './ShareCard'
 import { Stamp } from './Stamp'
 import './Breakdown.css'
 
+/** The verdict picker's way out for players whose home isn't one of the regions. */
+const OTHER = 'lainnya'
+
 const STOP_COPY = {
   confident: 'Aku stop karena udah cukup yakin.',
   'low-gain': 'Aku stop karena sisa soalnya nggak bakal banyak ngebantu.',
@@ -26,7 +29,7 @@ interface Props {
 
 export function Breakdown({ game, onReplay }: Props) {
   const [verdict, setVerdict] = useState<'tepat' | 'meleset' | null>(null)
-  const [actual, setActual] = useState<RegionId | ''>('')
+  const [actual, setActual] = useState<RegionId | typeof OTHER | ''>('')
   const wide = useWideLayout()
 
   const guess = finalGuess(game)
@@ -37,7 +40,8 @@ export function Breakdown({ game, onReplay }: Props) {
 
   const ranking = topRegions(game.posterior, REGIONS.length)
   const podium = ranking.slice(0, 3)
-  const actualRank = actual ? ranking.findIndex((r) => r.region === actual) + 1 : 0
+  const actualRegion = actual === OTHER ? '' : actual
+  const actualRank = actualRegion ? ranking.findIndex((r) => r.region === actualRegion) + 1 : 0
 
   const leakList = leaks(game, guess, 3)
   const strongest = Math.max(...leakList.map((l) => l.score), 0)
@@ -52,7 +56,7 @@ export function Breakdown({ game, onReplay }: Props) {
         questions={asked}
         confidence={confidence}
         verdict={verdict === 'meleset' && !actual ? null : verdict}
-        actual={actual ? regionOf(actual) : undefined}
+        actual={actualRegion ? regionOf(actualRegion) : undefined}
       />
     </section>
   )
@@ -115,7 +119,7 @@ export function Breakdown({ game, onReplay }: Props) {
                   id="actual-region"
                   value={actual}
                   onChange={(e) => {
-                    const value = e.target.value as RegionId | ''
+                    const value = e.target.value as RegionId | typeof OTHER | ''
                     setActual(value)
                     if (value) trackVerdict(game, guess, 'meleset', value)
                   }}
@@ -126,30 +130,39 @@ export function Breakdown({ game, onReplay }: Props) {
                       {r.label}
                     </option>
                   ))}
+                  <option value={OTHER}>Daerah lain</option>
                 </select>
               </div>
 
-              {actual && (
+              {actual === OTHER && (
+                <div className="podium" aria-live="polite">
+                  <p className="podium__verdict">
+                    Daerah kamu belum ada di daftarku. Jawaban kamu tetep kesimpen anonim, biar aku bisa belajar.
+                  </p>
+                </div>
+              )}
+
+              {actualRegion && (
                 <div className="podium" aria-live="polite">
                   <p className="podium__verdict">
                     {actualRank <= 3 ? (
                       <>
-                        <strong>{regionOf(actual).name}</strong> ada di{' '}
+                        <strong>{regionOf(actualRegion).name}</strong> ada di{' '}
                         <span className="hl">urutan {actualRank}</span> tebakanku. Tipis!
                       </>
                     ) : (
                       <>
-                        <strong>{regionOf(actual).name}</strong> malah <span className="hl">di luar 3 besar</span>{' '}
+                        <strong>{regionOf(actualRegion).name}</strong> malah <span className="hl">di luar 3 besar</span>{' '}
                         (urutan {actualRank} dari {ranking.length}). Kali ini aku kecolongan.
                       </>
                     )}
                   </p>
                   <ol className="podium__list">
                     {podium.map((row, i) => (
-                      <PodiumRow key={row.region} rank={i + 1} {...row} mine={row.region === actual} />
+                      <PodiumRow key={row.region} rank={i + 1} {...row} mine={row.region === actualRegion} />
                     ))}
                     {actualRank > 3 && (
-                      <PodiumRow rank={actualRank} region={actual} p={game.posterior[actual]} mine outside />
+                      <PodiumRow rank={actualRank} region={actualRegion} p={game.posterior[actualRegion]} mine outside />
                     )}
                   </ol>
                 </div>
