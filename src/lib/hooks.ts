@@ -13,6 +13,17 @@ export function useMediaQuery(query: string): boolean {
 
 export const usePrefersReducedMotion = () => useMediaQuery('(prefers-reduced-motion: reduce)')
 
+/** False while the tab is in the background, so timed steps can wait for the player. */
+export function usePageVisible(): boolean {
+  return useSyncExternalStore(
+    (onChange) => {
+      document.addEventListener('visibilitychange', onChange)
+      return () => document.removeEventListener('visibilitychange', onChange)
+    },
+    () => document.visibilityState === 'visible',
+  )
+}
+
 /** Matches the two-column breakpoint in the stylesheets. */
 export const useWideLayout = () => useMediaQuery('(min-width: 900px)')
 

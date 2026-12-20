@@ -175,7 +175,7 @@
 .podium__bar span {
   display: block;
   height: 100%;
-  background: repeating-linear-gradient(-58deg, var(--hl) 0 4px, #f6c42d 4px 5.5px);
+  background: repeating-linear-gradient(-58deg, var(--hl) 0 4px, var(--hl-deep) 4px 5.5px);
 }
 .podium__p {
   font-size: 14.5px;
@@ -271,7 +271,7 @@
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .result__credit:hover {
     color: var(--ink);
   }

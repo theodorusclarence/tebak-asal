@@ -24,6 +24,7 @@
   --ink: #221d19;
   --ink-soft: #5e554c;
   --hl: #ffd23f;
+  --hl-deep: #f6c42d;
   --red: #c8423a;
   --green: #1f6b3d;
   --line: rgb(34 29 25 / 0.14);
@@ -40,7 +41,8 @@
 
   --shadow-paper: 0 1px 0 rgb(34 29 25 / 0.06), 0 14px 26px -16px rgb(34 29 25 / 0.45);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --page-pad: 16px;
+  /* Clears the notch when a phone is turned sideways (the page is viewport-fit=cover). */
+  --page-pad: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
 *,
@@ -87,7 +89,10 @@ select {
   color: inherit;
 }
 
-button {
+button,
+a,
+select,
+input {
   touch-action: manipulation;
 }
 
@@ -199,7 +204,7 @@ button {
   display: flex;
   width: 100%;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .btn:hover {
     transform: translateY(-1px);
     box-shadow: 0 5px 0 var(--ink);
@@ -231,7 +236,7 @@ button {
   background: rgb(34 29 25 / 0.12);
   transform: scale(0.94);
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .icon-btn:hover {
     background: rgb(34 29 25 / 0.08);
   }

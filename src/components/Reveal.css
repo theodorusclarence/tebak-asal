@@ -7,10 +7,14 @@
   place-items: center;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 24px var(--page-pad);
+  padding: max(24px, env(safe-area-inset-top)) var(--page-pad) max(24px, env(safe-area-inset-bottom));
   background: rgb(27 23 20);
   color: var(--bg);
   animation: reveal-dim 0.6s ease-out both;
+}
+/* It takes focus only so screen readers land in it; the whole room is the target, so no ring. */
+.reveal:focus-visible {
+  outline: none;
 }
 @keyframes reveal-dim {
   from {

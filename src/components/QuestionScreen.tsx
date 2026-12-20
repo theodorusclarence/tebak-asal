@@ -82,9 +82,9 @@ function QuestionCard({
   }
 
   // A new question starts at the top of the page, with focus on its text.
+  // The first one needs no scroll (start already did it) but still takes focus from the start button.
   useEffect(() => {
-    if (number === 1) return
-    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+    if (number > 1) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
     heading.current?.focus({ preventScroll: true })
   }, [number, reduced])
 

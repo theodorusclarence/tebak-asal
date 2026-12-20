@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { finalGuess, leaks, topRegions } from '../game/engine'
 import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
@@ -27,6 +27,12 @@ export function Breakdown({ game, onReplay }: Props) {
   const [otherPlace, setOtherPlace] = useState('')
   const [otherSent, setOtherSent] = useState(false)
   const wide = useWideLayout()
+  const title = useRef<HTMLHeadingElement>(null)
+
+  // The reveal's button is gone, so focus lands on the result's title instead of the page body.
+  useEffect(() => {
+    title.current?.focus({ preventScroll: true })
+  }, [])
 
   const guess = finalGuess(game)
   const region = regionOf(guess)
@@ -58,7 +64,9 @@ export function Breakdown({ game, onReplay }: Props) {
 
   return (
     <main className="result">
-      <h1 className="visually-hidden">Hasil: Kamu dari {region.name}.</h1>
+      <h1 className="visually-hidden" ref={title} tabIndex={-1}>
+        Hasil: Kamu dari {region.name}.
+      </h1>
       <div className="result__lead">
         <section className="result__hero" aria-label="Tebakanku">
           <IndonesiaMap posterior={game.posterior} lockOn={guess} showName />
