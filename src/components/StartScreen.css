@@ -45,6 +45,9 @@
   align-self: stretch;
   margin-top: 24px;
 }
+.start__go > svg {
+  margin-inline: 0 -3px;
+}
 
 
 .start__fine {
