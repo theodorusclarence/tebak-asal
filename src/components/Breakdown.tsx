@@ -1,11 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { finalGuess, finalPlace, leaks, topRegions } from '../game/engine'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { finalGuess, finalPlace, leaks, placePosterior, topRegions } from '../game/engine'
 import { PLACES } from '../game/places'
 import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
 import { trackMadeByClick, trackVerdict } from '../lib/analytics'
-import { CATEGORY, count, OTHER, percent, regionOf, revealedOf } from '../lib/copy'
+import { CATEGORY, count, OTHER, percent, regionName, regionOf, revealedOf } from '../lib/copy'
 import { useGuessStats, useWideLayout } from '../lib/hooks'
 import { ConfidenceChart } from './ConfidenceChart'
 import { CategoryIcon, CheckIcon, CrossIcon, DropIcon, RestartIcon } from './icons'
@@ -41,9 +41,10 @@ export function Breakdown({ game, onReplay }: Props) {
   const { games: crowdGames, guesses: crowdGuesses } = useGuessStats()
 
   const guess = finalGuess(game)
-  const region = revealedOf(game)
+  const region = useMemo(() => revealedOf(game), [game])
   const place = finalPlace(game)
-  const confidence = game.posterior[guess]
+  // Naming a city is only as sure as the region times the city within it.
+  const confidence = game.posterior[guess] * (place ? placePosterior(game)![0].p : 1)
   const asked = game.steps.length
 
   const ranking = topRegions(game.posterior, REGIONS.length)
@@ -135,7 +136,7 @@ export function Breakdown({ game, onReplay }: Props) {
               <RegionPicker
                 id="actual-region"
                 exclude={guess}
-                places={place ? PLACES[guess]!.filter((p) => p.id !== place.id) : undefined}
+                places={PLACES[guess]?.filter((p) => p.id !== place?.id)}
                 value={actual}
                 onChange={(value, query) => {
                   const place = value === OTHER ? query.slice(0, 40) : ''
@@ -192,7 +193,8 @@ export function Breakdown({ game, onReplay }: Props) {
               {actualPlace && (
                 <div className="podium" aria-live="polite">
                   <p className="podium__verdict">
-                    Ooh, <strong>{actualPlace.name}</strong>. Masih {regionOf(guess).label.split(' (')[0]}, cuma beda kota. Dikit lagi!
+                    Ooh, <strong>{actualPlace.name}</strong>.{' '}
+                    {place ? `Masih ${regionName(guess)}, cuma beda kota. Dikit lagi!` : `Itu masih ${regionName(guess)}, berarti aku bener dong!`}
                   </p>
                 </div>
               )}
@@ -300,11 +302,11 @@ export function Breakdown({ game, onReplay }: Props) {
               {guessedHere > 0 ? (
                 <>
                   Dari {count(crowdGames)} pemain, <strong>{atLeastOne(guessedHere / crowdGames)}</strong> aku tebak dari{' '}
-                  <strong>{region.name}</strong>, sama kayak kamu.
+                  <strong>{regionName(guess)}</strong>, sama kayak kamu.
                 </>
               ) : (
                 <>
-                  Dari {count(crowdGames)} pemain, belum ada yang aku tebak dari <strong>{region.name}</strong>. Kamu yang
+                  Dari {count(crowdGames)} pemain, belum ada yang aku tebak dari <strong>{regionName(guess)}</strong>. Kamu yang
                   pertama!
                 </>
               )}

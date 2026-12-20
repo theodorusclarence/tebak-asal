@@ -20,7 +20,7 @@ export function StartScreen({ prior, onStart }: Props) {
           <span className="hl">dari mana.</span>
         </h1>
         <p className="start__pitch">
-          Jawab {CONFIG.minQuestions} sampai {CONFIG.maxQuestions} soal receh tentang kebiasaan, makanan, sama cara ngomong
+          Jawab {CONFIG.minQuestions} sampai {CONFIG.maxQuestions + CONFIG.maxPlaceQuestions} soal receh tentang kebiasaan, makanan, sama cara ngomong
           kamu. Aku nebaknya sekali doang, di akhir.
         </p>
         <button className="btn btn--primary btn--big start__go" onClick={onStart}>
