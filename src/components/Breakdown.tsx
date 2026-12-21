@@ -214,8 +214,9 @@ export function Breakdown({ game, initialVerdict, onReplay }: Props) {
                       </>
                     ) : (
                       <>
-                        <strong>{regionName(actualRegion)}</strong> malah <span className="hl">di luar 3 besar</span>{' '}
-                        (urutan {actualRank} dari {ranking.length}). Kali ini aku kecolongan.
+                        <strong>{regionName(actualRegion)}</strong> baru muncul di{' '}
+                        <span className="hl">urutan {actualRank} tebakanku</span>, dari {ranking.length} daerah. Kali ini
+                        aku kecolongan.
                       </>
                     )}
                   </p>
