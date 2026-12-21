@@ -151,18 +151,54 @@
 }
 
 .reveal__next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   width: 100%;
-  min-height: 62px;
+  min-height: 128px;
   margin-top: 26px;
 }
-.reveal__next .btn {
+.reveal__choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  animation: rise-in 0.4s var(--ease-out) both;
+}
+.reveal__choices .btn {
   border-color: var(--bg);
   color: var(--ink);
   box-shadow: 0 4px 0 rgb(238 231 218 / 0.35);
-  animation: rise-in 0.4s var(--ease-out) both;
 }
-.reveal__next .btn:focus-visible {
+.reveal__choices .btn:not(.btn--primary) {
+  background: var(--bg);
+}
+.reveal__next :focus-visible {
   outline-color: var(--bg);
+}
+
+.reveal__skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: rgb(238 231 218 / 0.75);
+  font-weight: 800;
+  cursor: pointer;
+  animation: rise-in 0.4s 0.08s var(--ease-out) both;
+  transition: color 0.12s var(--ease-out);
+}
+.reveal__skip:active {
+  color: rgb(238 231 218 / 0.5);
+}
+@media (hover: hover) and (pointer: fine) {
+  .reveal__skip:hover {
+    color: var(--bg);
+  }
 }
 
 @media (min-width: 900px) {
@@ -178,31 +214,24 @@
   }
 }
 
-/* Countdown around the arrow: fills once, then the button taps itself. */
-.reveal__timer {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  flex: none;
-}
+/* Countdown beside "Ada deh": fills once, then it taps itself. */
 .reveal__ring {
-  position: absolute;
-  inset: 0;
+  width: 22px;
+  height: 22px;
+  flex: none;
   transform: rotate(-90deg);
 }
 .reveal__ring circle {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
+  stroke: currentColor;
+  stroke-width: 4;
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: reveal-timer linear forwards;
 }
 .reveal__ring .reveal__ring-track {
-  stroke: rgb(34 29 25 / 0.18);
+  stroke: rgb(238 231 218 / 0.2);
   stroke-dasharray: none;
   stroke-dashoffset: 0;
   animation: none;

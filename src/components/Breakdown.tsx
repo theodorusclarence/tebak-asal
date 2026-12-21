@@ -4,7 +4,7 @@ import { PLACES } from '../game/places'
 import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
-import { trackMadeByClick, trackVerdict } from '../lib/analytics'
+import { trackMadeByClick, trackVerdict, type Verdict } from '../lib/analytics'
 import { CATEGORY, cheerOf, count, OTHER, percent, regionName, regionOf, revealedOf } from '../lib/copy'
 import { useGuessStats, useWideLayout } from '../lib/hooks'
 import { ConfidenceChart } from './ConfidenceChart'
@@ -21,11 +21,13 @@ const RegionPicker = lazy(() => loadPicker().then((m) => ({ default: m.RegionPic
 
 interface Props {
   game: GameState
+  /** What the player already picked on the reveal, if anything. */
+  initialVerdict: Verdict | null
   onReplay: () => void
 }
 
-export function Breakdown({ game, onReplay }: Props) {
-  const [verdict, setVerdict] = useState<'tepat' | 'meleset' | null>(null)
+export function Breakdown({ game, initialVerdict, onReplay }: Props) {
+  const [verdict, setVerdict] = useState<Verdict | null>(initialVerdict)
   const [actual, setActual] = useState<Pick | ''>('')
   const [otherPlace, setOtherPlace] = useState('')
   const [otherSent, setOtherSent] = useState(false)

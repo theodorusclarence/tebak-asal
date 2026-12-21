@@ -6,7 +6,7 @@ import { Reveal } from './components/Reveal'
 import { StartScreen } from './components/StartScreen'
 import { answer, createGame, finalGuess, nextQuestion, stopReason } from './game/engine'
 import type { GameState, Question } from './game/types'
-import { trackAnswer, trackReveal, trackStart } from './lib/analytics'
+import { trackAnswer, trackReveal, trackStart, trackVerdict, type Verdict } from './lib/analytics'
 
 type Phase = 'start' | 'play' | 'reveal' | 'result'
 
@@ -17,6 +17,7 @@ export default function App() {
   const [game, setGame] = useState<GameState>(createGame)
   const [question, setQuestion] = useState<Question | null>(null)
   const [number, setNumber] = useState(1)
+  const [verdict, setVerdict] = useState<Verdict | null>(null)
   // Chosen the moment an answer lands, shown once the answered card has animated away.
   const upNext = useRef<Question | null>(null)
 
@@ -50,7 +51,10 @@ export default function App() {
     }
   }
 
-  const toResult = () => {
+  const toResult = (picked: Verdict | null) => {
+    // "Meleset" still needs the real home, which the result page asks for.
+    if (picked === 'tepat') trackVerdict(game, finalGuess(game), 'tepat')
+    setVerdict(picked)
     setPhase('result')
     window.scrollTo({ top: 0 })
   }
@@ -75,7 +79,7 @@ export default function App() {
 
       {phase === 'reveal' && <Reveal game={game} onContinue={toResult} />}
 
-      {phase === 'result' && <Breakdown game={game} onReplay={start} />}
+      {phase === 'result' && <Breakdown game={game} initialVerdict={verdict} onReplay={start} />}
 
       {DEBUG && <DebugDrawer game={game} />}
     </>

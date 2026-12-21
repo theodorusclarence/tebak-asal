@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { finalGuess } from '../game/engine'
 import type { GameState } from '../game/types'
+import type { Verdict } from '../lib/analytics'
 import { revealedOf } from '../lib/copy'
 import { usePageVisible, usePrefersReducedMotion } from '../lib/hooks'
-import { ArrowIcon } from './icons'
+import { CheckIcon, CrossIcon } from './icons'
 import { IndonesiaMap } from './IndonesiaMap'
 import { Stamp } from './Stamp'
 import './Reveal.css'
@@ -25,12 +26,12 @@ const NEXT: Record<Stage, { stage: Stage; after: number } | null> = {
   done: null,
 }
 
-/** How long the result stays before the button taps itself and opens the details. */
-const AUTO_CONTINUE_MS = 1500
+/** How long the player has to say bener or meleset before "Ada deh" taps itself. */
+const AUTO_CONTINUE_MS = 2000
 
 interface Props {
   game: GameState
-  onContinue: () => void
+  onContinue: (verdict: Verdict | null) => void
 }
 
 export function Reveal({ game, onContinue }: Props) {
@@ -59,7 +60,7 @@ export function Reveal({ game, onContinue }: Props) {
     if (stage === 'done') button.current?.focus({ preventScroll: true })
   }, [stage])
 
-  // The countdown ring on the button fills, then the button taps itself.
+  // The countdown ring on "Ada deh" fills, then it taps itself.
   // Reduced motion gets no ring and no timer: the player taps when ready.
   // Leaving the tab drops the ring, so it starts over with the timer on return.
   const continueRef = useRef(onContinue)
@@ -68,7 +69,7 @@ export function Reveal({ game, onContinue }: Props) {
   })
   useEffect(() => {
     if (stage !== 'done' || reduced || !visible) return
-    const timer = window.setTimeout(() => continueRef.current(), AUTO_CONTINUE_MS)
+    const timer = window.setTimeout(() => continueRef.current(null), AUTO_CONTINUE_MS)
     return () => clearTimeout(timer)
   }, [stage, reduced, visible])
 
@@ -138,25 +139,48 @@ export function Reveal({ game, onContinue }: Props) {
 
         <div className="reveal__next">
           {stage === 'done' && (
-            <button
-              ref={button}
-              className="btn btn--primary btn--block"
-              onClick={(e) => {
-                e.stopPropagation()
-                onContinue()
-              }}
-            >
-              Liat detail
-              <span className="reveal__timer" aria-hidden="true">
+            <>
+              <div className="reveal__choices">
+                <button
+                  className="btn btn--primary"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onContinue('tepat')
+                  }}
+                >
+                  <CheckIcon />
+                  Bener!
+                </button>
+                <button
+                  className="btn"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onContinue('meleset')
+                  }}
+                >
+                  <CrossIcon />
+                  Meleset
+                </button>
+              </div>
+              {/* The quiet way out, and the one that runs out on its own. Focus starts here so
+                  an Enter mashed through the suspense never answers for the player. */}
+              <button
+                ref={button}
+                className="reveal__skip"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onContinue(null)
+                }}
+              >
+                Ada deh
                 {!reduced && visible && (
-                  <svg className="reveal__ring" viewBox="0 0 36 36">
-                    <circle className="reveal__ring-track" cx="18" cy="18" r="16" />
-                    <circle cx="18" cy="18" r="16" pathLength="1" style={{ animationDuration: `${AUTO_CONTINUE_MS}ms` }} />
+                  <svg className="reveal__ring" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle className="reveal__ring-track" cx="18" cy="18" r="15" />
+                    <circle cx="18" cy="18" r="15" pathLength="1" style={{ animationDuration: `${AUTO_CONTINUE_MS}ms` }} />
                   </svg>
                 )}
-                <ArrowIcon size={18} />
-              </span>
-            </button>
+              </button>
+            </>
           )}
         </div>
       </div>

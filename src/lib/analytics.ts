@@ -42,6 +42,8 @@ export function trackAnswer(game: GameState) {
   })
 }
 
+export type Verdict = 'tepat' | 'meleset'
+
 /**
  * One event per verdict carrying every answer, so calibrating weights needs no joins. `actual` is
  * 'lainnya' when the player's home isn't one of the regions; `actualOther` is the place they type.
@@ -49,7 +51,7 @@ export function trackAnswer(game: GameState) {
 export function trackVerdict(
   game: GameState,
   guess: RegionId,
-  verdict: 'tepat' | 'meleset',
+  verdict: Verdict,
   actual?: RegionId | 'lainnya',
   actualOther?: string,
   actualPlace?: string,
