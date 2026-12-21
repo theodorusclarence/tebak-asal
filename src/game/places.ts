@@ -19,6 +19,7 @@ export const PLACES: Partial<Record<RegionId, Place[]>> = {
     { id: 'gresik', name: 'Gresik', population: 1.3 },
     { id: 'mojokerto', name: 'Mojokerto', population: 1.3 },
     { id: 'pasuruan', name: 'Pasuruan', population: 1.8 },
+    { id: 'lamongan', name: 'Lamongan', population: 1.3 },
   ],
 }
 
@@ -85,25 +86,30 @@ export const PLACE_QUESTIONS: PlaceQuestion[] = [
       o('cingur', 'Rujak cingur / lontong balap / semanggi', { surabaya: 0.7, sidoarjo: 0.3, gresik: 0.15, mojokerto: 0.1, pasuruan: 0.1 }),
       o('kupang', 'Lontong kupang + sate kerang', { sidoarjo: 0.5, pasuruan: 0.4, surabaya: 0.15, gresik: 0.05, mojokerto: 0.05 }),
       o('krawu', 'Nasi krawu / sego roomo', { gresik: 0.75, surabaya: 0.05, sidoarjo: 0.03, mojokerto: 0.03 }, 0.01),
+      o('boranan', 'Nasi boranan', { lamongan: 0.5, gresik: 0.02 }, 0.005),
       o('komoh', 'Rawon + sate komoh', { pasuruan: 0.4, surabaya: 0.05, sidoarjo: 0.05, mojokerto: 0.05, gresik: 0.03 }),
-      o('none', 'Pecel / soto / yang lain', { surabaya: 0.15, sidoarjo: 0.2, gresik: 0.15, mojokerto: 0.7, pasuruan: 0.3 }),
+      o('none', 'Pecel / soto / yang lain', { surabaya: 0.15, sidoarjo: 0.2, gresik: 0.15, mojokerto: 0.7, pasuruan: 0.3, lamongan: 0.4 }),
     ],
   },
   {
+    // Asked as oleh-oleh, which names the city more often than everyday snacks do. Keeps the id
+    // `jajan-sby` from when it asked about home snacks, so the answers already learned still count.
     // https://www.detik.com/jatim/kuliner/d-6611786/5-makanan-khas-khas-gresik-terkenal-enak-wajib-dicoba-saat-berkunjung ,
     // https://www.cnnindonesia.com/gaya-hidup/20261217075146-269-1439850/9-rekomendasi-oleh-oleh-dari-mojokerto-makanan-hingga-kerajinan ,
-    // https://pasuruankota.go.id/makanan , https://www.sidoarjokab.go.id/tentang-sidoarjo/11/1696989069/0
+    // https://pasuruankota.go.id/makanan , https://www.sidoarjokab.go.id/tentang-sidoarjo/11/1696989069/0 ,
+    // https://www.detik.com/jatim/kuliner/d-7850785/ini-oleh-oleh-khas-lamongan-yang-bisa-dibawa-pulang-atau-makan-di-tempat
     id: 'jajan-sby',
     region: 'surabaya',
     category: 'jajanan',
-    text: 'Camilan yang paling sering nongkrong di meja rumah:',
+    text: 'Temen luar kota mampir. Kamu suguhin yang khas:',
     options: [
-      o('udang', 'Kerupuk udang / petis udang', { sidoarjo: 0.65, surabaya: 0.15, gresik: 0.1, pasuruan: 0.1, mojokerto: 0.05 }),
-      o('pudak', 'Pudak / jubung / otak-otak bandeng', { gresik: 0.75, sidoarjo: 0.08, surabaya: 0.03 }, 0.01),
+      o('udang', 'Kerupuk udang / petis udang', { sidoarjo: 0.65, surabaya: 0.15, gresik: 0.1, pasuruan: 0.1, mojokerto: 0.05, lamongan: 0.05 }),
+      o('pudak', 'Pudak / jubung / otak-otak bandeng', { gresik: 0.75, sidoarjo: 0.08, surabaya: 0.03, lamongan: 0.05 }, 0.01),
       o('onde', 'Onde-onde / keciput / kerupuk upil', { mojokerto: 0.75, surabaya: 0.05, sidoarjo: 0.05 }, 0.02),
       o('bipang', 'Bipang / roti Matahari', { pasuruan: 0.6 }, 0.01),
-      o('spikoe', 'Lapis kukus / spikoe / almond crispy', { surabaya: 0.5, sidoarjo: 0.15, gresik: 0.08, mojokerto: 0.05, pasuruan: 0.05 }),
-      o('none', 'Yang lain', { surabaya: 0.3, sidoarjo: 0.2, gresik: 0.1, mojokerto: 0.15, pasuruan: 0.2 }),
+      o('wingko', 'Wingko Babat / jumbrek', { lamongan: 0.8, gresik: 0.04, surabaya: 0.03 }, 0.01),
+      o('spikoe', 'Lapis kukus / spikoe / almond crispy', { surabaya: 0.5, sidoarjo: 0.15, gresik: 0.08, mojokerto: 0.05, pasuruan: 0.05, lamongan: 0.03 }),
+      o('none', 'Yang lain', { surabaya: 0.3, sidoarjo: 0.2, gresik: 0.1, mojokerto: 0.15, pasuruan: 0.2, lamongan: 0.1 }),
     ],
   },
 ]

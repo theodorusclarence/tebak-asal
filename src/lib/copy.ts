@@ -86,6 +86,7 @@ const PLACE_CHEER: Record<string, string> = {
   gresik: 'Nasi krawu sama pudak kamu kebaca dari jauh.',
   mojokerto: 'Onde-onde Mojokerto kamu kebaca dari jauh.',
   pasuruan: 'Bipang sama rawon komoh kamu kebaca dari jauh.',
+  lamongan: 'Wingko Babat sama soto Lamongan kamu kebaca dari jauh.',
 }
 
 /** What the game says once the player confirms the guess: about the named city when there is one. */
