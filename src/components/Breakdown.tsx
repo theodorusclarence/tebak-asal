@@ -197,7 +197,7 @@ export function Breakdown({ game, onReplay }: Props) {
                 <div className="podium" aria-live="polite">
                   <p className="podium__verdict">
                     Ooh, <strong>{actualPlace.name}</strong>.{' '}
-                    {place ? `Masih ${regionName(guess)}, cuma beda kota. Dikit lagi!` : `Sekarang aku baru bisa nebak sampai ${regionOf(guess).label.split(' (')[0]}. Aku lagi di-improve biar bisa lebih spesifik, sampai ke kotanya.`}
+                    {place ? `Masih ${regionName(guess)}, cuma beda kota. Dikit lagi!` : `Sekarang aku baru bisa nebak sampai ${regionName(guess)}. Aku lagi di-improve biar bisa lebih spesifik, sampai ke kotanya.`}
                   </p>
                 </div>
               )}
