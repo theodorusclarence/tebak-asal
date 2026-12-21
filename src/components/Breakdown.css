@@ -52,6 +52,11 @@
   font-weight: 700;
   opacity: 0.75;
 }
+.result__site a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
 
 /* ── Tepat atau meleset? ─────────────────────────────────────────────── */
 

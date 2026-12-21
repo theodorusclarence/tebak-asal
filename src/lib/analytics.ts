@@ -72,7 +72,7 @@ export function trackVerdict(
   })
 }
 
-export function trackMadeByClick(from: 'start' | 'result') {
+export function trackMadeByClick(from: 'start' | 'result' | 'verdict') {
   capture('made_by_clicked', { game_id: gameId, from })
 }
 

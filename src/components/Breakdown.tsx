@@ -244,7 +244,17 @@ export function Breakdown({ game, initialVerdict, onReplay }: Props) {
             </div>
           )}
         </section>
-        <p className="result__site">tebak-asal.thcl.dev · made by clarence</p>
+        <p className="result__site">
+          tebak-asal.thcl.dev · made by{' '}
+          <a
+            href="https://theodorusclarence.com/splash?utm_source=tebak-asal&utm_medium=referral&utm_campaign=made-by&utm_content=verdict"
+            target="_blank"
+            rel="noopener"
+            onClick={() => trackMadeByClick('verdict')}
+          >
+            clarence
+          </a>
+        </p>
 
         {wide && share}
       </div>
