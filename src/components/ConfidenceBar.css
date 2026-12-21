@@ -7,6 +7,8 @@
 }
 
 .conf__meter {
+  /* At Q.28 on a 320px phone the meter is narrower than its own label, so the label shrinks with it. */
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -16,7 +18,7 @@
 
 .conf__label {
   color: var(--ink-soft);
-  font-size: 11.5px;
+  font-size: min(11.5px, 12.5cqi);
   font-weight: 900;
   letter-spacing: 0.1em;
   line-height: 1;

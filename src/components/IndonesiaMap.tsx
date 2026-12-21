@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { type CSSProperties, useId, useLayoutEffect, useRef, useState } from 'react'
 import { REGIONS } from '../game/regions'
 import type { Posterior, RegionId } from '../game/types'
 import { focusOf, lockedFocus } from '../map/focus'
@@ -49,21 +49,39 @@ export function IndonesiaMap({ posterior, lockOn, showName, name, scanning, tone
   const locked = lockOn ? REGIONS.find((r) => r.id === lockOn)! : null
   const label = name ?? locked?.name ?? ''
 
-  // Where the name tag goes: beside the point when it fits, otherwise centred over it.
-  // Widths are a rough share of the map's width, sized for the narrowest phone layout.
-  let namePlacement = ''
-  if (locked) {
-    const width = label.length * 3.4 + 6
-    const side = locked.map.x + width < 98 ? 'right' : locked.map.x - width > 2 ? 'left' : 'center'
-    namePlacement = `map__name--${side} map__name--${locked.map.y > 22 ? 'up' : 'down'}`
-  }
+  // Where the name tag goes: beside the point when it fits, otherwise centred over it and kept on the map.
+  // Measured, because the tag's size depends on the font, the tone, and how wide the map is.
+  const map = useRef<HTMLDivElement>(null)
+  const tag = useRef<HTMLSpanElement>(null)
+  const [place, setPlace] = useState<{ side: 'right' | 'left' | 'center'; dx?: number }>({ side: 'right' })
+  const x = locked?.map.x
+  useLayoutEffect(() => {
+    if (x === undefined || !tag.current || !map.current) return
+    const box = map.current
+    const name = tag.current
+    const fit = () => {
+      const edge = 4
+      const width = box.offsetWidth
+      const w = name.offsetWidth
+      const at = (x / 100) * width
+      if (at + 14 + w <= width - edge) setPlace({ side: 'right' })
+      else if (at - 14 - w >= edge) setPlace({ side: 'left' })
+      else setPlace({ side: 'center', dx: Math.min(Math.max(-w / 2, edge - at), width - edge - at - w) })
+    }
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(box)
+    observer.observe(name)
+    return () => observer.disconnect()
+  }, [x, showName, label])
+  const namePlacement = locked ? `map__name--${place.side} map__name--${locked.map.y > 22 ? 'up' : 'down'}` : ''
 
   const className = ['map', `map--${tone}`, scanning && 'map--scanning', locked && 'map--locked']
     .filter(Boolean)
     .join(' ')
 
   return (
-    <div className={className}>
+    <div className={className} ref={map}>
       {tone === 'paper' && (
         <>
           <span className="tape tape--strip map__tape map__tape--a" aria-hidden="true" />
@@ -154,8 +172,13 @@ export function IndonesiaMap({ posterior, lockOn, showName, name, scanning, tone
 
       {locked && showName && (
         <span
+          ref={tag}
           className={`map__name ${namePlacement}`}
-          style={{ left: `${locked.map.x}%`, top: `${(locked.map.y / MAP_H) * 100}%` }}
+          style={{
+            left: `${locked.map.x}%`,
+            top: `${(locked.map.y / MAP_H) * 100}%`,
+            ...(place.dx !== undefined && { '--dx': `${place.dx}px` }),
+          } as CSSProperties}
           aria-hidden="true"
         >
           {label}
