@@ -1,4 +1,4 @@
-import { LEARNED, type AnswerCounts } from './learned'
+import { LEARNED, PLACE_LEARNED, type AnswerCounts, type PlaceCounts } from './learned'
 import { PLACE_QUESTIONS, PLACES } from './places'
 import { QUESTIONS } from './questions'
 import { REGIONS } from './regions'
@@ -278,35 +278,46 @@ export function finalGuess(state: GameState): RegionId {
 
 /**
  * P(option | place): each place normalised over the options, PLACE_MOVED of it answering like the
- * region as a whole (people move within a metro), then floored and renormalised.
+ * region as a whole (people move within a metro), blended with the answers real players from that
+ * place gave (`counts`, worth `CONFIG.priorAnswers` against the draft, as in buildTable), then
+ * floored and renormalised. Exported for scripts/calibrate.ts, which scores held-out games.
  */
 const PLACE_MOVED = 0.2
 
-const PLACE_TABLES = new Map(
-  PLACE_QUESTIONS.map((question) => {
-    const places = PLACES[question.region]!
-    const total = places.reduce((sum, place) => sum + place.population, 0)
-    const local = new Map(
-      places.map((place) => {
-        const raw = question.options.map((option) => Math.max(0, option.weights[place.id] ?? option.fallback ?? 0))
-        const sum = raw.reduce((a, b) => a + b, 0)
-        return [place.id, raw.map((weight) => weight / sum)]
-      }),
-    )
-    const regional = question.options.map((_, i) =>
-      places.reduce((sum, place) => sum + (place.population / total) * local.get(place.id)![i], 0),
-    )
-    const rows = new Map<string, Record<string, number>>(question.options.map((option) => [option.id, {}]))
-    for (const place of places) {
-      const shares = local.get(place.id)!.map((share, i) => Math.max((1 - PLACE_MOVED) * share + PLACE_MOVED * regional[i], CONFIG.floor))
-      const sum = shares.reduce((a, b) => a + b, 0)
-      question.options.forEach((option, i) => {
-        rows.get(option.id)![place.id] = shares[i] / sum
-      })
-    }
-    return [question.id, rows]
-  }),
-)
+export function buildPlaceTable(
+  question: PlaceQuestion,
+  counts: PlaceCounts[string] | undefined = PLACE_LEARNED[question.id],
+): Map<string, Record<string, number>> {
+  const places = PLACES[question.region]!
+  const total = places.reduce((sum, place) => sum + place.population, 0)
+  const local = new Map(
+    places.map((place) => {
+      const raw = question.options.map((option) => Math.max(0, option.weights[place.id] ?? option.fallback ?? 0))
+      const sum = raw.reduce((a, b) => a + b, 0)
+      return [place.id, raw.map((weight) => weight / sum)]
+    }),
+  )
+  const regional = question.options.map((_, i) =>
+    places.reduce((sum, place) => sum + (place.population / total) * local.get(place.id)![i], 0),
+  )
+  const rows = new Map<string, Record<string, number>>(question.options.map((option) => [option.id, {}]))
+  for (const place of places) {
+    const seen = counts?.[place.id] ?? {}
+    const seenTotal = question.options.reduce((sum, option) => sum + (seen[option.id] ?? 0), 0)
+    const shares = local.get(place.id)!.map((share, i) => {
+      const drafted = (1 - PLACE_MOVED) * share + PLACE_MOVED * regional[i]
+      const blended = ((seen[question.options[i].id] ?? 0) + CONFIG.priorAnswers * drafted) / (seenTotal + CONFIG.priorAnswers)
+      return Math.max(blended, CONFIG.floor)
+    })
+    const sum = shares.reduce((a, b) => a + b, 0)
+    question.options.forEach((option, i) => {
+      rows.get(option.id)![place.id] = shares[i] / sum
+    })
+  }
+  return rows
+}
+
+const PLACE_TABLES = new Map(PLACE_QUESTIONS.map((question) => [question.id, buildPlaceTable(question)]))
 
 /** P(option | place) for one answer to a place question. Exported for the simulator. */
 export function placeLikelihood(questionId: string, optionId: string): Record<string, number> {

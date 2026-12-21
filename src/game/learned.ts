@@ -4,6 +4,9 @@ import type { RegionId } from './types'
 /** questionId → region → optionId → how many real players from that region picked it. */
 export type AnswerCounts = Record<string, Partial<Record<RegionId, Record<string, number>>>>
 
+/** Place questionId → place id → optionId → how many real players from that place picked it. */
+export type PlaceCounts = Record<string, Record<string, Record<string, number>>>
+
 export const LEARNED_FROM = {"games":2123,"until":"2026-12-21"}
 
 export const LEARNED: AnswerCounts = {
@@ -7248,3 +7251,5 @@ export const LEARNED: AnswerCounts = {
     }
   }
 }
+
+export const PLACE_LEARNED: PlaceCounts = {}

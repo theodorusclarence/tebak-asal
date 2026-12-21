@@ -1,10 +1,11 @@
 /**
  * Learns answer weights from real games: reads every game's last `game_verdict` from PostHog,
  * counts which option players from each region picked, writes src/game/learned.ts, and reports how
- * real games score with and without those counts (each game held out of its own score).
+ * real games score with and without those counts (each game held out of its own score). It does the
+ * same for place questions, counted by the city players picked inside Jabodetabek or Surabaya Raya.
  *
  *   POSTHOG_PERSONAL_API_KEY=phx_… npx tsx scripts/calibrate.ts      key needs query:read
- *   npx tsx scripts/calibrate.ts --file=verdicts.json                [{ actual, answers }, …]
+ *   npx tsx scripts/calibrate.ts --file=verdicts.json                [{ actual, answers, other?, place? }, …]
  *   npx tsx scripts/calibrate.ts --dry-run                           report only, keep learned.ts
  *
  * Also writes src/game/stats.ts, how often each region was the final guess (skipped with --file or --dry-run).
@@ -12,8 +13,9 @@
  * POSTHOG_PROJECT_ID and POSTHOG_HOST override the defaults below.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
-import { buildTable, createGame, topRegions } from '../src/game/engine'
-import type { AnswerCounts } from '../src/game/learned'
+import { CONFIG, buildPlaceTable, buildTable, createGame, topRegions } from '../src/game/engine'
+import { LEARNED, LEARNED_FROM, PLACE_LEARNED, type AnswerCounts, type PlaceCounts } from '../src/game/learned'
+import { PLACE_QUESTIONS, PLACES } from '../src/game/places'
 import { QUESTIONS } from '../src/game/questions'
 import { REGIONS } from '../src/game/regions'
 import type { RegionId } from '../src/game/types'
@@ -27,10 +29,19 @@ const TYPED: Record<string, RegionId> = {
   tanggerang: 'jabodetabek', jakar: 'jabodetabek', jomomerto: 'surabaya', 'kalimantan utara': 'kaltim',
 }
 
+/** Towns that sit inside one of a region's places, lowercased, plus misspellings. Place names map to themselves. */
+const PLACE_TOWNS: Record<string, string> = {
+  ...Object.fromEntries(Object.values(PLACES).flatMap((places) => places!.map((place) => [place.name.toLowerCase(), place.id]))),
+  'tangerang selatan': 'tangerang', tangsel: 'tangerang', tanggerang: 'tangerang', cibinong: 'bogor', cibitung: 'bekasi',
+  cikarang: 'bekasi', matraman: 'jakarta', jakar: 'jakarta', jomomerto: 'mojokerto',
+}
+
 interface Verdict {
   actual: string | null
   /** The place typed after "Daerah lain". */
   other?: string | null
+  /** The city or town picked inside the guessed region (`actual_place`). */
+  place?: string | null
   answers: Record<string, string> | string | null
   at?: string
 }
@@ -42,14 +53,14 @@ function personalKey(): string {
 }
 
 async function fetchVerdicts(): Promise<Verdict[]> {
-  const results = await hogql<[string | null, string | null, string, string | null]>(`
+  const results = await hogql<[string | null, string | null, string, string | null, string | null]>(`
     select argMax(properties.actual, timestamp) as actual, argMax(properties.answers, timestamp) as answers,
-      max(timestamp) as at, argMax(properties.actual_other, timestamp) as other
+      max(timestamp) as at, argMax(properties.actual_other, timestamp) as other, argMax(properties.actual_place, timestamp) as place
     from events
     where event = 'game_verdict' and properties.game_id is not null
     group by properties.game_id
     limit 100000`, personalKey(), HOST, PROJECT_ID)
-  return results.map(([actual, answers, at, other]) => ({ actual, answers, at, other }))
+  return results.map(([actual, answers, at, other, place]) => ({ actual, answers, at, other, place }))
 }
 
 /** The guess counts the result page shows until /api/stats answers, and in local dev. */
@@ -72,6 +83,11 @@ const verdicts: Verdict[] = fileArg ? JSON.parse(readFileSync(fileArg.slice(7), 
 const regionIds = new Set<string>(REGIONS.map((region) => region.id))
 const optionsOf = new Map(QUESTIONS.map((question) => [question.id, new Set(question.options.map((option) => option.id))]))
 
+const placeOptionsOf = new Map(PLACE_QUESTIONS.map((question) => [question.id, new Set(question.options.map((option) => option.id))]))
+
+/** Games from a known place, keeping only answers to that region's place questions and options that still exist. */
+const placeGames: { region: RegionId; place: string; answers: [string, string][] }[] = []
+
 /** Games with a known home region, keeping only answers to questions and options that still exist. */
 const games = verdicts.flatMap((verdict) => {
   const typed = (verdict.other ?? '').toLowerCase().split(/[,(]/)[0].replace(/^(kabupaten|kab\.?|kota)\s+/, '').replace(/\s+(jawa|jateng|jatim|jabar|kalimantan|sumatera|sulawesi)\b.*$/, '').trim()
@@ -79,6 +95,13 @@ const games = verdicts.flatMap((verdict) => {
   const actual = fromTyped ?? RENAMED[verdict.actual ?? ''] ?? verdict.actual
   if (!actual || !regionIds.has(actual)) return []
   const answers = typeof verdict.answers === 'string' ? JSON.parse(verdict.answers) : (verdict.answers ?? {})
+  const place = PLACE_TOWNS[(verdict.place ?? (verdict.actual === 'lainnya' ? typed : '')).toLowerCase()]
+  if (place && PLACES[actual as RegionId]?.some((p) => p.id === place)) {
+    const placeAnswers = Object.entries(answers as Record<string, string>).filter(
+      ([q, o]) => placeOptionsOf.get(q)?.has(o) && PLACE_QUESTIONS.find((pq) => pq.id === q)!.region === actual,
+    )
+    if (placeAnswers.length > 0) placeGames.push({ region: actual as RegionId, place, answers: placeAnswers })
+  }
   const kept = Object.entries(answers as Record<string, string>).filter(([q, o]) => optionsOf.get(q)?.has(o))
   return kept.length > 0 ? [{ actual: actual as RegionId, answers: kept }] : []
 })
@@ -128,18 +151,56 @@ const changes = [...perRegion.keys()].flatMap((region) => {
 })
 console.log('Regions whose right guesses changed:', changes.join(', ') || 'none')
 
-// Real answers that make held-out games score worse are noise so far: keep the current file.
+// Real answers that make held-out games score worse are noise so far: keep the current counts.
 const hits = (ranks: number[]) => ranks.filter((rank) => rank === 1).length
-const worse = hits(learned) < hits(drafted)
-if (worse) console.log('Held-out games score worse with these answers, so src/game/learned.ts stays as it is.')
+const worse = games.length === 0 || hits(learned) < hits(drafted)
+if (worse) console.log('Held-out games score worse with these answers, so the region counts stay as they are.')
 
-if (!worse && !process.argv.includes('--dry-run')) {
-  const sorted = Object.fromEntries(
-    Object.keys(all)
-      .sort()
-      .map((q) => [q, Object.fromEntries(Object.keys(all[q]).sort().map((r) => [r, all[q][r as RegionId]]))]),
-  )
+function countPlaces(list: typeof placeGames): PlaceCounts {
+  const counts: PlaceCounts = {}
+  for (const game of list) {
+    for (const [questionId, optionId] of game.answers) {
+      const byOption = ((counts[questionId] ??= {})[game.place] ??= {})
+      byOption[optionId] = (byOption[optionId] ?? 0) + 1
+    }
+  }
+  return counts
+}
+
+/** Where the place stage ranks the player's real place after their place answers, given these counts. */
+function placeRankOf(game: (typeof placeGames)[number], counts: PlaceCounts | null): number {
+  const places = PLACES[game.region]!
+  const weights = places.map((place) => {
+    let weight = Math.pow(place.population, CONFIG.priorFlatten)
+    for (const [questionId, optionId] of game.answers) {
+      const question = PLACE_QUESTIONS.find((q) => q.id === questionId)!
+      weight *= buildPlaceTable(question, counts?.[questionId] ?? {}).get(optionId)![place.id]
+    }
+    return weight
+  })
+  const order = places.map((place, i) => ({ id: place.id, w: weights[i] })).sort((a, b) => b.w - a.w)
+  return order.findIndex((entry) => entry.id === game.place) + 1
+}
+
+const perPlace = new Map<string, number>()
+for (const game of placeGames) perPlace.set(game.place, (perPlace.get(game.place) ?? 0) + 1)
+console.log(`\n${placeGames.length} games with a known city and place answers:`, [...perPlace].sort((a, b) => b[1] - a[1]).map(([p, n]) => `${p} ${n}`).join(', ') || 'none')
+const placeDrafted = placeGames.map((game) => placeRankOf(game, null))
+const placeLearned = placeGames.map((game) => placeRankOf(game, countPlaces(placeGames.filter((g) => g !== game))))
+const placeShare = (ranks: number[]) => `${((100 * hits(ranks)) / Math.max(ranks.length, 1)).toFixed(1)}%`
+console.log(`Places, drafted weights only:          top-1 ${placeShare(placeDrafted)}`)
+console.log(`Places, with real answers (held out):  top-1 ${placeShare(placeLearned)}`)
+const placeWorse = placeGames.length === 0 || hits(placeLearned) < hits(placeDrafted)
+if (placeWorse) console.log('Held-out games pick the city worse with these answers, so the place counts stay as they are.')
+
+const sortDeep = <T,>(counts: Record<string, Record<string, T>>) =>
+  Object.fromEntries(Object.keys(counts).sort().map((q) => [q, Object.fromEntries(Object.keys(counts[q]).sort().map((k) => [k, counts[q][k]]))]))
+
+if ((!worse || !placeWorse) && !process.argv.includes('--dry-run')) {
   const until = verdicts.reduce((latest, v) => (v.at && v.at > latest ? v.at : latest), '').slice(0, 10)
+  const regionCounts = worse ? LEARNED : sortDeep(all as Record<string, Record<string, Record<string, number>>>)
+  const from = worse ? LEARNED_FROM : { games: games.length, until }
+  const placeCounts = placeWorse ? PLACE_LEARNED : sortDeep(countPlaces(placeGames))
   writeFileSync(
     new URL('../src/game/learned.ts', import.meta.url),
     `// Generated by scripts/calibrate.ts from PostHog game_verdict events. Do not edit by hand.
@@ -148,12 +209,17 @@ import type { RegionId } from './types'
 /** questionId → region → optionId → how many real players from that region picked it. */
 export type AnswerCounts = Record<string, Partial<Record<RegionId, Record<string, number>>>>
 
-export const LEARNED_FROM = ${JSON.stringify({ games: games.length, until })}
+/** Place questionId → place id → optionId → how many real players from that place picked it. */
+export type PlaceCounts = Record<string, Record<string, Record<string, number>>>
 
-export const LEARNED: AnswerCounts = ${JSON.stringify(sorted, null, 2)}
+export const LEARNED_FROM = ${JSON.stringify(from)}
+
+export const LEARNED: AnswerCounts = ${JSON.stringify(regionCounts, null, 2)}
+
+export const PLACE_LEARNED: PlaceCounts = ${JSON.stringify(placeCounts, null, 2)}
 `,
   )
-  console.log(`Wrote src/game/learned.ts from ${games.length} games`)
+  console.log(`Wrote src/game/learned.ts: region counts ${worse ? 'kept' : `from ${games.length} games`}, place counts ${placeWorse ? 'kept' : `from ${placeGames.length} games`}`)
 }
 
 if (!fileArg && !process.argv.includes('--dry-run')) await writeGuessStats()
