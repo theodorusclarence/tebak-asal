@@ -207,12 +207,12 @@ export function Breakdown({ game, onReplay }: Props) {
                   <p className="podium__verdict">
                     {actualRank <= 3 ? (
                       <>
-                        <strong>{regionOf(actualRegion).name}</strong> ada di{' '}
+                        <strong>{regionName(actualRegion)}</strong> ada di{' '}
                         <span className="hl">urutan {actualRank}</span> tebakanku. Tipis!
                       </>
                     ) : (
                       <>
-                        <strong>{regionOf(actualRegion).name}</strong> malah <span className="hl">di luar 3 besar</span>{' '}
+                        <strong>{regionName(actualRegion)}</strong> malah <span className="hl">di luar 3 besar</span>{' '}
                         (urutan {actualRank} dari {ranking.length}). Kali ini aku kecolongan.
                       </>
                     )}
@@ -367,7 +367,7 @@ function PodiumRow({
     <li className={`podium__row${mine ? ' podium__row--mine' : ''}${outside ? ' podium__row--outside' : ''}`}>
       <span className="podium__rank display">{rank}</span>
       <span className="podium__name">
-        {regionOf(region).name}
+        {regionName(region)}
         {mine && <span className="podium__you hand">← kamu</span>}
       </span>
       <span className="podium__bar" aria-hidden="true">
