@@ -27,7 +27,7 @@ const NEXT: Record<Stage, { stage: Stage; after: number } | null> = {
 }
 
 /** How long the player has to say bener or meleset before "Ada deh" taps itself. */
-const AUTO_CONTINUE_MS = 3000
+const AUTO_CONTINUE_MS = 5000
 
 interface Props {
   game: GameState
