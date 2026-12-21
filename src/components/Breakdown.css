@@ -76,6 +76,7 @@
 }
 .verdict__shout {
   display: block;
+  margin-bottom: 8px;
   color: var(--red);
   font-size: 28px;
 }
