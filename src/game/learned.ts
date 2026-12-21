@@ -7,42 +7,44 @@ export type AnswerCounts = Record<string, Partial<Record<RegionId, Record<string
 /** Place questionId → place id → optionId → how many real players from that place picked it. */
 export type PlaceCounts = Record<string, Record<string, Record<string, number>>>
 
-export const LEARNED_FROM = {"games":3034,"until":"2026-12-21"}
+export const LEARNED_FROM = {"games":3471,"until":"2026-12-21"}
 
 export const LEARNED: AnswerCounts = {
   "air": {
     "aceh": {
       "klotok": 1,
-      "none": 1
+      "none": 1,
+      "speed": 1
     },
     "ambon": {
       "ferry": 1,
       "ketek": 1
     },
     "bali": {
-      "skip": 1,
-      "ferry": 4
+      "skip": 2,
+      "ferry": 6
     },
     "bandung": {
       "none": 17,
-      "skip": 10,
-      "ferry": 7,
+      "skip": 12,
+      "ferry": 8,
       "klotok": 4,
       "ketek": 1,
       "speed": 1
     },
     "bangka": {
       "skip": 2,
-      "ferry": 3,
-      "none": 1
+      "ferry": 4,
+      "none": 1,
+      "speed": 1
     },
     "banjarmasin": {
-      "klotok": 36,
+      "klotok": 43,
       "speed": 4,
       "ketek": 3,
-      "ferry": 3,
+      "ferry": 4,
       "none": 4,
-      "skip": 1
+      "skip": 2
     },
     "banyumas": {
       "none": 4,
@@ -51,13 +53,14 @@ export const LEARNED: AnswerCounts = {
       "skip": 4
     },
     "batam": {
-      "ferry": 10,
+      "ferry": 12,
       "speed": 1
     },
     "bengkulu": {
       "skip": 3,
       "none": 3,
-      "speed": 4
+      "speed": 4,
+      "ketek": 1
     },
     "cirebon": {
       "skip": 3,
@@ -69,35 +72,36 @@ export const LEARNED: AnswerCounts = {
       "ketek": 1
     },
     "jabodetabek": {
-      "none": 75,
-      "skip": 44,
-      "ketek": 29,
-      "speed": 9,
-      "ferry": 26,
+      "none": 86,
+      "skip": 55,
+      "ketek": 34,
+      "speed": 10,
+      "ferry": 28,
       "klotok": 2
     },
     "jambi": {
-      "ketek": 16,
+      "ketek": 18,
       "skip": 2,
-      "speed": 2,
-      "none": 1
+      "klotok": 1,
+      "none": 2,
+      "speed": 3
     },
     "jogja": {
-      "none": 8,
-      "skip": 7,
-      "ferry": 2,
+      "none": 9,
+      "skip": 8,
+      "ferry": 4,
       "ketek": 2
     },
     "kaltim": {
       "skip": 8,
-      "klotok": 19,
-      "ketek": 11,
-      "ferry": 15,
-      "speed": 16,
+      "klotok": 21,
+      "ketek": 12,
+      "ferry": 16,
+      "speed": 19,
       "none": 3
     },
     "kediri": {
-      "none": 4,
+      "none": 5,
       "skip": 2,
       "ketek": 2,
       "ferry": 2
@@ -106,8 +110,8 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "lampung": {
-      "ferry": 3,
-      "none": 2
+      "none": 3,
+      "ferry": 3
     },
     "madura": {
       "speed": 1
@@ -118,7 +122,7 @@ export const LEARNED: AnswerCounts = {
     "malang": {
       "ferry": 1,
       "ketek": 1,
-      "none": 1
+      "none": 2
     },
     "manado": {
       "ferry": 2,
@@ -126,36 +130,36 @@ export const LEARNED: AnswerCounts = {
     },
     "medan": {
       "none": 2,
+      "skip": 3,
       "speed": 1,
-      "ferry": 1,
-      "skip": 2
+      "ferry": 1
     },
     "ntt": {
       "ferry": 1
     },
     "padang": {
+      "none": 3,
       "ketek": 2,
       "skip": 2,
-      "none": 2,
       "speed": 1
     },
     "palangkaraya": {
-      "klotok": 6,
+      "klotok": 10,
       "none": 3,
       "ketek": 4,
       "ferry": 1,
       "skip": 1
     },
     "palembang": {
-      "ketek": 33,
+      "ketek": 38,
       "skip": 4,
-      "ferry": 6,
-      "klotok": 1,
-      "none": 1,
-      "speed": 3
+      "speed": 4,
+      "ferry": 8,
+      "klotok": 2,
+      "none": 2
     },
     "palu": {
-      "ferry": 1
+      "ferry": 2
     },
     "papua": {
       "ferry": 1,
@@ -163,42 +167,43 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "pekanbaru": {
+      "speed": 4,
       "skip": 1,
-      "speed": 3,
-      "ferry": 3
+      "ferry": 4
     },
     "pontianak": {
       "skip": 1,
       "speed": 1
     },
     "semarang": {
-      "skip": 7,
+      "skip": 9,
       "speed": 1,
-      "none": 6,
+      "none": 7,
       "ketek": 1,
       "ferry": 2,
       "klotok": 1
     },
     "serang": {
-      "none": 4,
+      "none": 6,
       "klotok": 1,
       "speed": 1,
       "skip": 2,
       "ferry": 7
     },
     "solo": {
-      "skip": 3,
+      "skip": 4,
       "none": 8,
-      "ketek": 3
+      "ketek": 5,
+      "speed": 1
     },
     "surabaya": {
-      "none": 3,
-      "ketek": 1,
-      "ferry": 3,
+      "none": 6,
+      "ketek": 2,
+      "ferry": 5,
       "skip": 2
     },
     "tapalkuda": {
-      "skip": 1,
+      "skip": 2,
       "none": 1
     },
     "ternate": {
@@ -209,41 +214,43 @@ export const LEARNED: AnswerCounts = {
     "aceh": {
       "ulun-pian": 1,
       "none": 1,
+      "ambo-ang": 1,
       "saya-kita": 1
     },
     "ambon": {
-      "beta-ose": 8,
+      "beta-ose": 10,
       "beta-lu": 1
     },
     "bali": {
       "sa-ko": 1,
-      "none": 1
+      "none": 2
     },
     "bandung": {
       "ulun-pian": 1,
+      "sa-ko": 1,
       "beta-ose": 1,
-      "none": 4,
-      "saya-kita": 2
+      "saya-kita": 3,
+      "none": 4
     },
     "bangka": {
       "none": 1
     },
     "banjarmasin": {
-      "ulun-pian": 41,
-      "none": 5,
+      "ulun-pian": 50,
+      "none": 6,
       "ana-ente": 1,
       "saya-kita": 1,
       "beta-lu": 1
     },
     "banyumas": {
-      "none": 2
+      "none": 4
     },
     "batam": {
       "none": 2,
       "saya-kita": 3
     },
     "bengkulu": {
-      "ambo-ang": 5,
+      "ambo-ang": 6,
       "saya-kita": 2,
       "none": 1
     },
@@ -256,27 +263,29 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "kita-ngana": 2,
-      "none": 25,
-      "sa-ko": 2
+      "none": 26,
+      "sa-ko": 2,
+      "saya-kita": 1
     },
     "jambi": {
-      "none": 5,
+      "none": 7,
+      "ulun-pian": 2,
       "ambo-ang": 1,
       "saya-kita": 1
     },
     "jogja": {
       "ana-ente": 1,
-      "none": 1
+      "none": 2
     },
     "kaltim": {
-      "none": 26,
-      "ulun-pian": 19,
-      "saya-kita": 8,
+      "none": 28,
+      "ulun-pian": 22,
+      "saya-kita": 11,
       "ambo-ang": 1
     },
     "kediri": {
       "ambo-ang": 1,
-      "none": 1
+      "none": 2
     },
     "kendari": {
       "sa-ko": 1,
@@ -288,43 +297,46 @@ export const LEARNED: AnswerCounts = {
       "saya-kita": 2
     },
     "lombok": {
-      "saya-kita": 3
+      "saya-kita": 4
     },
     "madura": {
       "ana-ente": 1
     },
     "makassar": {
-      "saya-kita": 33,
+      "saya-kita": 36,
       "kita-ngana": 2,
       "sa-ko": 3,
-      "none": 2
+      "none": 3
     },
     "malang": {
-      "none": 2
+      "none": 5,
+      "saya-kita": 1,
+      "kita-ngana": 1
     },
     "manado": {
-      "kita-ngana": 18,
+      "kita-ngana": 20,
       "saya-kita": 1
     },
     "medan": {
       "saya-kita": 2,
-      "none": 9
+      "none": 10
     },
     "ntt": {
-      "beta-lu": 4,
+      "beta-lu": 6,
       "sa-ko": 1
     },
     "padang": {
-      "ambo-ang": 5,
-      "none": 2,
+      "none": 3,
+      "ambo-ang": 7,
+      "kita-ngana": 1,
       "beta-lu": 1
     },
     "palangkaraya": {
-      "ulun-pian": 13,
-      "none": 2
+      "none": 4,
+      "ulun-pian": 15
     },
     "palembang": {
-      "none": 7,
+      "none": 10,
       "saya-kita": 1,
       "ulun-pian": 2
     },
@@ -334,7 +346,7 @@ export const LEARNED: AnswerCounts = {
       "sa-ko": 1
     },
     "papua": {
-      "sa-ko": 8,
+      "sa-ko": 10,
       "none": 3,
       "beta-ose": 2,
       "ulun-pian": 1
@@ -356,10 +368,10 @@ export const LEARNED: AnswerCounts = {
       "beta-ose": 1
     },
     "solo": {
-      "saya-kita": 1
+      "saya-kita": 2
     },
     "surabaya": {
-      "none": 3,
+      "none": 4,
       "saya-kita": 2
     },
     "tapalkuda": {
@@ -367,13 +379,13 @@ export const LEARNED: AnswerCounts = {
     },
     "ternate": {
       "ana-ente": 1,
-      "kita-ngana": 1
+      "kita-ngana": 2
     }
   },
   "aku-kamu-jawa": {
     "aceh": {
       "lon-kah": 10,
-      "none": 3,
+      "none": 4,
       "tiang-side": 1,
       "skip": 3
     },
@@ -382,45 +394,45 @@ export const LEARNED: AnswerCounts = {
       "none": 1
     },
     "bali": {
-      "tiang-ragane": 7,
-      "none": 15,
+      "tiang-ragane": 8,
+      "none": 17,
       "tiang-side": 1,
       "skip": 1
     },
     "bandung": {
-      "none": 172,
-      "skip": 70,
-      "isun-sira": 11,
+      "none": 206,
+      "skip": 84,
+      "isun-sira": 13,
       "kite-sire": 2,
       "nyong-rika": 1,
       "tiang-ragane": 2
     },
     "bangka": {
       "skip": 1,
-      "none": 1
+      "none": 2
     },
     "banjarmasin": {
       "none": 3
     },
     "banyumas": {
-      "nyong-rika": 70,
-      "none": 33,
+      "nyong-rika": 84,
+      "none": 37,
       "skip": 2
     },
     "batam": {
       "skip": 3,
-      "none": 3
+      "none": 5
     },
     "cirebon": {
-      "isun-sira": 27,
+      "isun-sira": 28,
       "none": 8,
       "kite-sire": 1,
       "skip": 1
     },
     "jabodetabek": {
-      "isun-sira": 5,
-      "none": 287,
-      "skip": 32,
+      "isun-sira": 6,
+      "none": 334,
+      "skip": 37,
       "nyong-rika": 4,
       "engko-bena": 2,
       "tiang-ragane": 1,
@@ -430,161 +442,167 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "jogja": {
-      "none": 75,
-      "skip": 6,
+      "none": 82,
+      "skip": 8,
       "nyong-rika": 5
     },
     "kaltim": {
-      "none": 3
+      "none": 4
     },
     "kediri": {
       "skip": 3,
-      "none": 30,
+      "none": 34,
       "engko-bena": 1,
       "tiang-side": 1
     },
     "lampung": {
-      "none": 8
+      "none": 9
     },
     "lombok": {
       "tiang-side": 3,
-      "skip": 2,
+      "skip": 3,
       "none": 2
     },
     "madura": {
-      "engko-bena": 4,
-      "none": 1
+      "engko-bena": 5,
+      "none": 2
     },
     "makassar": {
       "none": 1
     },
     "malang": {
-      "none": 5,
+      "none": 6,
       "engko-bena": 1,
       "skip": 1
     },
     "manado": {
+      "isun-sira": 1,
       "none": 1
     },
     "medan": {
-      "none": 50,
-      "skip": 17
+      "none": 57,
+      "skip": 18
     },
     "ntt": {
       "none": 1
     },
     "padang": {
-      "none": 2
+      "none": 3
     },
     "palembang": {
-      "none": 1
+      "skip": 1,
+      "none": 3
+    },
+    "palu": {
+      "skip": 1
     },
     "pekanbaru": {
-      "none": 6,
+      "none": 7,
       "skip": 1
     },
     "pontianak": {
       "none": 1
     },
     "semarang": {
-      "none": 67,
+      "none": 74,
       "engko-bena": 1,
       "skip": 2,
-      "nyong-rika": 3
+      "nyong-rika": 4
     },
     "serang": {
-      "none": 12,
-      "kite-sire": 13,
+      "none": 15,
+      "kite-sire": 14,
       "isun-sira": 1,
       "skip": 5
     },
     "solo": {
-      "none": 36,
+      "none": 39,
       "skip": 2
     },
     "surabaya": {
-      "none": 34,
-      "nyong-rika": 5,
+      "none": 44,
+      "nyong-rika": 7,
       "skip": 2,
       "engko-bena": 3,
       "lon-kah": 1
     },
     "tapalkuda": {
-      "none": 12,
+      "none": 14,
       "nyong-rika": 6,
-      "skip": 2,
+      "skip": 3,
+      "engko-bena": 6,
       "isun-sira": 3,
-      "engko-bena": 4,
       "tiang-ragane": 1
     }
   },
   "angkot": {
     "aceh": {
-      "labi": 12,
-      "angkot": 6,
-      "bemo": 1,
+      "labi": 14,
+      "angkot": 7,
+      "bemo": 2,
       "skip": 2
     },
     "ambon": {
       "mikro": 5,
-      "angkot": 6,
+      "angkot": 8,
       "oplet": 1
     },
     "bali": {
-      "bemo": 20,
-      "angkot": 21,
+      "bemo": 22,
+      "angkot": 24,
       "mikro": 1,
-      "skip": 1,
+      "skip": 3,
       "carry": 1,
       "taksi": 1,
       "oplet": 1
     },
     "bandung": {
-      "angkot": 289,
-      "mikro": 2,
-      "skip": 2,
+      "angkot": 338,
+      "labi": 2,
+      "mikro": 3,
+      "skip": 3,
       "carry": 3,
       "bemo": 1,
       "oplet": 1,
       "pete": 1,
-      "taksi": 1,
-      "labi": 1
+      "taksi": 1
     },
     "bangka": {
-      "angkot": 12,
-      "skip": 2
+      "angkot": 13,
+      "skip": 3
     },
     "banjarmasin": {
-      "angkot": 16,
+      "angkot": 18,
       "skip": 5,
-      "taksi": 28,
+      "taksi": 34,
+      "mikro": 4,
       "labi": 1,
       "oplet": 1,
-      "mikro": 3
+      "bemo": 1
     },
     "banyumas": {
-      "angkot": 95,
+      "angkot": 113,
       "pete": 1,
-      "mikro": 5,
+      "mikro": 7,
       "skip": 7,
       "bemo": 1
     },
     "batam": {
-      "angkot": 12,
+      "angkot": 16,
       "oplet": 2,
-      "carry": 13,
+      "carry": 15,
       "skip": 4,
       "mikro": 1,
       "taksi": 1,
       "labi": 1
     },
     "bengkulu": {
-      "angkot": 10,
+      "angkot": 11,
       "mikro": 1,
       "oplet": 1
     },
     "cirebon": {
-      "angkot": 38,
+      "angkot": 39,
       "skip": 1
     },
     "gorontalo": {
@@ -593,44 +611,45 @@ export const LEARNED: AnswerCounts = {
       "pete": 1
     },
     "jabodetabek": {
-      "angkot": 802,
-      "mikro": 28,
+      "angkot": 901,
+      "mikro": 29,
       "bemo": 2,
       "skip": 6,
       "pete": 1,
       "taksi": 6,
-      "oplet": 3
+      "oplet": 4
     },
     "jambi": {
-      "angkot": 16,
-      "oplet": 4,
+      "angkot": 19,
+      "oplet": 5,
+      "taksi": 2,
       "bemo": 1,
-      "skip": 2,
-      "taksi": 1
+      "skip": 2
     },
     "jogja": {
-      "angkot": 139,
-      "taksi": 12,
-      "skip": 38,
+      "angkot": 161,
+      "taksi": 14,
+      "skip": 42,
       "bemo": 1,
       "mikro": 3,
       "pete": 1,
       "oplet": 1
     },
     "kaltim": {
-      "taksi": 26,
-      "angkot": 57,
+      "taksi": 35,
+      "angkot": 64,
       "skip": 8,
       "pete": 1,
       "labi": 1,
       "carry": 1
     },
     "kediri": {
-      "bemo": 31,
-      "skip": 11,
-      "angkot": 71,
-      "mikro": 11,
+      "bemo": 34,
+      "skip": 12,
+      "angkot": 76,
+      "mikro": 12,
       "oplet": 1,
+      "carry": 1,
       "taksi": 1
     },
     "kendari": {
@@ -638,69 +657,72 @@ export const LEARNED: AnswerCounts = {
       "angkot": 1
     },
     "lampung": {
-      "angkot": 45,
+      "angkot": 54,
       "skip": 2,
       "taksi": 1
     },
     "lombok": {
       "angkot": 8,
       "bemo": 6,
-      "skip": 1
+      "skip": 2,
+      "carry": 1
     },
     "madura": {
       "skip": 2,
       "carry": 2,
-      "angkot": 2,
+      "angkot": 3,
       "taksi": 1,
+      "bemo": 1,
       "mikro": 1
     },
     "makassar": {
       "angkot": 4,
-      "pete": 37,
+      "pete": 41,
       "mikro": 1,
       "skip": 4
     },
     "malang": {
       "bemo": 4,
-      "angkot": 60,
-      "mikro": 34,
+      "angkot": 72,
+      "mikro": 39,
       "labi": 1
     },
     "manado": {
-      "mikro": 17,
+      "mikro": 19,
       "labi": 1,
+      "oplet": 1,
       "taksi": 1,
       "angkot": 1
     },
     "medan": {
-      "angkot": 87,
-      "skip": 1,
+      "angkot": 96,
+      "skip": 2,
       "oplet": 2,
       "bemo": 1,
       "mikro": 1
     },
     "ntt": {
       "mikro": 1,
-      "bemo": 3,
+      "bemo": 5,
       "angkot": 3
     },
     "padang": {
-      "angkot": 43,
+      "angkot": 52,
       "taksi": 1,
-      "mikro": 5,
+      "mikro": 6,
       "oplet": 7,
       "skip": 1,
       "labi": 1
     },
     "palangkaraya": {
-      "angkot": 8,
+      "angkot": 10,
       "taksi": 5,
       "mikro": 1,
-      "skip": 2
+      "skip": 4
     },
     "palembang": {
-      "taksi": 4,
-      "angkot": 33,
+      "taksi": 6,
+      "angkot": 41,
       "skip": 2,
       "oplet": 7,
       "labi": 1,
@@ -710,57 +732,58 @@ export const LEARNED: AnswerCounts = {
       "mikro": 1,
       "pete": 2,
       "taksi": 1,
-      "angkot": 2
+      "angkot": 3
     },
     "papua": {
-      "taksi": 9,
-      "skip": 2,
+      "taksi": 11,
       "angkot": 2,
+      "skip": 2,
       "pete": 1,
       "bemo": 1
     },
     "pekanbaru": {
-      "oplet": 27,
-      "angkot": 7,
+      "oplet": 33,
+      "angkot": 8,
+      "mikro": 1,
       "skip": 3
     },
     "pontianak": {
-      "oplet": 38,
+      "oplet": 42,
       "angkot": 3,
       "pete": 1,
       "skip": 4,
       "mikro": 2
     },
     "semarang": {
-      "angkot": 140,
+      "angkot": 154,
       "mikro": 5,
       "skip": 6,
       "bemo": 1
     },
     "serang": {
-      "angkot": 37
+      "angkot": 41
     },
     "solo": {
-      "angkot": 91,
-      "skip": 6
+      "skip": 8,
+      "angkot": 103
     },
     "surabaya": {
-      "bemo": 125,
-      "angkot": 45,
-      "mikro": 7,
-      "skip": 9,
+      "bemo": 151,
+      "angkot": 57,
+      "mikro": 9,
+      "skip": 11,
       "taksi": 5
     },
     "tapalkuda": {
-      "angkot": 13,
-      "bemo": 30,
+      "angkot": 15,
+      "bemo": 35,
       "carry": 1,
       "mikro": 2,
-      "skip": 2
+      "skip": 3
     },
     "ternate": {
       "taksi": 1,
-      "mikro": 1
+      "mikro": 2
     }
   },
   "angkringan": {
@@ -768,10 +791,11 @@ export const LEARNED: AnswerCounts = {
       "kucingan": 1
     },
     "bali": {
-      "hik": 1
+      "hik": 1,
+      "angkringan": 1
     },
     "bandung": {
-      "angkringan": 4
+      "angkringan": 5
     },
     "bangka": {
       "angkringan": 1
@@ -780,7 +804,7 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "banyumas": {
-      "angkringan": 21,
+      "angkringan": 27,
       "hik": 1,
       "kucingan": 2
     },
@@ -791,23 +815,23 @@ export const LEARNED: AnswerCounts = {
       "angkringan": 3
     },
     "jabodetabek": {
-      "angkringan": 6,
+      "angkringan": 7,
       "hik": 4,
       "skip": 1,
       "kucingan": 2
     },
     "jogja": {
-      "angkringan": 151,
-      "kucingan": 14,
+      "angkringan": 174,
+      "kucingan": 18,
       "hik": 11,
-      "skip": 1
+      "skip": 2
     },
     "kaltim": {
       "angkringan": 1,
       "hik": 1
     },
     "kediri": {
-      "angkringan": 65,
+      "angkringan": 72,
       "skip": 1,
       "kucingan": 4,
       "hik": 2
@@ -823,31 +847,35 @@ export const LEARNED: AnswerCounts = {
       "kucingan": 1,
       "skip": 1
     },
+    "manado": {
+      "angkringan": 1
+    },
     "palembang": {
+      "skip": 1,
       "angkringan": 1
     },
     "semarang": {
-      "hik": 4,
-      "angkringan": 63,
-      "kucingan": 66,
+      "hik": 5,
+      "angkringan": 70,
+      "kucingan": 69,
       "skip": 2
     },
     "serang": {
-      "angkringan": 6
+      "angkringan": 8
     },
     "solo": {
-      "hik": 75,
-      "angkringan": 13,
+      "hik": 84,
+      "angkringan": 17,
       "kucingan": 2,
       "skip": 1
     },
     "surabaya": {
-      "angkringan": 28,
+      "angkringan": 33,
       "skip": 4,
       "kucingan": 2
     },
     "tapalkuda": {
-      "angkringan": 8,
+      "angkringan": 10,
       "kucingan": 2
     }
   },
@@ -859,7 +887,7 @@ export const LEARNED: AnswerCounts = {
       "kiri-kanan": 2
     },
     "bandung": {
-      "kiri-kanan": 11,
+      "kiri-kanan": 12,
       "skip": 1,
       "atas-bawah": 1,
       "mata-angin": 1
@@ -868,20 +896,20 @@ export const LEARNED: AnswerCounts = {
       "kiri-kanan": 1
     },
     "banjarmasin": {
-      "kiri-kanan": 5,
+      "kiri-kanan": 6,
       "sungai": 4,
       "laut": 1,
       "skip": 1
     },
     "banyumas": {
-      "kiri-kanan": 10,
+      "kiri-kanan": 11,
       "mata-angin": 5
     },
     "batam": {
       "kiri-kanan": 1
     },
     "bengkulu": {
-      "atas-bawah": 1
+      "atas-bawah": 2
     },
     "cirebon": {
       "kiri-kanan": 4
@@ -895,8 +923,8 @@ export const LEARNED: AnswerCounts = {
       "skip": 3
     },
     "jogja": {
-      "kiri-kanan": 52,
-      "mata-angin": 47,
+      "kiri-kanan": 55,
+      "mata-angin": 48,
       "laut": 1,
       "skip": 1,
       "sungai": 1
@@ -906,7 +934,7 @@ export const LEARNED: AnswerCounts = {
       "kiri-kanan": 1
     },
     "kediri": {
-      "kiri-kanan": 8,
+      "kiri-kanan": 9,
       "mata-angin": 3
     },
     "lampung": {
@@ -922,7 +950,7 @@ export const LEARNED: AnswerCounts = {
       "kiri-kanan": 1
     },
     "medan": {
-      "kiri-kanan": 1
+      "kiri-kanan": 2
     },
     "padang": {
       "kiri-kanan": 2
@@ -932,7 +960,7 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "palembang": {
-      "kiri-kanan": 1
+      "kiri-kanan": 2
     },
     "papua": {
       "kiri-kanan": 1
@@ -940,44 +968,46 @@ export const LEARNED: AnswerCounts = {
     "semarang": {
       "skip": 2,
       "mata-angin": 12,
-      "kiri-kanan": 36,
+      "kiri-kanan": 37,
       "laut": 2
     },
     "serang": {
       "laut": 1,
-      "kiri-kanan": 3
+      "kiri-kanan": 4
     },
     "solo": {
       "mata-angin": 9,
       "kiri-kanan": 14
     },
     "surabaya": {
-      "kiri-kanan": 1,
+      "kiri-kanan": 3,
       "mata-angin": 2
     }
   },
   "bahasa-jatim": {
     "aceh": {
-      "suroboyoan": 1
+      "suroboyoan": 2,
+      "none": 1
     },
     "ambon": {
       "osing": 1
     },
     "bali": {
+      "none": 10,
       "suroboyoan": 1,
       "jawa-madura": 1,
-      "osing": 1,
-      "none": 7
+      "osing": 1
     },
     "bandung": {
-      "none": 1
+      "none": 2
     },
     "banjarmasin": {
+      "none": 1,
       "kowe": 1
     },
     "banyumas": {
-      "kowe": 12,
-      "none": 9,
+      "kowe": 15,
+      "none": 10,
       "suroboyoan": 2
     },
     "batam": {
@@ -991,15 +1021,15 @@ export const LEARNED: AnswerCounts = {
       "osing": 1
     },
     "jabodetabek": {
-      "none": 19,
+      "none": 21,
       "kowe": 1
     },
     "jambi": {
       "none": 1
     },
     "jogja": {
-      "kowe": 68,
-      "none": 12,
+      "kowe": 88,
+      "none": 16,
       "madura": 1,
       "osing": 1
     },
@@ -1008,13 +1038,13 @@ export const LEARNED: AnswerCounts = {
       "osing": 1
     },
     "kediri": {
-      "kowe": 67,
-      "suroboyoan": 18,
-      "none": 11,
+      "kowe": 75,
+      "suroboyoan": 19,
+      "none": 12,
       "osing": 1
     },
     "lampung": {
-      "kowe": 3,
+      "kowe": 4,
       "none": 2,
       "jawa-madura": 1
     },
@@ -1022,52 +1052,59 @@ export const LEARNED: AnswerCounts = {
       "none": 3
     },
     "madura": {
-      "madura": 4,
-      "none": 1
+      "madura": 5,
+      "none": 2
     },
     "malang": {
-      "suroboyoan": 58,
-      "none": 9,
+      "suroboyoan": 72,
+      "none": 11,
+      "kowe": 1
+    },
+    "manado": {
       "kowe": 1
     },
     "medan": {
+      "none": 1,
       "madura": 1
     },
     "ntt": {
-      "none": 2
+      "none": 4
     },
     "padang": {
       "none": 1,
       "osing": 1
     },
     "palembang": {
-      "none": 1
+      "none": 2,
+      "jawa-madura": 1
     },
     "semarang": {
-      "kowe": 31,
-      "none": 16,
+      "kowe": 40,
+      "none": 18,
       "jawa-madura": 1,
       "suroboyoan": 1
     },
     "serang": {
-      "none": 5
+      "none": 5,
+      "jawa-madura": 1
     },
     "solo": {
-      "kowe": 27,
-      "none": 5
+      "kowe": 37,
+      "none": 8
     },
     "surabaya": {
-      "suroboyoan": 117,
-      "none": 25,
-      "jawa-madura": 2,
+      "suroboyoan": 147,
+      "none": 34,
+      "jawa-madura": 3,
+      "osing": 2,
       "kowe": 1
     },
     "tapalkuda": {
-      "osing": 5,
+      "osing": 6,
       "kowe": 2,
-      "jawa-madura": 19,
-      "none": 1,
-      "suroboyoan": 9,
+      "jawa-madura": 22,
+      "none": 2,
+      "suroboyoan": 12,
       "madura": 6
     }
   },
@@ -1077,7 +1114,7 @@ export const LEARNED: AnswerCounts = {
       "campur": 14
     },
     "banjarmasin": {
-      "campur": 6,
+      "campur": 7,
       "daerah": 1,
       "indo": 2
     },
@@ -1097,17 +1134,18 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "jabodetabek": {
-      "skip": 2,
-      "indo": 60,
-      "campur": 53,
+      "skip": 3,
+      "indo": 68,
+      "campur": 55,
       "daerah": 5
     },
     "jogja": {
+      "indo": 1,
       "daerah": 3,
       "campur": 3
     },
     "kaltim": {
-      "indo": 8,
+      "indo": 10,
       "campur": 18,
       "daerah": 1
     },
@@ -1126,14 +1164,18 @@ export const LEARNED: AnswerCounts = {
       "campur": 1
     },
     "padang": {
+      "indo": 3,
       "skip": 1,
       "campur": 7,
-      "daerah": 4,
-      "indo": 2
+      "daerah": 4
     },
     "palangkaraya": {
-      "campur": 1,
-      "indo": 1
+      "campur": 3,
+      "indo": 1,
+      "daerah": 1
+    },
+    "palu": {
+      "campur": 1
     },
     "pekanbaru": {
       "daerah": 1,
@@ -1142,15 +1184,16 @@ export const LEARNED: AnswerCounts = {
     },
     "semarang": {
       "campur": 3,
-      "daerah": 1
+      "daerah": 1,
+      "indo": 1
     },
     "serang": {
       "daerah": 1,
       "campur": 2,
-      "indo": 3
+      "indo": 4
     },
     "solo": {
-      "campur": 1
+      "campur": 2
     },
     "surabaya": {
       "indo": 2
@@ -1161,8 +1204,9 @@ export const LEARNED: AnswerCounts = {
       "pentol": 1
     },
     "bandung": {
-      "bakso": 25,
+      "bakso": 26,
       "skip": 5,
+      "nyuknyang": 1,
       "cuanki": 4,
       "malang": 2
     },
@@ -1183,15 +1227,15 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "jabodetabek": {
-      "skip": 11,
-      "bakso": 68,
+      "skip": 12,
+      "bakso": 71,
       "malang": 7,
       "cuanki": 5,
       "nyuknyang": 1,
       "pentol": 2
     },
     "jambi": {
-      "bakso": 1
+      "bakso": 2
     },
     "jogja": {
       "pentol": 1,
@@ -1221,16 +1265,19 @@ export const LEARNED: AnswerCounts = {
       "bakso": 1
     },
     "makassar": {
-      "nyuknyang": 13,
+      "nyuknyang": 14,
       "malang": 4,
       "skip": 3,
-      "bakso": 17,
+      "bakso": 19,
       "cuanki": 1
     },
     "malang": {
       "bakso": 10,
       "cuanki": 1,
       "pentol": 1
+    },
+    "manado": {
+      "cuanki": 1
     },
     "padang": {
       "bakso": 1,
@@ -1252,36 +1299,38 @@ export const LEARNED: AnswerCounts = {
     },
     "semarang": {
       "pentol": 3,
-      "bakso": 12,
+      "bakso": 13,
       "skip": 2,
       "malang": 1
     },
     "serang": {
       "skip": 1,
-      "bakso": 3,
+      "bakso": 4,
       "cuanki": 1
     },
     "solo": {
       "nyuknyang": 1,
-      "bakso": 7,
+      "bakso": 8,
       "pentol": 3,
       "malang": 2
     },
     "surabaya": {
-      "bakso": 14,
+      "bakso": 15,
       "skip": 2,
-      "pentol": 5,
-      "malang": 1
+      "pentol": 6,
+      "malang": 2
     },
     "tapalkuda": {
       "pentol": 6,
-      "bakso": 2,
+      "bakso": 4,
       "skip": 1
     }
   },
   "bakwan": {
     "aceh": {
-      "bala": 1
+      "bala": 1,
+      "bikandoang": 1,
+      "ote": 1
     },
     "bali": {
       "weci": 1,
@@ -1290,6 +1339,7 @@ export const LEARNED: AnswerCounts = {
     },
     "bandung": {
       "bala": 5,
+      "ote": 1,
       "skip": 1,
       "bakwan": 3
     },
@@ -1301,7 +1351,7 @@ export const LEARNED: AnswerCounts = {
       "weci": 1
     },
     "banyumas": {
-      "bakwan": 4,
+      "bakwan": 7,
       "bala": 1
     },
     "bengkulu": {
@@ -1322,17 +1372,17 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "jogja": {
-      "bakwan": 71
+      "bakwan": 87
     },
     "kaltim": {
       "ote": 1,
       "weci": 1
     },
     "kediri": {
-      "ote": 59,
-      "weci": 31,
-      "bakwan": 17,
-      "skip": 3
+      "ote": 65,
+      "weci": 32,
+      "bakwan": 18,
+      "skip": 4
     },
     "kendari": {
       "skip": 1,
@@ -1343,19 +1393,22 @@ export const LEARNED: AnswerCounts = {
       "bala": 1
     },
     "madura": {
-      "ote": 3
+      "ote": 4
     },
     "makassar": {
-      "bakwan": 4,
+      "bakwan": 5,
       "bikandoang": 2,
       "bala": 1
     },
     "malang": {
-      "bakwan": 9,
-      "weci": 80,
+      "bakwan": 10,
+      "weci": 95,
       "ote": 3,
       "bala": 1,
       "skip": 2
+    },
+    "manado": {
+      "bikandoang": 1
     },
     "palangkaraya": {
       "bakwan": 1
@@ -1364,32 +1417,33 @@ export const LEARNED: AnswerCounts = {
       "bala": 1
     },
     "semarang": {
-      "bakwan": 38,
+      "bakwan": 42,
       "skip": 4,
       "ote": 1,
       "weci": 1,
       "bala": 1
     },
     "serang": {
-      "bakwan": 2,
+      "bakwan": 3,
       "bala": 1
     },
     "solo": {
-      "weci": 1,
-      "bakwan": 60
+      "bakwan": 67,
+      "weci": 1
     },
     "surabaya": {
-      "ote": 163,
+      "ote": 201,
       "bakwan": 8,
-      "weci": 9,
+      "weci": 10,
       "bala": 2,
       "skip": 3
     },
     "tapalkuda": {
       "bakwan": 2,
-      "ote": 21,
+      "ote": 25,
       "skip": 7,
-      "weci": 7
+      "weci": 10,
+      "bala": 1
     },
     "ternate": {
       "ote": 1
@@ -1399,27 +1453,28 @@ export const LEARNED: AnswerCounts = {
     "aceh": {
       "skip": 3,
       "banar": 1,
-      "banget": 3,
-      "kali": 13,
+      "banget": 5,
+      "kali": 14,
       "pisan": 1
     },
     "ambon": {
       "banget": 3,
-      "sekali": 2,
+      "sekali": 4,
       "pol": 2
     },
     "bali": {
       "skip": 3,
-      "pol": 4,
-      "banget": 13,
-      "kali": 5,
+      "pol": 6,
+      "banget": 15,
+      "kali": 7,
       "pisan": 1
     },
     "bandung": {
-      "pisan": 170,
-      "banget": 99,
+      "pisan": 204,
+      "banget": 114,
       "skip": 14,
-      "pol": 7,
+      "pol": 8,
+      "sekali": 1,
       "nian": 3,
       "temen": 3
     },
@@ -1427,38 +1482,40 @@ export const LEARNED: AnswerCounts = {
       "skip": 1,
       "banar": 7,
       "sekali": 1,
-      "banget": 3,
+      "banget": 4,
       "pisan": 1,
-      "temen": 1
+      "temen": 1,
+      "nian": 1
     },
     "banjarmasin": {
-      "banar": 21,
+      "banar": 24,
+      "temen": 1,
       "banget": 4,
       "pisan": 1,
       "nian": 2
     },
     "banyumas": {
-      "temen": 63,
-      "pol": 22,
-      "banget": 13,
+      "temen": 78,
+      "pol": 24,
+      "banget": 16,
       "skip": 3,
       "kali": 2,
       "pisan": 5
     },
     "batam": {
-      "kali": 16,
-      "skip": 2,
+      "kali": 19,
+      "skip": 4,
       "pol": 2,
-      "banget": 9,
+      "banget": 10,
       "sekali": 2,
       "banar": 1
     },
     "bengkulu": {
-      "nian": 11,
+      "nian": 12,
       "kali": 1
     },
     "cirebon": {
-      "pisan": 21,
+      "pisan": 22,
       "pol": 2,
       "temen": 9,
       "banget": 7
@@ -1468,47 +1525,48 @@ export const LEARNED: AnswerCounts = {
       "banget": 1
     },
     "jabodetabek": {
-      "pisan": 33,
-      "banget": 725,
-      "skip": 25,
-      "pol": 40,
+      "pisan": 34,
+      "banget": 818,
+      "skip": 28,
+      "pol": 42,
       "kali": 5,
-      "sekali": 3,
+      "sekali": 5,
       "banar": 1,
       "temen": 2,
       "nian": 1
     },
     "jambi": {
-      "banget": 8,
-      "nian": 8,
+      "banget": 9,
+      "nian": 11,
       "kali": 2,
       "skip": 3,
       "pisan": 1,
       "temen": 1
     },
     "jogja": {
-      "pol": 143,
+      "pol": 166,
       "skip": 6,
       "kali": 4,
-      "banget": 23,
+      "banget": 26,
       "temen": 5,
-      "nian": 1,
+      "nian": 2,
+      "pisan": 1,
       "sekali": 1
     },
     "kaltim": {
-      "banar": 43,
-      "skip": 6,
-      "banget": 20,
+      "banar": 48,
+      "skip": 7,
+      "banget": 25,
       "pol": 6,
       "sekali": 3,
       "temen": 1,
       "kali": 5
     },
     "kediri": {
-      "pol": 74,
+      "pol": 80,
       "temen": 3,
       "skip": 2,
-      "banget": 8,
+      "banget": 10,
       "kali": 1
     },
     "kendari": {
@@ -1516,16 +1574,16 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "lampung": {
-      "pol": 7,
-      "banget": 36,
-      "skip": 2,
-      "sekali": 3
+      "pol": 8,
+      "banget": 42,
+      "skip": 3,
+      "sekali": 4
     },
     "lombok": {
       "pol": 3,
       "pisan": 1,
-      "sekali": 1,
-      "skip": 3,
+      "sekali": 2,
+      "skip": 4,
       "banget": 2
     },
     "madura": {
@@ -1533,30 +1591,30 @@ export const LEARNED: AnswerCounts = {
       "temen": 2,
       "banar": 3,
       "skip": 1,
-      "banget": 1
+      "banget": 2
     },
     "makassar": {
       "kali": 1,
       "sekali": 3,
-      "banget": 3,
-      "skip": 2,
+      "skip": 3,
+      "banget": 5,
       "banar": 2
     },
     "malang": {
-      "banget": 11,
-      "temen": 7,
-      "pol": 42,
+      "banget": 12,
+      "temen": 8,
+      "pol": 52,
       "skip": 2
     },
     "manado": {
       "sekali": 2,
-      "banget": 1
+      "banget": 2
     },
     "medan": {
       "pol": 3,
-      "kali": 66,
-      "banget": 13,
-      "skip": 5,
+      "kali": 73,
+      "banget": 15,
+      "skip": 6,
       "sekali": 5
     },
     "ntt": {
@@ -1565,24 +1623,28 @@ export const LEARNED: AnswerCounts = {
       "pol": 1
     },
     "padang": {
-      "banget": 13,
-      "nian": 34,
+      "banget": 14,
+      "nian": 42,
       "kali": 4,
-      "skip": 3,
+      "skip": 4,
       "pol": 1,
       "banar": 2
     },
     "palangkaraya": {
-      "banar": 9,
-      "banget": 2
+      "banar": 10,
+      "banget": 3,
+      "skip": 2
     },
     "palembang": {
-      "nian": 39,
-      "banget": 3,
-      "sekali": 1,
+      "temen": 2,
+      "nian": 42,
+      "skip": 2,
+      "sekali": 3,
+      "banget": 4,
       "pol": 1
     },
     "palu": {
+      "banget": 1,
       "sekali": 2
     },
     "papua": {
@@ -1591,55 +1653,58 @@ export const LEARNED: AnswerCounts = {
       "nian": 1
     },
     "pekanbaru": {
-      "kali": 25,
-      "nian": 2,
-      "banget": 6,
+      "kali": 27,
+      "skip": 1,
+      "nian": 3,
+      "banget": 7,
       "banar": 2,
-      "sekali": 2
+      "sekali": 5
     },
     "pontianak": {
       "banar": 8,
       "skip": 5,
       "banget": 11,
-      "sekali": 4,
+      "sekali": 6,
       "pol": 2,
       "nian": 1,
       "kali": 3
     },
     "semarang": {
-      "pol": 116,
-      "banget": 13,
-      "temen": 13,
+      "pol": 122,
+      "banget": 18,
+      "temen": 16,
       "skip": 5,
       "kali": 1
     },
     "serang": {
-      "banget": 26,
+      "banget": 30,
       "temen": 2,
       "pisan": 5,
       "skip": 3,
       "pol": 1
     },
     "solo": {
-      "pol": 74,
+      "pol": 85,
       "skip": 2,
-      "banget": 13,
-      "temen": 5,
+      "banget": 15,
+      "temen": 6,
       "sekali": 2
     },
     "surabaya": {
-      "pol": 47,
-      "temen": 11,
-      "banget": 7,
+      "pol": 55,
+      "temen": 14,
+      "kali": 1,
+      "banget": 10,
       "sekali": 1,
-      "skip": 2
+      "skip": 3
     },
     "tapalkuda": {
-      "pol": 14,
-      "banget": 3,
+      "pol": 16,
+      "banget": 4,
       "temen": 4,
+      "sekali": 2,
+      "skip": 1,
       "banar": 1,
-      "sekali": 1,
       "kali": 1
     },
     "ternate": {
@@ -1652,17 +1717,18 @@ export const LEARNED: AnswerCounts = {
       "skali": 1
     },
     "bali": {
-      "sajan": 14,
+      "sajan": 15,
       "laloq": 1,
       "none": 2
     },
     "bandung": {
       "paleng": 1,
+      "skali": 1,
       "betul": 1,
       "none": 1
     },
     "banjarmasin": {
-      "banar": 24,
+      "banar": 30,
       "none": 2
     },
     "batam": {
@@ -1675,9 +1741,12 @@ export const LEARNED: AnswerCounts = {
     "jabodetabek": {
       "betul": 1
     },
+    "jambi": {
+      "banar": 1
+    },
     "kaltim": {
-      "banar": 6,
-      "betul": 3,
+      "banar": 7,
+      "betul": 5,
       "none": 1
     },
     "kediri": {
@@ -1710,8 +1779,8 @@ export const LEARNED: AnswerCounts = {
       "betul": 1
     },
     "papua": {
-      "paleng": 1,
-      "none": 4,
+      "paleng": 2,
+      "none": 5,
       "skali": 1,
       "pe": 1
     },
@@ -1728,20 +1797,20 @@ export const LEARNED: AnswerCounts = {
   "basing": {
     "aceh": {
       "lantak": 1,
-      "terserah": 2
+      "terserah": 3
     },
     "ambon": {
       "terserah": 1
     },
     "bali": {
-      "terserah": 7
+      "terserah": 9
     },
     "bandung": {
-      "terserah": 37,
+      "terserah": 41,
       "lantak": 2
     },
     "bangka": {
-      "basing": 1,
+      "basing": 2,
       "terserah": 1
     },
     "banjarmasin": {
@@ -1754,7 +1823,7 @@ export const LEARNED: AnswerCounts = {
     },
     "batam": {
       "lantak": 1,
-      "terserah": 8
+      "terserah": 9
     },
     "bengkulu": {
       "lantak": 1,
@@ -1768,29 +1837,30 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "jabodetabek": {
-      "terserah": 667,
-      "skip": 11,
+      "terserah": 760,
+      "skip": 15,
       "sasuko": 4,
       "lantak": 7,
       "basing": 9
     },
     "jambi": {
-      "basing": 2
+      "terserah": 1,
+      "basing": 3
     },
     "jogja": {
-      "terserah": 27,
+      "terserah": 31,
       "sasuko": 1,
       "skip": 1,
       "basing": 1
     },
     "kaltim": {
-      "terserah": 10
+      "terserah": 12
     },
     "kediri": {
-      "terserah": 9
+      "terserah": 10
     },
     "lampung": {
-      "basing": 33,
+      "basing": 42,
       "terserah": 12
     },
     "lombok": {
@@ -1802,55 +1872,60 @@ export const LEARNED: AnswerCounts = {
       "basing": 1
     },
     "malang": {
-      "terserah": 5
+      "terserah": 6
     },
     "manado": {
-      "terserah": 1
+      "terserah": 2
     },
     "medan": {
-      "terserah": 10,
+      "terserah": 11,
       "lantak": 1
     },
     "ntt": {
       "terserah": 2
     },
     "padang": {
-      "terserah": 15,
-      "sasuko": 21,
+      "terserah": 20,
+      "sasuko": 26,
       "lantak": 3
     },
     "palangkaraya": {
       "terserah": 1
     },
     "palembang": {
-      "terserah": 2,
+      "basing": 2,
+      "terserah": 4,
       "lantak": 1
+    },
+    "palu": {
+      "skip": 1
     },
     "papua": {
       "terserah": 1,
       "basing": 1
     },
     "pekanbaru": {
-      "lantak": 7,
-      "terserah": 5
+      "terserah": 7,
+      "lantak": 8,
+      "sasuko": 1
     },
     "pontianak": {
       "terserah": 3,
       "lantak": 1
     },
     "semarang": {
-      "terserah": 16,
+      "terserah": 20,
       "basing": 2
     },
     "serang": {
-      "terserah": 18,
+      "terserah": 22,
       "basing": 1
     },
     "solo": {
-      "terserah": 11
+      "terserah": 14
     },
     "surabaya": {
-      "terserah": 7
+      "terserah": 11
     }
   },
   "berangkat": {
@@ -1860,11 +1935,14 @@ export const LEARNED: AnswerCounts = {
     },
     "bandung": {
       "mobil": 9,
-      "motor": 27,
-      "ojol": 11,
+      "motor": 31,
+      "ojol": 12,
       "krl": 2,
       "skip": 3,
       "transum": 1
+    },
+    "bangka": {
+      "skip": 1
     },
     "banjarmasin": {
       "motor": 1
@@ -1884,12 +1962,12 @@ export const LEARNED: AnswerCounts = {
       "transum": 1
     },
     "jabodetabek": {
-      "motor": 168,
+      "motor": 174,
       "transum": 42,
-      "mobil": 35,
-      "krl": 62,
+      "mobil": 38,
+      "krl": 65,
       "skip": 15,
-      "ojol": 40
+      "ojol": 42
     },
     "jogja": {
       "motor": 6,
@@ -1907,6 +1985,9 @@ export const LEARNED: AnswerCounts = {
       "ojol": 1,
       "mobil": 2
     },
+    "malang": {
+      "motor": 1
+    },
     "medan": {
       "ojol": 3,
       "mobil": 2,
@@ -1916,16 +1997,20 @@ export const LEARNED: AnswerCounts = {
       "mobil": 1,
       "ojol": 1
     },
+    "palu": {
+      "ojol": 1
+    },
     "pekanbaru": {
       "motor": 2
     },
     "semarang": {
-      "motor": 2,
+      "motor": 3,
       "ojol": 1,
+      "mobil": 1,
       "skip": 1
     },
     "serang": {
-      "motor": 12,
+      "motor": 14,
       "krl": 1,
       "mobil": 3
     },
@@ -1935,6 +2020,7 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "surabaya": {
+      "motor": 1,
       "transum": 1
     }
   },
@@ -1946,7 +2032,7 @@ export const LEARNED: AnswerCounts = {
       "none": 2
     },
     "bandung": {
-      "none": 19,
+      "none": 25,
       "sebeh": 1
     },
     "bangka": {
@@ -1956,7 +2042,7 @@ export const LEARNED: AnswerCounts = {
       "mama": 1
     },
     "banyumas": {
-      "none": 26,
+      "none": 29,
       "eppa": 2,
       "mama": 1,
       "bokap": 1
@@ -1966,12 +2052,12 @@ export const LEARNED: AnswerCounts = {
       "none": 3
     },
     "jabodetabek": {
-      "none": 17,
-      "bokap": 9,
+      "none": 19,
+      "bokap": 10,
       "mama": 2
     },
     "jogja": {
-      "none": 100,
+      "none": 116,
       "sebeh": 1,
       "ebes": 1
     },
@@ -1979,12 +2065,13 @@ export const LEARNED: AnswerCounts = {
       "bokap": 1
     },
     "kediri": {
-      "none": 40,
+      "none": 43,
       "sebeh": 2,
       "ebes": 1,
       "mama": 1
     },
     "madura": {
+      "bokap": 1,
       "none": 1
     },
     "malang": {
@@ -1993,12 +2080,15 @@ export const LEARNED: AnswerCounts = {
       "bokap": 1,
       "mama": 2
     },
+    "manado": {
+      "bokap": 1
+    },
     "palembang": {
       "mama": 1
     },
     "semarang": {
       "sebeh": 27,
-      "none": 76,
+      "none": 84,
       "mama": 1,
       "ebes": 1,
       "bokap": 1
@@ -2008,25 +2098,28 @@ export const LEARNED: AnswerCounts = {
       "bokap": 1
     },
     "solo": {
-      "none": 51,
+      "none": 57,
       "bokap": 1
     },
     "surabaya": {
-      "ebes": 6,
-      "none": 32,
+      "ebes": 7,
+      "none": 35,
       "mama": 3,
       "bokap": 1
     },
     "tapalkuda": {
-      "none": 20,
-      "ebes": 2,
-      "eppa": 1
+      "none": 22,
+      "eppa": 2,
+      "ebes": 2
     },
     "ternate": {
       "bokap": 1
     }
   },
   "cuaca": {
+    "aceh": {
+      "panas": 1
+    },
     "ambon": {
       "panas": 2
     },
@@ -2035,11 +2128,14 @@ export const LEARNED: AnswerCounts = {
       "hujan": 1
     },
     "bandung": {
-      "skip": 29,
-      "dingin": 56,
-      "hujan": 31,
-      "panas": 68,
-      "gerah": 10
+      "skip": 30,
+      "dingin": 57,
+      "hujan": 33,
+      "panas": 73,
+      "gerah": 11
+    },
+    "bangka": {
+      "panas": 1
     },
     "banjarmasin": {
       "panas": 5,
@@ -2061,9 +2157,9 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "dingin": 10,
-      "panas": 43,
-      "hujan": 42,
-      "skip": 7,
+      "panas": 44,
+      "hujan": 44,
+      "skip": 8,
       "gerah": 11,
       "asap": 1
     },
@@ -2085,7 +2181,7 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "kediri": {
-      "panas": 23,
+      "panas": 24,
       "dingin": 3,
       "skip": 2,
       "asap": 1,
@@ -2099,13 +2195,14 @@ export const LEARNED: AnswerCounts = {
       "panas": 1
     },
     "malang": {
-      "dingin": 14,
-      "hujan": 10,
-      "panas": 9,
-      "skip": 6
+      "dingin": 17,
+      "hujan": 11,
+      "panas": 12,
+      "skip": 9,
+      "gerah": 1
     },
     "padang": {
-      "panas": 2,
+      "panas": 3,
       "skip": 1,
       "dingin": 1,
       "hujan": 2,
@@ -2143,17 +2240,17 @@ export const LEARNED: AnswerCounts = {
       "dingin": 1
     },
     "surabaya": {
-      "panas": 116,
+      "panas": 148,
       "gerah": 3,
+      "skip": 12,
       "dingin": 3,
-      "hujan": 2,
-      "skip": 10
+      "hujan": 3
     },
     "tapalkuda": {
-      "hujan": 4,
-      "panas": 14,
-      "gerah": 3,
-      "skip": 6,
+      "hujan": 7,
+      "panas": 15,
+      "gerah": 4,
+      "skip": 7,
       "dingin": 2
     }
   },
@@ -2167,10 +2264,11 @@ export const LEARNED: AnswerCounts = {
       "uang": 1
     },
     "bandung": {
+      "pipis": 2,
       "uang": 4,
       "doi": 1,
       "skip": 1,
-      "pipis": 1
+      "duit": 1
     },
     "banjarmasin": {
       "duit": 1,
@@ -2192,8 +2290,8 @@ export const LEARNED: AnswerCounts = {
     "jabodetabek": {
       "skip": 2,
       "uang": 3,
+      "duit": 10,
       "doi": 2,
-      "duit": 8,
       "kepeng": 1,
       "pitih": 1
     },
@@ -2220,20 +2318,27 @@ export const LEARNED: AnswerCounts = {
       "duit": 1
     },
     "makassar": {
-      "duit": 1,
+      "duit": 2,
       "uang": 3
     },
     "malang": {
       "uang": 1
     },
+    "manado": {
+      "peng": 1
+    },
     "medan": {
+      "kepeng": 1,
       "uang": 3,
       "duit": 14
     },
     "padang": {
-      "pitih": 38,
-      "duit": 4,
-      "kepeng": 3
+      "pitih": 45,
+      "duit": 5,
+      "kepeng": 4
+    },
+    "palembang": {
+      "duit": 1
     },
     "palu": {
       "uang": 1
@@ -2244,9 +2349,9 @@ export const LEARNED: AnswerCounts = {
       "pipis": 1
     },
     "pekanbaru": {
-      "duit": 9,
-      "uang": 3,
-      "pitih": 1
+      "duit": 10,
+      "uang": 4,
+      "pitih": 4
     },
     "pontianak": {
       "skip": 2,
@@ -2262,18 +2367,22 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "surabaya": {
-      "duit": 2
+      "duit": 2,
+      "uang": 1
+    },
+    "tapalkuda": {
+      "uang": 1
     }
   },
   "durasi": {
     "bandung": {
-      "dekat": 1,
+      "dekat": 2,
       "sedang": 1
     },
     "jabodetabek": {
-      "sedang": 9,
-      "dekat": 6,
-      "jauh": 6,
+      "sedang": 10,
+      "dekat": 7,
+      "jauh": 8,
       "skip": 1,
       "tergantung": 1
     },
@@ -2281,14 +2390,15 @@ export const LEARNED: AnswerCounts = {
       "sedang": 1
     },
     "malang": {
+      "sedang": 1,
       "dekat": 1
     },
     "semarang": {
-      "dekat": 2
+      "dekat": 3
     },
     "serang": {
       "dekat": 2,
-      "sedang": 1
+      "sedang": 2
     },
     "surabaya": {
       "dekat": 3
@@ -2299,7 +2409,7 @@ export const LEARNED: AnswerCounts = {
   },
   "es-teh": {
     "bandung": {
-      "tanya": 1
+      "tanya": 2
     },
     "banyumas": {
       "manis": 1
@@ -2324,15 +2434,15 @@ export const LEARNED: AnswerCounts = {
     "aceh": {
       "obeng": 1,
       "teh-es": 1,
-      "mandi": 2,
+      "mandi": 3,
       "skip": 3,
-      "es-teh": 2
+      "es-teh": 3
     },
     "bali": {
-      "es-teh": 4
+      "es-teh": 6
     },
     "bandung": {
-      "es-teh": 3,
+      "es-teh": 4,
       "teh-es": 1,
       "mandi": 1
     },
@@ -2344,7 +2454,7 @@ export const LEARNED: AnswerCounts = {
       "es-teh": 1
     },
     "batam": {
-      "obeng": 27,
+      "obeng": 33,
       "mandi": 1,
       "es-teh": 1
     },
@@ -2356,7 +2466,7 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "mandi": 2,
-      "es-teh": 22,
+      "es-teh": 30,
       "skip": 5,
       "obeng": 2,
       "teh-es": 1
@@ -2380,13 +2490,19 @@ export const LEARNED: AnswerCounts = {
     "lampung": {
       "es-teh": 1
     },
+    "lombok": {
+      "es-teh": 1
+    },
     "madura": {
       "obeng": 1,
       "es-teh": 1
     },
+    "makassar": {
+      "es-teh": 1
+    },
     "medan": {
-      "mandi": 49,
-      "es-teh": 13,
+      "mandi": 58,
+      "es-teh": 14,
       "skip": 3,
       "obeng": 4,
       "teh-es": 1
@@ -2395,32 +2511,38 @@ export const LEARNED: AnswerCounts = {
       "es-teh": 1
     },
     "padang": {
-      "teh-es": 1,
-      "es-teh": 2
+      "teh-es": 3,
+      "es-teh": 3
     },
     "palangkaraya": {
       "teh-es": 1
     },
     "palembang": {
-      "es-teh": 3,
+      "es-teh": 6,
       "teh-es": 3
     },
     "pekanbaru": {
-      "teh-es": 18,
-      "es-teh": 9,
+      "teh-es": 19,
+      "es-teh": 12,
       "obeng": 1
     },
     "pontianak": {
-      "teh-es": 12,
+      "teh-es": 15,
       "es-teh": 4,
       "mandi": 1
+    },
+    "semarang": {
+      "es-teh": 2
     },
     "serang": {
       "obeng": 1
     },
     "solo": {
-      "es-teh": 1,
+      "es-teh": 2,
       "skip": 1
+    },
+    "surabaya": {
+      "es-teh": 1
     },
     "tapalkuda": {
       "es-teh": 2
@@ -2441,11 +2563,12 @@ export const LEARNED: AnswerCounts = {
       "rawit": 1
     },
     "banyumas": {
-      "rawit": 2,
+      "rawit": 3,
       "petis": 1
     },
     "bengkulu": {
       "rawit": 6,
+      "cuko": 1,
       "cair": 1
     },
     "cirebon": {
@@ -2453,14 +2576,14 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "petis": 2,
-      "rawit": 3,
+      "rawit": 4,
       "kacang": 2,
       "skip": 1,
       "cuko": 1,
       "cair": 1
     },
     "jambi": {
-      "rawit": 5,
+      "rawit": 6,
       "cuko": 1
     },
     "jogja": {
@@ -2469,9 +2592,9 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "kediri": {
-      "rawit": 8,
+      "rawit": 9,
       "cuko": 1,
-      "petis": 3,
+      "petis": 4,
       "kacang": 2
     },
     "kendari": {
@@ -2480,6 +2603,9 @@ export const LEARNED: AnswerCounts = {
     "madura": {
       "petis": 1
     },
+    "makassar": {
+      "rawit": 1
+    },
     "malang": {
       "rawit": 1
     },
@@ -2487,7 +2613,7 @@ export const LEARNED: AnswerCounts = {
       "petis": 1
     },
     "palembang": {
-      "rawit": 5,
+      "rawit": 6,
       "cuko": 1,
       "kacang": 2
     },
@@ -2495,20 +2621,20 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "semarang": {
-      "rawit": 13,
+      "rawit": 14,
       "petis": 1
     },
     "solo": {
-      "rawit": 7
+      "rawit": 10
     },
     "surabaya": {
-      "rawit": 11,
+      "rawit": 12,
       "skip": 2,
-      "petis": 3
+      "petis": 5
     },
     "tapalkuda": {
-      "petis": 4,
-      "rawit": 1,
+      "petis": 5,
+      "rawit": 2,
       "skip": 1
     },
     "ternate": {
@@ -2517,32 +2643,34 @@ export const LEARNED: AnswerCounts = {
   },
   "gue-lo": {
     "aceh": {
-      "gue-lo": 3
+      "gue-lo": 4,
+      "aku-kowe": 1
     },
     "ambon": {
       "aing-maneh": 1,
       "gue-lo": 1
     },
     "bali": {
-      "aku-kamu": 22,
+      "aku-kamu": 26,
       "aku-kowe": 2,
       "skip": 2
     },
     "bandung": {
-      "gue-lo": 33,
-      "aku-kamu": 51,
-      "aing-maneh": 20,
+      "gue-lo": 34,
+      "aku-kamu": 59,
+      "aing-maneh": 23,
       "aku-kowe": 2,
-      "aku-kau": 2,
+      "aku-kau": 3,
       "skip": 4
     },
     "bangka": {
       "skip": 1,
       "aku-kowe": 1,
-      "aku-kau": 1
+      "aku-kau": 1,
+      "aku-kamu": 1
     },
     "banjarmasin": {
-      "aku-kamu": 9,
+      "aku-kamu": 10,
       "skip": 2,
       "aing-maneh": 1,
       "gue-lo": 2,
@@ -2550,15 +2678,15 @@ export const LEARNED: AnswerCounts = {
       "aku-kau": 1
     },
     "banyumas": {
-      "aku-kowe": 9,
+      "aku-kowe": 11,
       "gue-lo": 1,
       "aku-kamu": 13,
       "aku-kau": 1,
       "aing-maneh": 1
     },
     "batam": {
-      "aku-kau": 11,
-      "aku-kamu": 1
+      "aku-kau": 12,
+      "aku-kamu": 2
     },
     "bengkulu": {
       "aku-kau": 1,
@@ -2576,34 +2704,34 @@ export const LEARNED: AnswerCounts = {
       "aku-kau": 1
     },
     "jabodetabek": {
-      "gue-lo": 674,
-      "aku-kamu": 120,
+      "gue-lo": 752,
+      "aku-kamu": 139,
       "skip": 12,
+      "aku-kowe": 6,
       "aing-maneh": 14,
-      "aku-kowe": 5,
       "aku-kau": 2
     },
     "jambi": {
-      "aku-kau": 2,
+      "aku-kau": 3,
       "aku-kamu": 1
     },
     "jogja": {
-      "aku-kamu": 20,
-      "aku-kowe": 15,
-      "gue-lo": 4,
+      "aku-kamu": 23,
+      "aku-kowe": 17,
+      "gue-lo": 5,
       "skip": 2
     },
     "kaltim": {
-      "aku-kamu": 55,
+      "aku-kamu": 62,
       "aku-kau": 8,
       "skip": 2,
       "gue-lo": 4
     },
     "kediri": {
-      "aku-kamu": 7,
+      "aku-kamu": 8,
       "aku-kowe": 4,
       "aing-maneh": 1,
-      "gue-lo": 2
+      "gue-lo": 3
     },
     "kendari": {
       "gue-lo": 1,
@@ -2611,7 +2739,7 @@ export const LEARNED: AnswerCounts = {
     },
     "lampung": {
       "aku-kamu": 9,
-      "gue-lo": 25,
+      "gue-lo": 26,
       "aku-kau": 2,
       "skip": 2
     },
@@ -2621,10 +2749,11 @@ export const LEARNED: AnswerCounts = {
       "aku-kamu": 1
     },
     "madura": {
+      "gue-lo": 1,
       "aku-kamu": 1
     },
     "makassar": {
-      "aku-kau": 2,
+      "aku-kau": 3,
       "gue-lo": 2,
       "skip": 2
     },
@@ -2632,15 +2761,16 @@ export const LEARNED: AnswerCounts = {
       "aku-kamu": 5,
       "aku-kowe": 2,
       "aing-maneh": 1,
-      "gue-lo": 1
+      "gue-lo": 2
     },
     "manado": {
+      "aku-kowe": 1,
       "aku-kamu": 2
     },
     "medan": {
-      "aku-kau": 16,
+      "aku-kau": 17,
       "gue-lo": 6,
-      "aku-kamu": 4,
+      "aku-kamu": 5,
       "skip": 3
     },
     "ntt": {
@@ -2648,19 +2778,23 @@ export const LEARNED: AnswerCounts = {
       "aku-kau": 1
     },
     "padang": {
-      "aku-kamu": 4,
-      "gue-lo": 6,
+      "aku-kamu": 6,
+      "gue-lo": 7,
       "aku-kau": 2,
       "skip": 2,
       "aku-kowe": 1
     },
     "palangkaraya": {
-      "aku-kamu": 4,
+      "aku-kamu": 7,
       "skip": 1
     },
     "palembang": {
-      "aku-kamu": 2,
-      "aku-kau": 1
+      "aku-kowe": 1,
+      "aku-kau": 3,
+      "aku-kamu": 4
+    },
+    "palu": {
+      "gue-lo": 1
     },
     "papua": {
       "aku-kau": 2,
@@ -2668,7 +2802,8 @@ export const LEARNED: AnswerCounts = {
       "aku-kowe": 1
     },
     "pekanbaru": {
-      "aku-kau": 4,
+      "gue-lo": 1,
+      "aku-kau": 5,
       "aku-kamu": 3
     },
     "pontianak": {
@@ -2676,30 +2811,31 @@ export const LEARNED: AnswerCounts = {
       "gue-lo": 2
     },
     "semarang": {
-      "aku-kamu": 15,
-      "gue-lo": 4,
-      "aku-kowe": 14,
+      "aku-kamu": 17,
+      "gue-lo": 5,
+      "aku-kowe": 16,
       "skip": 2
     },
     "serang": {
-      "gue-lo": 16,
-      "aku-kamu": 10,
+      "gue-lo": 18,
+      "aku-kamu": 12,
       "skip": 1
     },
     "solo": {
       "aku-kowe": 4,
       "aku-kamu": 9,
-      "gue-lo": 1
+      "gue-lo": 4
     },
     "surabaya": {
-      "aku-kowe": 8,
-      "aku-kamu": 11,
-      "gue-lo": 2
+      "aku-kowe": 12,
+      "aku-kamu": 14,
+      "gue-lo": 2,
+      "skip": 1
     },
     "tapalkuda": {
       "aku-kowe": 5,
-      "skip": 1,
-      "aku-kamu": 5
+      "aku-kamu": 7,
+      "skip": 1
     },
     "ternate": {
       "gue-lo": 1
@@ -2725,12 +2861,12 @@ export const LEARNED: AnswerCounts = {
       "pisang": 1
     },
     "bali": {
-      "kue": 1,
+      "kue": 2,
       "pisang": 1,
       "pentol": 1
     },
     "bandung": {
-      "aci": 12,
+      "aci": 13,
       "pisang": 1,
       "kue": 2,
       "pempek": 3,
@@ -2739,7 +2875,9 @@ export const LEARNED: AnswerCounts = {
     },
     "bangka": {
       "pempek": 3,
-      "pentol": 1
+      "aci": 1,
+      "pentol": 1,
+      "skip": 1
     },
     "banjarmasin": {
       "pentol": 1,
@@ -2747,20 +2885,20 @@ export const LEARNED: AnswerCounts = {
       "kue": 1
     },
     "banyumas": {
-      "aci": 6,
+      "aci": 7,
+      "pentol": 2,
       "kue": 2,
-      "pisang": 3,
-      "pentol": 1
+      "pisang": 3
     },
     "batam": {
-      "pentol": 1,
+      "pentol": 2,
       "skip": 2,
       "pempek": 1,
       "aci": 4,
       "pisang": 1
     },
     "bengkulu": {
-      "pempek": 3,
+      "pempek": 4,
       "aci": 2,
       "pentol": 1,
       "kue": 1
@@ -2775,31 +2913,32 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "skip": 8,
-      "aci": 57,
-      "kue": 9,
+      "aci": 61,
+      "kue": 11,
       "pempek": 10,
       "pentol": 7,
-      "pisang": 7
+      "pisang": 8
     },
     "jambi": {
-      "pempek": 8,
+      "pempek": 9,
       "pentol": 2,
       "aci": 2,
-      "kue": 1
+      "pisang": 1,
+      "kue": 2
     },
     "jogja": {
-      "aci": 10,
-      "pempek": 1,
-      "pentol": 2,
+      "aci": 11,
+      "pempek": 2,
+      "pentol": 3,
       "skip": 2
     },
     "kaltim": {
-      "pentol": 3,
+      "pentol": 4,
       "skip": 1
     },
     "kediri": {
       "aci": 6,
-      "pentol": 5,
+      "pentol": 6,
       "kue": 1
     },
     "lampung": {
@@ -2810,22 +2949,27 @@ export const LEARNED: AnswerCounts = {
     "lombok": {
       "kue": 1
     },
+    "madura": {
+      "pentol": 1
+    },
     "makassar": {
       "kue": 1,
+      "pisang": 1,
       "pentol": 1
     },
     "malang": {
       "aci": 3,
       "kue": 1,
-      "pentol": 1,
+      "pentol": 2,
       "pisang": 1
     },
     "manado": {
+      "pentol": 1,
       "pisang": 1
     },
     "medan": {
       "kue": 2,
-      "skip": 1,
+      "skip": 2,
       "pisang": 3,
       "aci": 1
     },
@@ -2833,17 +2977,18 @@ export const LEARNED: AnswerCounts = {
       "kue": 1
     },
     "padang": {
-      "skip": 2
+      "skip": 2,
+      "pisang": 1
     },
     "palangkaraya": {
       "aci": 1,
       "pentol": 1
     },
     "palembang": {
-      "pentol": 3,
-      "pempek": 19,
-      "aci": 2,
-      "kue": 4
+      "pentol": 4,
+      "pempek": 22,
+      "aci": 3,
+      "kue": 5
     },
     "palu": {
       "pisang": 1
@@ -2852,9 +2997,9 @@ export const LEARNED: AnswerCounts = {
       "pisang": 1
     },
     "pekanbaru": {
+      "pempek": 3,
       "aci": 1,
       "skip": 3,
-      "pempek": 2,
       "pisang": 3
     },
     "pontianak": {
@@ -2864,9 +3009,9 @@ export const LEARNED: AnswerCounts = {
     },
     "semarang": {
       "pentol": 5,
-      "skip": 3,
+      "skip": 5,
       "kue": 1,
-      "aci": 6,
+      "aci": 7,
       "pempek": 1,
       "pisang": 1
     },
@@ -2876,40 +3021,42 @@ export const LEARNED: AnswerCounts = {
       "pentol": 1
     },
     "solo": {
-      "pentol": 5,
+      "pentol": 6,
       "aci": 5
     },
     "surabaya": {
       "aci": 5,
-      "pentol": 3,
+      "pentol": 4,
       "pisang": 2,
       "skip": 1
     },
     "tapalkuda": {
-      "pisang": 1
+      "pisang": 1,
+      "pentol": 1
     }
   },
   "kaget": {
     "aceh": {
-      "alamak": 1
+      "alamak": 1,
+      "sio": 1
     },
     "ambon": {
       "none": 1,
-      "sio": 1,
+      "sio": 2,
       "blaik": 1
     },
     "bali": {
       "mapas": 1,
-      "none": 5,
+      "none": 7,
       "ondeh": 1,
       "alamak": 2
     },
     "bandung": {
       "iyakah": 2,
+      "ondeh": 2,
+      "alamak": 2,
       "none": 7,
       "hamma": 1,
-      "alamak": 1,
-      "ondeh": 1,
       "blaik": 1,
       "sio": 1
     },
@@ -2925,13 +3072,13 @@ export const LEARNED: AnswerCounts = {
       "ondeh": 1
     },
     "banyumas": {
-      "none": 17,
+      "none": 18,
       "iyakah": 3
     },
     "batam": {
       "iyakah": 3,
       "alamak": 6,
-      "none": 7
+      "none": 8
     },
     "bengkulu": {
       "iyakah": 1,
@@ -2945,9 +3092,9 @@ export const LEARNED: AnswerCounts = {
       "iyakah": 2
     },
     "jabodetabek": {
-      "none": 66,
+      "none": 69,
       "bujuran": 1,
-      "iyakah": 17,
+      "iyakah": 19,
       "alamak": 6,
       "hamma": 1,
       "ondeh": 2,
@@ -2955,28 +3102,28 @@ export const LEARNED: AnswerCounts = {
     },
     "jambi": {
       "none": 5,
-      "alamak": 2,
+      "alamak": 3,
       "iyakah": 1,
       "bujuran": 1,
       "sio": 1
     },
     "jogja": {
       "iyakah": 14,
-      "none": 64,
+      "none": 67,
       "blaik": 7,
       "mapas": 1,
       "alamak": 2
     },
     "kaltim": {
-      "iyakah": 29,
-      "none": 8,
+      "iyakah": 32,
+      "none": 9,
       "hamma": 3,
       "alamak": 3,
       "bujuran": 1
     },
     "kediri": {
-      "none": 17,
-      "iyakah": 1,
+      "none": 20,
+      "iyakah": 2,
       "ondeh": 1
     },
     "kendari": {
@@ -3003,19 +3150,20 @@ export const LEARNED: AnswerCounts = {
       "hamma": 1
     },
     "malang": {
-      "none": 3,
+      "none": 4,
       "iyakah": 1
     },
     "manado": {
       "alamak": 1,
       "none": 5,
-      "iyakah": 5,
+      "iyakah": 7,
       "sio": 3,
+      "mapas": 1,
       "hamma": 1
     },
     "medan": {
       "alamak": 6,
-      "iyakah": 4,
+      "iyakah": 5,
       "none": 6
     },
     "ntt": {
@@ -3023,17 +3171,17 @@ export const LEARNED: AnswerCounts = {
       "iyakah": 2
     },
     "padang": {
+      "iyakah": 2,
       "ondeh": 25,
-      "none": 8,
-      "alamak": 1,
-      "iyakah": 1
+      "none": 10,
+      "alamak": 3
     },
     "palangkaraya": {
-      "bujuran": 1,
-      "iyakah": 2
+      "iyakah": 5,
+      "bujuran": 1
     },
     "palembang": {
-      "none": 8,
+      "none": 10,
       "iyakah": 4,
       "alamak": 5
     },
@@ -3042,14 +3190,14 @@ export const LEARNED: AnswerCounts = {
     },
     "papua": {
       "none": 3,
-      "ondeh": 1,
-      "sio": 1
+      "sio": 2,
+      "ondeh": 1
     },
     "pekanbaru": {
+      "none": 8,
       "ondeh": 2,
-      "none": 7,
       "iyakah": 6,
-      "alamak": 3
+      "alamak": 4
     },
     "pontianak": {
       "alamak": 5,
@@ -3057,9 +3205,9 @@ export const LEARNED: AnswerCounts = {
       "iyakah": 4
     },
     "semarang": {
-      "none": 41,
-      "iyakah": 5,
-      "blaik": 9,
+      "none": 44,
+      "iyakah": 6,
+      "blaik": 10,
       "mapas": 1,
       "alamak": 1
     },
@@ -3070,10 +3218,12 @@ export const LEARNED: AnswerCounts = {
     },
     "solo": {
       "iyakah": 9,
-      "none": 21
+      "none": 23,
+      "blaik": 1
     },
     "surabaya": {
-      "iyakah": 2
+      "none": 2,
+      "iyakah": 3
     },
     "tapalkuda": {
       "none": 1
@@ -3081,42 +3231,45 @@ export const LEARNED: AnswerCounts = {
   },
   "kakak": {
     "aceh": {
-      "abang": 3
+      "abang": 3,
+      "koko": 1
     },
     "ambon": {
       "aa": 1,
       "skip": 1
     },
     "bali": {
-      "abang": 5,
-      "koko": 4,
+      "abang": 6,
+      "koko": 5,
       "mas": 6,
       "uda": 1,
       "embuk": 1,
       "skip": 1
     },
     "bandung": {
-      "aa": 124,
-      "koko": 12,
-      "abang": 16,
-      "mas": 12,
-      "skip": 8,
-      "uda": 4
+      "aa": 160,
+      "koko": 13,
+      "abang": 19,
+      "ayuk": 1,
+      "mas": 13,
+      "skip": 9,
+      "uda": 5
     },
     "bangka": {
       "mas": 1,
+      "ayuk": 2,
       "uda": 1,
-      "ayuk": 1
+      "skip": 1
     },
     "banjarmasin": {
+      "mas": 3,
       "abang": 1,
-      "mas": 2,
       "embuk": 1,
       "ayuk": 1,
       "aa": 1
     },
     "banyumas": {
-      "mas": 16,
+      "mas": 18,
       "koko": 1,
       "abang": 4,
       "aa": 1
@@ -3124,6 +3277,7 @@ export const LEARNED: AnswerCounts = {
     "batam": {
       "abang": 6,
       "skip": 1,
+      "mas": 1,
       "koko": 2
     },
     "bengkulu": {
@@ -3144,23 +3298,23 @@ export const LEARNED: AnswerCounts = {
       "abang": 1
     },
     "jabodetabek": {
-      "aa": 77,
-      "abang": 109,
-      "mas": 88,
-      "koko": 32,
-      "skip": 12,
-      "uda": 4,
+      "aa": 81,
+      "abang": 116,
+      "mas": 101,
+      "koko": 33,
+      "skip": 14,
+      "uda": 6,
       "ayuk": 3,
-      "embuk": 2
+      "embuk": 3
     },
     "jambi": {
       "ayuk": 2,
       "mas": 1,
       "koko": 2,
-      "abang": 1
+      "abang": 3
     },
     "jogja": {
-      "mas": 30,
+      "mas": 36,
       "abang": 2,
       "aa": 1
     },
@@ -3175,9 +3329,10 @@ export const LEARNED: AnswerCounts = {
       "koko": 2
     },
     "lampung": {
-      "mas": 19,
+      "mas": 20,
       "ayuk": 2,
-      "abang": 14,
+      "abang": 18,
+      "koko": 1,
       "skip": 1
     },
     "lombok": {
@@ -3185,43 +3340,51 @@ export const LEARNED: AnswerCounts = {
       "mas": 1
     },
     "madura": {
+      "embuk": 1,
       "mas": 1
     },
     "makassar": {
       "koko": 1,
-      "abang": 1,
+      "abang": 2,
       "skip": 1
     },
     "malang": {
-      "mas": 5,
+      "mas": 6,
       "abang": 2,
       "uda": 1
     },
     "manado": {
-      "abang": 2
+      "abang": 2,
+      "ayuk": 1
     },
     "medan": {
       "koko": 7,
-      "abang": 11
+      "abang": 11,
+      "mas": 1
     },
     "ntt": {
       "abang": 1
     },
     "padang": {
-      "uda": 42,
-      "abang": 9,
-      "skip": 1,
-      "mas": 1
+      "abang": 12,
+      "uda": 47,
+      "mas": 3,
+      "skip": 1
     },
     "palangkaraya": {
       "mas": 1,
       "abang": 2
     },
     "palembang": {
-      "abang": 1,
+      "mas": 3,
+      "aa": 1,
+      "abang": 2,
+      "embuk": 1,
       "koko": 1,
-      "mas": 1,
       "ayuk": 1
+    },
+    "palu": {
+      "aa": 1
     },
     "papua": {
       "mas": 1,
@@ -3230,7 +3393,8 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "pekanbaru": {
-      "abang": 31,
+      "abang": 36,
+      "uda": 1,
       "koko": 2
     },
     "pontianak": {
@@ -3238,30 +3402,31 @@ export const LEARNED: AnswerCounts = {
       "koko": 4
     },
     "semarang": {
-      "mas": 22,
+      "mas": 25,
       "abang": 4,
       "aa": 1
     },
     "serang": {
       "abang": 2,
-      "aa": 13,
+      "aa": 16,
       "skip": 1,
       "mas": 10,
       "uda": 1
     },
     "solo": {
       "koko": 3,
-      "mas": 10,
+      "mas": 13,
       "abang": 1,
       "skip": 1
     },
     "surabaya": {
-      "mas": 24,
-      "koko": 6
+      "mas": 33,
+      "koko": 7,
+      "skip": 1
     },
     "tapalkuda": {
-      "mas": 10,
-      "embuk": 1,
+      "mas": 12,
+      "embuk": 2,
       "koko": 2,
       "abang": 1
     },
@@ -3272,13 +3437,13 @@ export const LEARNED: AnswerCounts = {
   "kalian": {
     "aceh": {
       "lu-pada": 2,
-      "kalian": 3,
-      "kelen": 2
+      "kalian": 4,
+      "kelen": 3
     },
     "ambon": {
       "skip": 2,
       "lu-orang": 2,
-      "kalian": 1,
+      "kalian": 2,
       "ikak": 1
     },
     "bali": {
@@ -3288,17 +3453,18 @@ export const LEARNED: AnswerCounts = {
       "kalian": 2
     },
     "bandung": {
-      "kalian": 45,
+      "kalian": 52,
       "kamu-galo": 2,
       "lu-pada": 8,
+      "ikak": 3,
       "kelen": 4,
-      "skip": 2,
-      "ikak": 2,
-      "lu-orang": 1
+      "lu-orang": 2,
+      "skip": 2
     },
     "bangka": {
-      "ikak": 12,
-      "skip": 1
+      "ikak": 13,
+      "skip": 1,
+      "kalian": 1
     },
     "banjarmasin": {
       "kalian": 2,
@@ -3312,8 +3478,8 @@ export const LEARNED: AnswerCounts = {
     },
     "batam": {
       "kelen": 7,
-      "kalian": 5,
-      "skip": 1
+      "kalian": 6,
+      "skip": 2
     },
     "bengkulu": {
       "skip": 1,
@@ -3331,22 +3497,24 @@ export const LEARNED: AnswerCounts = {
       "ngoni": 1
     },
     "jabodetabek": {
-      "lu-pada": 247,
-      "kalian": 191,
-      "kelen": 33,
-      "skip": 6,
+      "lu-pada": 292,
+      "kalian": 233,
+      "kelen": 42,
+      "skip": 8,
+      "kamu-galo": 2,
       "lu-orang": 12
     },
     "jambi": {
-      "kamu-galo": 5,
+      "kamu-galo": 7,
       "kalian": 3,
       "ikak": 1,
       "kelen": 1,
+      "skip": 1,
       "lu-pada": 1
     },
     "jogja": {
-      "kelen": 2,
-      "kalian": 13,
+      "kelen": 3,
+      "kalian": 18,
       "ikak": 1,
       "lu-orang": 1
     },
@@ -3356,16 +3524,18 @@ export const LEARNED: AnswerCounts = {
       "lu-pada": 1
     },
     "kediri": {
-      "kalian": 6
+      "kalian": 6,
+      "lu-pada": 1
     },
     "kendari": {
       "lu-pada": 1
     },
     "lampung": {
-      "kalian": 7,
-      "lu-orang": 25,
+      "kalian": 8,
+      "lu-orang": 31,
       "kamu-galo": 1,
       "lu-pada": 4,
+      "skip": 1,
       "kelen": 1
     },
     "lombok": {
@@ -3376,24 +3546,25 @@ export const LEARNED: AnswerCounts = {
       "lu-orang": 1
     },
     "makassar": {
-      "kalian": 7,
+      "kalian": 8,
       "kelen": 1,
       "kamu-galo": 1,
       "skip": 1
     },
     "malang": {
       "kalian": 4,
-      "lu-pada": 1
+      "lu-pada": 2
     },
     "manado": {
       "ngoni": 2,
+      "lu-pada": 1,
       "kalian": 1,
       "kelen": 1
     },
     "medan": {
       "lu-pada": 3,
       "kelen": 13,
-      "kalian": 12,
+      "kalian": 13,
       "skip": 1,
       "lu-orang": 1
     },
@@ -3402,16 +3573,21 @@ export const LEARNED: AnswerCounts = {
       "kelen": 1
     },
     "padang": {
-      "kalian": 7,
-      "lu-pada": 3,
-      "kelen": 1,
+      "kelen": 2,
+      "kalian": 8,
+      "lu-pada": 4,
       "ngoni": 1
     },
     "palembang": {
+      "kalian": 9,
       "ikak": 1,
+      "lu-orang": 1,
       "kamu-galo": 6,
       "skip": 1,
-      "kalian": 5
+      "kelen": 1
+    },
+    "palu": {
+      "kalian": 1
     },
     "papua": {
       "lu-orang": 1,
@@ -3420,48 +3596,50 @@ export const LEARNED: AnswerCounts = {
       "kalian": 2
     },
     "pekanbaru": {
-      "kelen": 4,
+      "kelen": 6,
       "kalian": 6,
       "skip": 2
     },
     "pontianak": {
       "kelen": 2,
       "lu-pada": 2,
-      "kalian": 9,
-      "skip": 3
+      "skip": 4,
+      "kalian": 10
     },
     "semarang": {
-      "kalian": 8,
+      "kalian": 10,
       "lu-pada": 2,
       "kelen": 3,
+      "kamu-galo": 1,
       "skip": 1
     },
     "serang": {
-      "kalian": 16,
-      "lu-pada": 3,
+      "kalian": 19,
+      "lu-pada": 4,
       "kelen": 2
     },
     "solo": {
       "kalian": 7,
-      "lu-pada": 1
+      "lu-pada": 3
     },
     "surabaya": {
-      "kalian": 3
+      "kalian": 4,
+      "lu-orang": 1
     },
     "tapalkuda": {
       "kalian": 1
     },
     "ternate": {
       "ikak": 1,
-      "ngoni": 1
+      "ngoni": 2
     }
   },
   "kangen-masakan": {
     "aceh": {
-      "none": 2
+      "none": 3
     },
     "ambon": {
-      "none": 7,
+      "none": 9,
       "tinutuan": 1
     },
     "bali": {
@@ -3470,12 +3648,13 @@ export const LEARNED: AnswerCounts = {
     },
     "bandung": {
       "none": 6,
+      "juhu": 2,
       "gohu": 1,
-      "juhu": 1
+      "tinutuan": 1
     },
     "banjarmasin": {
-      "juhu": 10,
-      "none": 36,
+      "juhu": 14,
+      "none": 40,
       "kaledo": 1,
       "tinutuan": 1
     },
@@ -3493,14 +3672,17 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "konro": 2,
-      "none": 8,
+      "none": 10,
       "binte": 1
+    },
+    "jambi": {
+      "none": 2
     },
     "jogja": {
       "juhu": 1
     },
     "kaltim": {
-      "none": 60,
+      "none": 66,
       "juhu": 2,
       "konro": 1
     },
@@ -3509,19 +3691,25 @@ export const LEARNED: AnswerCounts = {
       "none": 2
     },
     "lampung": {
-      "none": 2
+      "none": 3
+    },
+    "lombok": {
+      "none": 1
     },
     "madura": {
       "sinonggi": 1
     },
     "makassar": {
-      "konro": 24,
-      "none": 16,
+      "konro": 26,
+      "none": 18,
       "binte": 1,
       "sinonggi": 1
     },
+    "malang": {
+      "none": 2
+    },
     "manado": {
-      "tinutuan": 17,
+      "tinutuan": 19,
       "none": 2,
       "konro": 1
     },
@@ -3535,8 +3723,11 @@ export const LEARNED: AnswerCounts = {
       "none": 1
     },
     "palangkaraya": {
-      "juhu": 9,
-      "none": 6
+      "none": 10,
+      "juhu": 9
+    },
+    "palembang": {
+      "none": 2
     },
     "palu": {
       "kaledo": 6
@@ -3553,9 +3744,10 @@ export const LEARNED: AnswerCounts = {
       "none": 2
     },
     "tapalkuda": {
-      "none": 1
+      "none": 2
     },
     "ternate": {
+      "gohu": 1,
       "none": 1
     }
   },
@@ -3572,6 +3764,7 @@ export const LEARNED: AnswerCounts = {
       "kopi-o": 1
     },
     "bandung": {
+      "kekinian": 2,
       "wedang": 1,
       "sanger": 1,
       "kopi-o": 1
@@ -3580,6 +3773,7 @@ export const LEARNED: AnswerCounts = {
       "kekinian": 1,
       "kopi": 2,
       "joss": 1,
+      "moci": 1,
       "sanger": 1
     },
     "banjarmasin": {
@@ -3589,10 +3783,10 @@ export const LEARNED: AnswerCounts = {
       "wedang": 5,
       "moci": 1,
       "kekinian": 3,
-      "kopi": 2
+      "kopi": 3
     },
     "batam": {
-      "kekinian": 10,
+      "kekinian": 14,
       "kopi-o": 6,
       "sanger": 1,
       "kopi": 2,
@@ -3604,24 +3798,24 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "joss": 1,
-      "kekinian": 4,
+      "kekinian": 5,
       "sanger": 2,
-      "kopi-o": 4,
+      "kopi-o": 5,
       "kopi": 5,
       "moci": 4,
-      "wedang": 1
+      "wedang": 2
     },
     "jambi": {
       "moci": 1,
       "kekinian": 1,
-      "tst": 1
+      "tst": 2
     },
     "jogja": {
       "wedang": 30,
-      "kekinian": 17,
+      "kekinian": 20,
       "moci": 16,
-      "kopi": 14,
-      "joss": 6,
+      "kopi": 15,
+      "joss": 7,
       "tst": 1,
       "kopi-o": 2
     },
@@ -3632,10 +3826,10 @@ export const LEARNED: AnswerCounts = {
     "kediri": {
       "kopi": 16,
       "kopi-o": 3,
-      "wedang": 16,
+      "wedang": 17,
       "kekinian": 9,
-      "cethe": 4,
-      "moci": 6,
+      "cethe": 5,
+      "moci": 7,
       "tst": 1,
       "joss": 1
     },
@@ -3643,10 +3837,11 @@ export const LEARNED: AnswerCounts = {
       "wedang": 2
     },
     "madura": {
+      "wedang": 1,
       "kopi": 1
     },
     "malang": {
-      "kopi": 8,
+      "kopi": 9,
       "kekinian": 4,
       "tst": 1,
       "wedang": 1,
@@ -3661,19 +3856,20 @@ export const LEARNED: AnswerCounts = {
       "wedang": 1
     },
     "padang": {
-      "tst": 2,
+      "tst": 3,
+      "sanger": 1,
       "kekinian": 2
     },
     "palembang": {
       "kopi": 3,
-      "kekinian": 1,
-      "tst": 1
+      "tst": 2,
+      "kekinian": 1
     },
     "pekanbaru": {
+      "kekinian": 3,
       "tst": 3,
       "wedang": 2,
       "kopi": 4,
-      "kekinian": 1,
       "kopi-o": 1,
       "sanger": 1
     },
@@ -3683,10 +3879,10 @@ export const LEARNED: AnswerCounts = {
       "wedang": 1
     },
     "semarang": {
-      "kekinian": 8,
-      "wedang": 16,
-      "moci": 1,
-      "kopi": 10,
+      "kekinian": 11,
+      "wedang": 17,
+      "moci": 2,
+      "kopi": 11,
       "kopi-o": 2,
       "tst": 1
     },
@@ -3695,26 +3891,26 @@ export const LEARNED: AnswerCounts = {
       "moci": 1
     },
     "solo": {
+      "wedang": 23,
       "tst": 2,
-      "kekinian": 12,
+      "kekinian": 13,
       "kopi": 6,
-      "wedang": 20,
-      "moci": 3,
+      "moci": 4,
       "joss": 1
     },
     "surabaya": {
-      "moci": 6,
+      "moci": 7,
       "wedang": 5,
-      "kopi": 8,
-      "kekinian": 14,
+      "kopi": 10,
+      "kekinian": 16,
       "kopi-o": 5,
       "tst": 1,
       "sanger": 1
     },
     "tapalkuda": {
-      "wedang": 6,
-      "kekinian": 3,
-      "moci": 5,
+      "wedang": 8,
+      "kekinian": 4,
+      "moci": 6,
       "kopi": 1
     },
     "ternate": {
@@ -3749,6 +3945,7 @@ export const LEARNED: AnswerCounts = {
       "kresek": 2
     },
     "jambi": {
+      "kresek": 1,
       "plastik": 1
     },
     "jogja": {
@@ -3764,17 +3961,19 @@ export const LEARNED: AnswerCounts = {
       "plastik": 1
     },
     "padang": {
+      "plastik": 1,
       "tas": 1
     },
     "palembang": {
-      "asoy": 3,
-      "plastik": 1
+      "plastik": 2,
+      "tas": 1,
+      "asoy": 3
     },
     "papua": {
       "asoy": 1
     },
     "pekanbaru": {
-      "asoy": 3
+      "asoy": 4
     },
     "pontianak": {
       "plastik": 3
@@ -3791,10 +3990,11 @@ export const LEARNED: AnswerCounts = {
       "angkringan": 1
     },
     "bali": {
-      "lalapan": 1,
-      "jinggo": 2
+      "jinggo": 4,
+      "lalapan": 1
     },
     "bandung": {
+      "mie": 1,
       "nasgor": 3,
       "skip": 3
     },
@@ -3804,7 +4004,7 @@ export const LEARNED: AnswerCounts = {
     },
     "banyumas": {
       "lalapan": 2,
-      "nasgor": 2,
+      "nasgor": 3,
       "mie": 1,
       "skip": 1
     },
@@ -3822,24 +4022,25 @@ export const LEARNED: AnswerCounts = {
     "jabodetabek": {
       "angkringan": 2,
       "lalapan": 5,
-      "nasgor": 5,
-      "skip": 3,
+      "nasgor": 6,
+      "skip": 4,
       "mie": 2
     },
     "jambi": {
       "nasgor": 1
     },
     "jogja": {
-      "nasgor": 3,
+      "nasgor": 4,
       "angkringan": 4,
-      "skip": 1
+      "skip": 2,
+      "lalapan": 1
     },
     "kaltim": {
       "lalapan": 1,
       "nasgor": 1
     },
     "kediri": {
-      "nasgor": 3,
+      "nasgor": 4,
       "mie": 1
     },
     "kendari": {
@@ -3866,6 +4067,9 @@ export const LEARNED: AnswerCounts = {
       "lalapan": 1,
       "nasgor": 1
     },
+    "palembang": {
+      "lalapan": 1
+    },
     "pekanbaru": {
       "nasgor": 1
     },
@@ -3890,15 +4094,17 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "surabaya": {
-      "nasgor": 1
+      "nasgor": 2,
+      "skip": 1
     },
     "tapalkuda": {
+      "nasgor": 1,
       "skip": 1
     }
   },
   "lauk-ikan": {
     "aceh": {
-      "keueng": 11,
+      "keueng": 12,
       "lempah": 1,
       "gulai": 1,
       "goreng": 3,
@@ -3910,18 +4116,20 @@ export const LEARNED: AnswerCounts = {
     "bali": {
       "skip": 3,
       "goreng": 3,
-      "pindang": 1
+      "pindang": 2
     },
     "bandung": {
       "arsik": 2,
-      "goreng": 6,
+      "skip": 1,
+      "goreng": 7,
       "keueng": 1,
       "gulai": 1,
       "pindang": 1
     },
     "bangka": {
       "lempah": 8,
-      "pindang": 4
+      "pindang": 4,
+      "gulai": 1
     },
     "banjarmasin": {
       "lempah": 1
@@ -3933,12 +4141,12 @@ export const LEARNED: AnswerCounts = {
     },
     "batam": {
       "goreng": 8,
-      "skip": 4,
+      "skip": 5,
       "pindang": 2,
-      "gulai": 1
+      "gulai": 2
     },
     "bengkulu": {
-      "pendap": 3,
+      "pendap": 4,
       "goreng": 4,
       "skip": 2,
       "gulai": 2
@@ -3950,22 +4158,22 @@ export const LEARNED: AnswerCounts = {
       "goreng": 1
     },
     "jabodetabek": {
-      "goreng": 12,
-      "skip": 6,
+      "goreng": 17,
+      "skip": 7,
       "gulai": 4,
       "lempah": 1
     },
     "jambi": {
       "pindang": 6,
-      "goreng": 5,
+      "goreng": 7,
       "gulai": 5,
-      "skip": 5,
+      "skip": 6,
       "arsik": 1,
       "keueng": 1
     },
     "jogja": {
       "goreng": 2,
-      "skip": 1
+      "skip": 2
     },
     "kaltim": {
       "skip": 1,
@@ -3984,33 +4192,36 @@ export const LEARNED: AnswerCounts = {
     "malang": {
       "goreng": 1
     },
+    "manado": {
+      "pindang": 1
+    },
     "medan": {
-      "goreng": 24,
-      "arsik": 43,
-      "skip": 3,
-      "gulai": 4
+      "goreng": 25,
+      "arsik": 48,
+      "skip": 5,
+      "gulai": 5
     },
     "ntt": {
       "goreng": 1
     },
     "padang": {
-      "gulai": 8,
-      "skip": 4,
-      "goreng": 1
+      "gulai": 11,
+      "skip": 5,
+      "goreng": 3
     },
     "palembang": {
-      "pindang": 33,
-      "goreng": 9,
-      "skip": 3,
+      "goreng": 13,
+      "pindang": 35,
+      "skip": 4,
       "arsik": 1,
       "keueng": 1
     },
     "pekanbaru": {
       "gulai": 9,
-      "pindang": 7,
+      "skip": 5,
+      "pindang": 8,
       "pendap": 1,
-      "skip": 4,
-      "goreng": 7
+      "goreng": 8
     },
     "pontianak": {
       "skip": 7,
@@ -4019,6 +4230,7 @@ export const LEARNED: AnswerCounts = {
       "gulai": 2
     },
     "semarang": {
+      "goreng": 1,
       "skip": 1
     },
     "serang": {
@@ -4027,6 +4239,9 @@ export const LEARNED: AnswerCounts = {
     },
     "solo": {
       "skip": 1
+    },
+    "surabaya": {
+      "goreng": 2
     },
     "tapalkuda": {
       "goreng": 1,
@@ -4046,13 +4261,14 @@ export const LEARNED: AnswerCounts = {
       "mal": 1
     },
     "bangka": {
+      "skip": 1,
       "pantai": 1
     },
     "banyumas": {
       "rumah": 2,
-      "pantai": 1,
-      "nyebrang": 1,
-      "gunung": 2
+      "pantai": 2,
+      "gunung": 3,
+      "nyebrang": 1
     },
     "batam": {
       "pantai": 3,
@@ -4067,22 +4283,22 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "skip": 3,
-      "rumah": 9,
-      "gunung": 12,
-      "mal": 6,
+      "mal": 9,
+      "rumah": 12,
+      "gunung": 13,
       "pantai": 3
     },
     "jogja": {
       "pantai": 3,
       "mal": 9,
-      "gunung": 10,
-      "rumah": 18,
+      "gunung": 11,
+      "rumah": 21,
       "nyebrang": 12,
       "skip": 2
     },
     "kediri": {
       "gunung": 5,
-      "rumah": 3,
+      "rumah": 4,
       "nyebrang": 6,
       "pantai": 8
     },
@@ -4093,7 +4309,7 @@ export const LEARNED: AnswerCounts = {
       "pantai": 1
     },
     "malang": {
-      "mal": 1,
+      "mal": 2,
       "rumah": 1,
       "skip": 1,
       "pantai": 1
@@ -4107,18 +4323,18 @@ export const LEARNED: AnswerCounts = {
       "nyebrang": 1
     },
     "padang": {
+      "pantai": 7,
       "rumah": 5,
       "skip": 1,
-      "pantai": 5,
-      "gunung": 2,
-      "mal": 1
+      "gunung": 3,
+      "mal": 2
     },
     "palembang": {
       "rumah": 1
     },
     "pekanbaru": {
       "pantai": 1,
-      "mal": 1,
+      "mal": 2,
       "nyebrang": 1
     },
     "pontianak": {
@@ -4126,7 +4342,7 @@ export const LEARNED: AnswerCounts = {
       "rumah": 1
     },
     "semarang": {
-      "pantai": 6,
+      "pantai": 8,
       "nyebrang": 5,
       "gunung": 6,
       "mal": 1,
@@ -4140,29 +4356,31 @@ export const LEARNED: AnswerCounts = {
       "pantai": 1
     },
     "solo": {
-      "nyebrang": 4,
+      "nyebrang": 5,
       "gunung": 8,
-      "mal": 3,
+      "mal": 4,
       "rumah": 2
     },
     "surabaya": {
-      "mal": 6,
-      "rumah": 6,
-      "gunung": 14,
-      "nyebrang": 5,
+      "mal": 9,
+      "rumah": 7,
+      "gunung": 16,
+      "nyebrang": 7,
       "pantai": 1,
-      "skip": 1
+      "skip": 2
     },
     "tapalkuda": {
       "pantai": 4,
       "nyebrang": 5,
-      "rumah": 1,
-      "gunung": 1
+      "rumah": 2,
+      "mal": 1,
+      "gunung": 2
     }
   },
   "makan-besar": {
     "aceh": {
       "none": 3,
+      "papeda": 1,
       "beulangong": 2
     },
     "ambon": {
@@ -4173,8 +4391,8 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "bandung": {
-      "none": 77,
-      "skip": 18,
+      "none": 89,
+      "skip": 20,
       "papeda": 2,
       "rabeg": 6,
       "bakar-batu": 1
@@ -4191,17 +4409,17 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "cirebon": {
-      "none": 9,
+      "none": 10,
       "skip": 3
     },
     "gorontalo": {
       "skip": 2
     },
     "jabodetabek": {
-      "none": 343,
-      "skip": 36,
+      "none": 367,
+      "skip": 39,
       "papeda": 6,
-      "bakar-batu": 3,
+      "bakar-batu": 4,
       "beulangong": 3,
       "bose": 1
     },
@@ -4233,34 +4451,39 @@ export const LEARNED: AnswerCounts = {
       "none": 1
     },
     "malang": {
-      "none": 1
+      "none": 2
     },
     "manado": {
       "papeda": 1,
       "skip": 1
     },
     "medan": {
-      "none": 32,
+      "none": 36,
       "skip": 7,
       "papeda": 1
     },
     "ntt": {
       "bose": 2,
-      "none": 2,
-      "skip": 1
+      "none": 3,
+      "skip": 1,
+      "bakar-batu": 1
     },
     "padang": {
       "none": 1
     },
+    "palembang": {
+      "none": 2
+    },
     "palu": {
-      "papeda": 1
+      "papeda": 1,
+      "none": 1
     },
     "papua": {
       "papeda": 5,
-      "none": 6
+      "none": 7
     },
     "pekanbaru": {
-      "none": 5,
+      "none": 6,
       "papeda": 1
     },
     "pontianak": {
@@ -4268,11 +4491,11 @@ export const LEARNED: AnswerCounts = {
       "none": 2
     },
     "semarang": {
-      "none": 3
+      "none": 4
     },
     "serang": {
-      "none": 13,
-      "rabeg": 6,
+      "none": 15,
+      "rabeg": 8,
       "skip": 2,
       "beulangong": 1
     },
@@ -4281,12 +4504,12 @@ export const LEARNED: AnswerCounts = {
       "none": 2
     },
     "surabaya": {
-      "none": 5
+      "none": 6
     },
     "tapalkuda": {
       "skip": 1,
-      "bakar-batu": 1,
-      "none": 5
+      "none": 7,
+      "bakar-batu": 1
     },
     "ternate": {
       "none": 1,
@@ -4304,14 +4527,14 @@ export const LEARNED: AnswerCounts = {
     },
     "bali": {
       "kue-bandung": 1,
-      "terang-bulan": 12,
+      "terang-bulan": 14,
       "bangka": 1,
-      "martabak-manis": 2
+      "martabak-manis": 3
     },
     "bandung": {
-      "martabak-manis": 24,
+      "martabak-manis": 26,
       "terang-bulan": 3,
-      "skip": 2,
+      "skip": 3,
       "bangka": 2,
       "kue-bandung": 2,
       "apam": 1
@@ -4319,7 +4542,7 @@ export const LEARNED: AnswerCounts = {
     "bangka": {
       "bangka": 7,
       "skip": 1,
-      "martabak-manis": 1,
+      "martabak-manis": 3,
       "terang-bulan": 1
     },
     "banjarmasin": {
@@ -4328,14 +4551,14 @@ export const LEARNED: AnswerCounts = {
       "kue-bandung": 1
     },
     "banyumas": {
-      "martabak-manis": 34,
-      "terang-bulan": 5,
+      "martabak-manis": 36,
+      "terang-bulan": 6,
       "skip": 2,
       "bangka": 1
     },
     "batam": {
       "terang-bulan": 2,
-      "martabak-manis": 11,
+      "martabak-manis": 12,
       "skip": 1
     },
     "bengkulu": {
@@ -4352,28 +4575,28 @@ export const LEARNED: AnswerCounts = {
       "bangka": 1
     },
     "jabodetabek": {
-      "apam": 4,
+      "apam": 5,
       "terang-bulan": 11,
-      "martabak-manis": 119,
+      "martabak-manis": 137,
       "skip": 5,
       "bangka": 6,
       "kue-bandung": 1
     },
     "jambi": {
-      "martabak-manis": 4
+      "martabak-manis": 6
     },
     "jogja": {
-      "martabak-manis": 89,
-      "terang-bulan": 36,
-      "skip": 5,
+      "martabak-manis": 104,
+      "terang-bulan": 39,
+      "skip": 6,
       "kue-bandung": 1
     },
     "kaltim": {
-      "terang-bulan": 17,
+      "terang-bulan": 19,
       "martabak-manis": 2
     },
     "kediri": {
-      "terang-bulan": 22,
+      "terang-bulan": 25,
       "martabak-manis": 9,
       "skip": 1,
       "kue-bandung": 1
@@ -4389,25 +4612,29 @@ export const LEARNED: AnswerCounts = {
       "martabak-manis": 3,
       "terang-bulan": 2
     },
-    "makassar": {
+    "madura": {
       "terang-bulan": 1
+    },
+    "makassar": {
+      "terang-bulan": 2
     },
     "malang": {
       "terang-bulan": 6,
       "martabak-manis": 2
     },
     "manado": {
+      "kue-bandung": 1,
       "martabak-manis": 1
     },
     "medan": {
-      "martabak-manis": 14,
+      "martabak-manis": 15,
       "terang-bulan": 3
     },
     "ntt": {
       "martabak-manis": 1
     },
     "padang": {
-      "martabak-manis": 4,
+      "martabak-manis": 5,
       "skip": 1,
       "kue-bandung": 2,
       "terang-bulan": 1
@@ -4416,43 +4643,43 @@ export const LEARNED: AnswerCounts = {
       "terang-bulan": 1
     },
     "palembang": {
-      "martabak-manis": 3,
-      "bangka": 1,
-      "skip": 1
+      "martabak-manis": 4,
+      "skip": 2,
+      "bangka": 2
     },
     "pekanbaru": {
-      "terang-bulan": 3,
-      "martabak-manis": 24,
-      "bangka": 2,
+      "terang-bulan": 4,
+      "martabak-manis": 27,
+      "bangka": 3,
       "kue-bandung": 1,
-      "skip": 1
+      "skip": 2
     },
     "pontianak": {
-      "apam": 33,
+      "apam": 37,
       "terang-bulan": 1,
       "martabak-manis": 7,
       "skip": 4,
       "kue-bandung": 1
     },
     "semarang": {
-      "kue-bandung": 63,
-      "martabak-manis": 55,
-      "terang-bulan": 11,
+      "kue-bandung": 69,
+      "martabak-manis": 59,
+      "terang-bulan": 13,
       "skip": 1
     },
     "serang": {
       "skip": 2,
-      "martabak-manis": 7
+      "martabak-manis": 8
     },
     "solo": {
-      "terang-bulan": 47,
-      "martabak-manis": 31,
+      "terang-bulan": 56,
+      "martabak-manis": 33,
       "skip": 2,
       "bangka": 1
     },
     "surabaya": {
-      "terang-bulan": 6,
-      "martabak-manis": 5,
+      "terang-bulan": 10,
+      "martabak-manis": 6,
       "apam": 1
     },
     "tapalkuda": {
@@ -4464,8 +4691,10 @@ export const LEARNED: AnswerCounts = {
   },
   "mau-ke-mana": {
     "aceh": {
-      "none": 17,
-      "lu": 2,
+      "none": 18,
+      "lu": 3,
+      "ka-mana": 1,
+      "ndi": 1,
       "pi": 1
     },
     "ambon": {
@@ -4475,18 +4704,18 @@ export const LEARNED: AnswerCounts = {
       "mano": 1
     },
     "bali": {
-      "none": 33,
+      "none": 39,
+      "mane": 5,
       "maring": 2,
       "lu": 3,
-      "mane": 4,
       "pi": 1,
       "ka-mana": 1
     },
     "bandung": {
-      "none": 87,
-      "ka-mana": 174,
-      "lu": 29,
-      "mano": 1,
+      "none": 101,
+      "ka-mana": 206,
+      "lu": 33,
+      "mano": 2,
       "pi": 2,
       "ndi": 2
     },
@@ -4496,24 +4725,25 @@ export const LEARNED: AnswerCounts = {
       "none": 1,
       "ka-mana": 1,
       "ndi": 1,
-      "lu": 1
+      "lu": 3
     },
     "banjarmasin": {
-      "none": 25,
+      "none": 28,
+      "maring": 1,
       "pi": 1,
       "ndi": 1,
       "ka-mana": 1
     },
     "banyumas": {
-      "maring": 75,
-      "ndi": 11,
+      "maring": 94,
+      "ndi": 12,
       "none": 19,
       "lu": 3,
       "ka-mana": 1
     },
     "batam": {
-      "mane": 12,
-      "none": 17,
+      "mane": 14,
+      "none": 21,
       "pi": 1,
       "lu": 2
     },
@@ -4523,7 +4753,7 @@ export const LEARNED: AnswerCounts = {
       "lu": 1
     },
     "cirebon": {
-      "maring": 20,
+      "maring": 21,
       "lu": 3,
       "none": 11,
       "ndi": 3,
@@ -4534,39 +4764,39 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "ka-mana": 22,
-      "lu": 569,
-      "none": 219,
+      "lu": 632,
+      "none": 256,
       "ndi": 4,
       "maring": 1,
-      "mane": 1,
+      "mane": 2,
       "dimma": 1
     },
     "jambi": {
-      "mano": 11,
-      "mane": 2,
+      "mano": 13,
+      "mane": 3,
       "none": 2,
       "lu": 1,
       "ka-mana": 1
     },
     "jogja": {
-      "none": 32,
-      "ndi": 68,
-      "maring": 30,
-      "lu": 7,
+      "none": 37,
+      "ndi": 70,
+      "maring": 33,
+      "lu": 8,
       "mano": 1,
       "mane": 1
     },
     "kaltim": {
-      "none": 77,
+      "none": 92,
       "lu": 8,
       "mane": 2
     },
     "kediri": {
-      "ndi": 56,
-      "none": 8,
-      "maring": 12,
+      "ndi": 60,
+      "none": 9,
+      "maring": 13,
       "dimma": 2,
-      "lu": 2,
+      "lu": 3,
       "ka-mana": 1
     },
     "kendari": {
@@ -4575,79 +4805,82 @@ export const LEARNED: AnswerCounts = {
       "none": 1
     },
     "lampung": {
-      "none": 29,
+      "none": 33,
       "ndi": 2,
-      "lu": 16
+      "lu": 21
     },
     "lombok": {
-      "none": 12,
+      "none": 14,
       "lu": 1,
       "pi": 1,
       "mane": 1
     },
     "madura": {
-      "dimma": 6,
+      "dimma": 8,
       "mano": 1,
       "none": 1
     },
     "makassar": {
-      "none": 7,
+      "none": 8,
       "mano": 1,
       "pi": 9
     },
     "malang": {
-      "ndi": 53,
-      "none": 10
+      "ndi": 59,
+      "none": 10,
+      "lu": 1
     },
     "manado": {
+      "maring": 1,
       "none": 2,
       "pi": 1
     },
     "medan": {
-      "none": 74,
+      "none": 79,
       "lu": 10,
       "mane": 1,
-      "pi": 6
+      "pi": 7
     },
     "ntt": {
-      "pi": 4,
+      "pi": 6,
       "lu": 1,
       "none": 1
     },
     "padang": {
-      "lu": 4,
-      "mano": 27,
-      "none": 15
+      "none": 18,
+      "lu": 5,
+      "mano": 29
     },
     "palangkaraya": {
-      "none": 11
+      "none": 15
     },
     "palembang": {
-      "mane": 4,
-      "mano": 11,
-      "ka-mana": 1,
-      "none": 3,
+      "mane": 5,
+      "none": 7,
+      "mano": 14,
+      "ka-mana": 2,
       "ndi": 1
     },
     "palu": {
-      "none": 2,
+      "none": 3,
       "pi": 3
     },
     "papua": {
-      "none": 4,
+      "none": 5,
       "mane": 1,
       "ka-mana": 1,
       "pi": 1,
       "lu": 1
     },
     "pekanbaru": {
-      "none": 15,
+      "lu": 1,
+      "none": 18,
+      "mane": 5,
       "mano": 11,
-      "mane": 2,
       "ka-mana": 1
     },
     "pontianak": {
-      "mane": 32,
+      "mane": 36,
       "none": 11,
       "pi": 1,
       "lu": 1,
@@ -4655,38 +4888,38 @@ export const LEARNED: AnswerCounts = {
       "dimma": 1
     },
     "semarang": {
-      "ndi": 43,
-      "none": 23,
-      "maring": 32,
+      "ndi": 47,
+      "none": 27,
+      "maring": 33,
       "lu": 7,
       "mano": 1
     },
     "serang": {
-      "none": 16,
+      "none": 19,
       "lu": 6,
       "maring": 7,
       "ka-mana": 6,
-      "ndi": 2
+      "ndi": 3
     },
     "solo": {
-      "ndi": 38,
-      "maring": 17,
-      "none": 15,
-      "lu": 2,
+      "ndi": 40,
+      "maring": 18,
+      "none": 16,
+      "lu": 3,
       "ka-mana": 1
     },
     "surabaya": {
-      "ndi": 147,
-      "maring": 6,
-      "none": 15,
-      "ka-mana": 4,
+      "ndi": 176,
+      "maring": 7,
+      "none": 23,
+      "ka-mana": 6,
       "lu": 2
     },
     "tapalkuda": {
       "maring": 3,
-      "dimma": 6,
-      "ndi": 26,
-      "none": 7,
+      "dimma": 7,
+      "ndi": 31,
+      "none": 8,
       "ka-mana": 1
     },
     "ternate": {
@@ -4696,8 +4929,9 @@ export const LEARNED: AnswerCounts = {
   "motor": {
     "aceh": {
       "honda": 9,
-      "motor": 1,
-      "kereta": 1
+      "motor": 2,
+      "kereta": 1,
+      "sepeda": 1
     },
     "ambon": {
       "honda": 1
@@ -4711,7 +4945,7 @@ export const LEARNED: AnswerCounts = {
       "honda": 1
     },
     "bangka": {
-      "motor": 2
+      "motor": 3
     },
     "banyumas": {
       "motor": 3,
@@ -4719,7 +4953,7 @@ export const LEARNED: AnswerCounts = {
     },
     "batam": {
       "honda": 1,
-      "motor": 10,
+      "motor": 13,
       "kereta": 1
     },
     "gorontalo": {
@@ -4728,11 +4962,12 @@ export const LEARNED: AnswerCounts = {
     "jabodetabek": {
       "honda": 1,
       "sepeda": 4,
-      "motor": 22,
+      "motor": 27,
       "skip": 1
     },
     "jambi": {
       "honda": 1,
+      "motor": 1,
       "skip": 1
     },
     "jogja": {
@@ -4742,7 +4977,7 @@ export const LEARNED: AnswerCounts = {
       "sepeda": 1
     },
     "kaltim": {
-      "motor": 6
+      "motor": 7
     },
     "kediri": {
       "motor": 1,
@@ -4759,8 +4994,8 @@ export const LEARNED: AnswerCounts = {
       "motor": 2
     },
     "medan": {
-      "motor": 17,
-      "kereta": 61,
+      "motor": 18,
+      "kereta": 69,
       "skip": 4,
       "sepeda": 2,
       "honda": 2
@@ -4769,14 +5004,15 @@ export const LEARNED: AnswerCounts = {
       "motor": 1
     },
     "padang": {
-      "motor": 1
-    },
-    "palembang": {
       "motor": 2,
       "honda": 1
     },
+    "palembang": {
+      "motor": 3,
+      "honda": 1
+    },
     "pekanbaru": {
-      "motor": 4,
+      "motor": 6,
       "honda": 7,
       "kereta": 1
     },
@@ -4793,6 +5029,9 @@ export const LEARNED: AnswerCounts = {
       "honda": 1,
       "skip": 1,
       "sepeda": 1
+    },
+    "surabaya": {
+      "motor": 3
     },
     "tapalkuda": {
       "honda": 1,
@@ -4817,7 +5056,7 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "lesehan": 4,
-      "mal": 3,
+      "mal": 4,
       "kafe": 3,
       "skip": 1
     },
@@ -4854,7 +5093,9 @@ export const LEARNED: AnswerCounts = {
   },
   "oleh-oleh-jatim": {
     "aceh": {
-      "none": 1
+      "none": 1,
+      "tette": 1,
+      "almond": 1
     },
     "ambon": {
       "tahu-kuning": 1
@@ -4867,8 +5108,8 @@ export const LEARNED: AnswerCounts = {
       "none": 1
     },
     "banyumas": {
-      "keripik-tempe": 1,
-      "none": 10,
+      "keripik-tempe": 2,
+      "none": 12,
       "tahu-kuning": 1
     },
     "jabodetabek": {
@@ -4880,17 +5121,18 @@ export const LEARNED: AnswerCounts = {
       "none": 1
     },
     "jogja": {
-      "none": 61,
-      "tahu-kuning": 8,
-      "keripik-tempe": 4
+      "none": 67,
+      "tahu-kuning": 9,
+      "keripik-tempe": 5,
+      "tape": 1
     },
     "kaltim": {
       "almond": 1
     },
     "kediri": {
-      "tahu-kuning": 52,
-      "none": 26,
-      "keripik-tempe": 15,
+      "tahu-kuning": 57,
+      "none": 27,
+      "keripik-tempe": 16,
       "almond": 2,
       "tape": 1
     },
@@ -4898,43 +5140,50 @@ export const LEARNED: AnswerCounts = {
       "none": 2
     },
     "madura": {
-      "tette": 4,
+      "tette": 5,
+      "none": 1,
       "keripik-tempe": 1
     },
     "malang": {
-      "keripik-tempe": 63,
+      "keripik-tempe": 79,
       "none": 5
     },
+    "manado": {
+      "almond": 1
+    },
     "padang": {
+      "none": 1
+    },
+    "palembang": {
       "none": 1
     },
     "pontianak": {
       "none": 1
     },
     "semarang": {
-      "none": 34,
+      "none": 38,
       "tape": 3,
-      "almond": 12,
-      "tahu-kuning": 1,
+      "almond": 13,
+      "tahu-kuning": 2,
       "keripik-tempe": 4
     },
     "solo": {
-      "none": 30,
+      "none": 33,
       "tette": 1,
-      "tahu-kuning": 10,
-      "keripik-tempe": 6
+      "tahu-kuning": 12,
+      "keripik-tempe": 7
     },
     "surabaya": {
-      "almond": 63,
-      "none": 62,
-      "tahu-kuning": 8,
-      "keripik-tempe": 5,
+      "almond": 82,
+      "none": 79,
+      "tahu-kuning": 9,
+      "keripik-tempe": 8,
       "tape": 5,
       "tette": 1
     },
     "tapalkuda": {
-      "tape": 23,
-      "none": 16,
+      "tape": 27,
+      "none": 20,
       "tahu-kuning": 1,
       "keripik-tempe": 2
     }
@@ -4945,20 +5194,24 @@ export const LEARNED: AnswerCounts = {
     },
     "bali": {
       "meme": 7,
-      "mama-papa": 7,
+      "mama-papa": 9,
       "mamak": 3,
       "mamah-abah": 1,
       "ibu-bapak": 1,
-      "skip": 1
+      "skip": 2
     },
     "bandung": {
+      "mamah-abah": 6,
       "mamak": 1,
+      "meme": 1,
       "mama-papa": 10,
-      "mamah-abah": 4,
+      "ibu-bapak": 4,
       "bunda": 4,
       "skip": 2,
-      "ibu-bapak": 2,
       "ajus": 1
+    },
+    "bangka": {
+      "skip": 1
     },
     "banjarmasin": {
       "mamah-abah": 11,
@@ -4975,7 +5228,7 @@ export const LEARNED: AnswerCounts = {
       "ibu-bapak": 1
     },
     "batam": {
-      "mamak": 1,
+      "mamak": 2,
       "mama-papa": 2,
       "bunda": 1
     },
@@ -4991,21 +5244,22 @@ export const LEARNED: AnswerCounts = {
       "mama-papa": 3
     },
     "jabodetabek": {
-      "bunda": 16,
-      "mama-papa": 40,
-      "skip": 7,
-      "mamah-abah": 6,
+      "bunda": 22,
+      "mama-papa": 49,
+      "skip": 12,
+      "mamah-abah": 8,
+      "ajus": 1,
       "mamak": 3,
-      "ibu-bapak": 10
+      "ibu-bapak": 14
     },
     "jambi": {
       "ibu-bapak": 1
     },
     "jogja": {
       "bunda": 2,
-      "mamak": 2,
-      "mama-papa": 2,
-      "ibu-bapak": 1
+      "mama-papa": 3,
+      "ibu-bapak": 2,
+      "mamak": 2
     },
     "kaltim": {
       "mama-papa": 4,
@@ -5017,7 +5271,7 @@ export const LEARNED: AnswerCounts = {
     },
     "kediri": {
       "mama-papa": 2,
-      "mamak": 2,
+      "mamak": 3,
       "ibu-bapak": 1,
       "bunda": 1
     },
@@ -5038,10 +5292,10 @@ export const LEARNED: AnswerCounts = {
       "mama-papa": 1
     },
     "makassar": {
-      "mama-papa": 4
+      "mama-papa": 5
     },
     "malang": {
-      "bunda": 1,
+      "bunda": 2,
       "mama-papa": 2,
       "mamah-abah": 1
     },
@@ -5057,15 +5311,22 @@ export const LEARNED: AnswerCounts = {
       "mama-papa": 1
     },
     "padang": {
+      "mama-papa": 1,
       "meme": 1
     },
     "palangkaraya": {
+      "ibu-bapak": 1,
+      "bunda": 1,
       "mamah-abah": 4,
       "mamak": 1,
       "mama-papa": 1
     },
     "palembang": {
+      "ibu-bapak": 1,
       "bunda": 1
+    },
+    "palu": {
+      "mama-papa": 1
     },
     "papua": {
       "skip": 1,
@@ -5078,14 +5339,15 @@ export const LEARNED: AnswerCounts = {
     },
     "semarang": {
       "mama-papa": 4,
-      "ibu-bapak": 1,
+      "ibu-bapak": 2,
+      "bunda": 1,
       "mamah-abah": 1
     },
     "serang": {
-      "mama-papa": 3,
+      "mama-papa": 4,
       "mamak": 2,
       "inaq": 1,
-      "ibu-bapak": 5,
+      "ibu-bapak": 6,
       "mamah-abah": 1
     },
     "solo": {
@@ -5096,41 +5358,48 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "surabaya": {
-      "ibu-bapak": 1,
-      "bunda": 1,
-      "mama-papa": 1
+      "ibu-bapak": 2,
+      "bunda": 4,
+      "mama-papa": 1,
+      "skip": 1
     },
     "tapalkuda": {
       "mamak": 1,
-      "bunda": 1
+      "bunda": 2,
+      "ibu-bapak": 1
     }
   },
   "panggil": {
     "aceh": {
-      "bang": 1
+      "bang": 1,
+      "daeng": 1
     },
     "ambon": {
       "aa": 1,
       "bang": 1
     },
     "bali": {
-      "bli": 12,
-      "mas": 8,
-      "bang": 3,
+      "bli": 15,
+      "mas": 10,
+      "bang": 4,
       "aa": 1,
       "skip": 1
     },
     "bandung": {
-      "mas": 27,
-      "aa": 127,
-      "bang": 23,
+      "mas": 28,
+      "aa": 135,
+      "bang": 25,
+      "daeng": 1,
       "skip": 6,
       "bli": 2
+    },
+    "bangka": {
+      "skip": 1
     },
     "banjarmasin": {
       "mas": 4,
       "skip": 3,
-      "bang": 2,
+      "bang": 3,
       "daeng": 1,
       "kaka": 1
     },
@@ -5140,10 +5409,10 @@ export const LEARNED: AnswerCounts = {
       "aa": 1
     },
     "batam": {
-      "bang": 3
+      "bang": 4
     },
     "bengkulu": {
-      "bang": 3,
+      "bang": 4,
       "mas": 1
     },
     "cirebon": {
@@ -5156,38 +5425,39 @@ export const LEARNED: AnswerCounts = {
       "kaka": 1
     },
     "jabodetabek": {
-      "mas": 64,
+      "mas": 74,
       "daeng": 2,
-      "bang": 79,
-      "aa": 39,
+      "bang": 88,
+      "aa": 41,
       "skip": 5,
       "bli": 1
     },
     "jambi": {
-      "bang": 1,
+      "bang": 2,
+      "mas": 1,
       "aa": 1,
       "bli": 1
     },
     "jogja": {
-      "mas": 12,
+      "mas": 15,
       "bang": 3,
       "kaka": 1
     },
     "kaltim": {
-      "mas": 24,
+      "mas": 26,
       "daeng": 1,
-      "bang": 8,
+      "bang": 9,
       "kaka": 1
     },
     "kediri": {
       "bang": 1,
-      "mas": 5
+      "mas": 6
     },
     "kendari": {
       "bang": 1
     },
     "lampung": {
-      "mas": 4,
+      "mas": 5,
       "bang": 4
     },
     "lombok": {
@@ -5199,33 +5469,40 @@ export const LEARNED: AnswerCounts = {
       "mas": 1
     },
     "makassar": {
-      "mas": 3,
+      "mas": 4,
       "bang": 1
     },
     "malang": {
-      "mas": 6,
+      "mas": 7,
       "kaka": 1
     },
     "manado": {
       "kaka": 1,
+      "bli": 1,
       "bang": 2,
       "daeng": 1
     },
     "medan": {
-      "bang": 7
+      "bang": 7,
+      "mas": 1
     },
     "padang": {
-      "bang": 10,
+      "bang": 13,
       "skip": 1,
       "mas": 1,
       "bli": 1
     },
     "palangkaraya": {
-      "skip": 1,
-      "bang": 1
+      "mas": 2,
+      "bang": 2,
+      "skip": 1
     },
     "palembang": {
-      "mas": 1
+      "mas": 2,
+      "bang": 2
+    },
+    "palu": {
+      "bang": 1
     },
     "papua": {
       "mas": 3,
@@ -5241,14 +5518,14 @@ export const LEARNED: AnswerCounts = {
       "bang": 3
     },
     "semarang": {
-      "mas": 10,
-      "bang": 1,
+      "mas": 12,
+      "bang": 2,
       "skip": 1
     },
     "serang": {
-      "bang": 7,
+      "bang": 8,
       "aa": 11,
-      "mas": 5,
+      "mas": 6,
       "bli": 1
     },
     "solo": {
@@ -5258,11 +5535,12 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "surabaya": {
-      "mas": 9,
-      "skip": 1
+      "mas": 14,
+      "skip": 1,
+      "bang": 1
     },
     "tapalkuda": {
-      "mas": 2
+      "mas": 3
     },
     "ternate": {
       "mas": 1
@@ -5271,7 +5549,8 @@ export const LEARNED: AnswerCounts = {
   "partikel-jawa": {
     "aceh": {
       "je": 1,
-      "dong": 2
+      "dong": 2,
+      "rek": 2
     },
     "ambon": {
       "mah": 1,
@@ -5280,15 +5559,15 @@ export const LEARNED: AnswerCounts = {
     },
     "bali": {
       "rek": 2,
-      "dong": 6,
-      "skip": 1,
+      "dong": 7,
+      "skip": 3,
       "bae": 1,
       "mah": 2
     },
     "bandung": {
-      "mah": 222,
-      "dong": 26,
-      "skip": 4,
+      "mah": 263,
+      "dong": 30,
+      "skip": 5,
       "rek": 1,
       "je": 1,
       "lih": 1,
@@ -5299,25 +5578,26 @@ export const LEARNED: AnswerCounts = {
       "dong": 1
     },
     "banjarmasin": {
-      "skip": 1,
+      "skip": 2,
       "mah": 1
     },
     "banyumas": {
-      "bae": 69,
-      "dong": 15,
+      "bae": 85,
+      "dong": 16,
       "ik": 4,
-      "skip": 5,
+      "skip": 6,
       "rek": 2,
-      "je": 4,
+      "je": 6,
       "mah": 2,
       "lih": 2
     },
     "batam": {
+      "skip": 1,
       "je": 1,
       "dong": 3
     },
     "cirebon": {
-      "lih": 25,
+      "lih": 26,
       "je": 5,
       "skip": 1,
       "mah": 2,
@@ -5328,10 +5608,10 @@ export const LEARNED: AnswerCounts = {
       "dong": 1
     },
     "jabodetabek": {
-      "mah": 103,
-      "dong": 566,
-      "skip": 30,
-      "lih": 3,
+      "mah": 108,
+      "dong": 631,
+      "skip": 33,
+      "lih": 4,
       "je": 3,
       "rek": 4,
       "ik": 3
@@ -5341,29 +5621,29 @@ export const LEARNED: AnswerCounts = {
       "bae": 1
     },
     "jogja": {
-      "je": 131,
-      "dong": 16,
-      "ik": 23,
+      "je": 148,
+      "dong": 19,
+      "ik": 29,
       "bae": 2,
       "rek": 1,
-      "skip": 3
+      "skip": 5
     },
     "kaltim": {
-      "dong": 10,
+      "dong": 12,
       "skip": 1,
       "ik": 1
     },
     "kediri": {
-      "je": 66,
-      "rek": 13,
-      "dong": 5,
-      "skip": 13,
+      "je": 71,
+      "rek": 14,
+      "dong": 6,
+      "skip": 14,
+      "ik": 24,
       "bae": 1,
-      "ik": 21,
       "mah": 1
     },
     "lampung": {
-      "dong": 25,
+      "dong": 28,
       "skip": 2,
       "je": 1
     },
@@ -5375,31 +5655,38 @@ export const LEARNED: AnswerCounts = {
       "ik": 1
     },
     "madura": {
+      "rek": 1,
       "dong": 1
     },
     "makassar": {
       "dong": 1
     },
     "malang": {
-      "rek": 87,
-      "dong": 4,
-      "je": 1
+      "rek": 102,
+      "dong": 5,
+      "je": 1,
+      "mah": 1
     },
     "medan": {
-      "dong": 5
+      "dong": 6
     },
     "ntt": {
       "dong": 2
     },
     "padang": {
+      "skip": 1,
       "dong": 6
     },
     "palangkaraya": {
-      "skip": 1,
+      "skip": 2,
       "dong": 1
     },
     "palembang": {
+      "dong": 2,
       "ik": 1
+    },
+    "palu": {
+      "dong": 1
     },
     "papua": {
       "mah": 1
@@ -5411,50 +5698,52 @@ export const LEARNED: AnswerCounts = {
       "dong": 1
     },
     "semarang": {
-      "ik": 108,
-      "je": 16,
-      "skip": 8,
-      "dong": 5,
+      "ik": 114,
+      "je": 18,
+      "skip": 9,
+      "dong": 8,
       "rek": 4,
+      "mah": 2,
       "bae": 3
     },
     "serang": {
-      "dong": 12,
+      "dong": 15,
       "mah": 11,
-      "lih": 7,
+      "lih": 8,
       "bae": 1,
       "ik": 1
     },
     "solo": {
+      "je": 35,
       "dong": 7,
-      "skip": 4,
-      "ik": 43,
+      "skip": 5,
+      "ik": 50,
       "bae": 5,
-      "je": 30,
-      "rek": 1
+      "rek": 1,
+      "mah": 1
     },
     "surabaya": {
-      "rek": 153,
-      "je": 11,
-      "skip": 2,
-      "dong": 6,
-      "ik": 1,
+      "rek": 183,
+      "je": 12,
+      "skip": 4,
+      "dong": 10,
+      "ik": 3,
       "mah": 1
     },
     "tapalkuda": {
-      "rek": 26,
-      "je": 5,
+      "rek": 31,
+      "je": 6,
       "skip": 3,
       "lih": 2,
-      "ik": 2,
-      "dong": 1
+      "dong": 2,
+      "ik": 2
     }
   },
   "partikel-sumatra": {
     "aceh": {
       "jak": 3,
       "skip": 4,
-      "none": 6
+      "none": 8
     },
     "ambon": {
       "bah": 1
@@ -5462,17 +5751,18 @@ export const LEARNED: AnswerCounts = {
     "bali": {
       "skip": 1,
       "none": 4,
-      "jak": 2
+      "jak": 3
     },
     "bandung": {
-      "skip": 4,
-      "none": 7,
+      "skip": 5,
+      "none": 10,
       "nian": 5
     },
     "bangka": {
       "nian": 1,
+      "none": 1,
       "jak": 2,
-      "skip": 1
+      "skip": 2
     },
     "banjarmasin": {
       "geh": 1
@@ -5481,27 +5771,27 @@ export const LEARNED: AnswerCounts = {
       "none": 2
     },
     "batam": {
-      "bah": 5,
+      "bah": 6,
       "jak": 4,
-      "none": 6,
+      "none": 9,
       "skip": 3
     },
     "bengkulu": {
-      "nian": 9,
+      "nian": 10,
       "do": 1,
       "none": 2
     },
     "jabodetabek": {
-      "none": 51,
-      "skip": 7,
+      "none": 73,
+      "skip": 12,
       "bah": 4,
       "geh": 7,
       "jak": 1,
       "nian": 1
     },
     "jambi": {
-      "nian": 18,
-      "none": 2,
+      "nian": 21,
+      "none": 3,
       "bah": 1
     },
     "jogja": {
@@ -5515,13 +5805,13 @@ export const LEARNED: AnswerCounts = {
       "none": 2,
       "bah": 2,
       "skip": 1,
-      "jak": 1
+      "jak": 2
     },
     "kediri": {
       "skip": 1
     },
     "lampung": {
-      "geh": 12,
+      "geh": 18,
       "none": 2,
       "skip": 1
     },
@@ -5536,22 +5826,26 @@ export const LEARNED: AnswerCounts = {
       "none": 1,
       "geh": 1
     },
+    "manado": {
+      "do": 1
+    },
     "medan": {
-      "bah": 25,
+      "bah": 27,
       "skip": 9,
       "none": 25,
       "jak": 1
     },
     "padang": {
-      "do": 42,
-      "none": 3,
+      "do": 48,
+      "none": 5,
       "nian": 1,
+      "bah": 1,
       "geh": 1,
       "jak": 1
     },
     "palembang": {
-      "nian": 37,
-      "none": 4,
+      "nian": 41,
+      "none": 6,
       "do": 1,
       "jak": 1
     },
@@ -5559,16 +5853,17 @@ export const LEARNED: AnswerCounts = {
       "none": 2
     },
     "pekanbaru": {
-      "do": 25,
+      "do": 30,
+      "none": 3,
+      "jak": 1,
       "nian": 1,
-      "none": 2,
       "bah": 2,
       "skip": 4
     },
     "pontianak": {
       "skip": 2,
       "bah": 8,
-      "jak": 33,
+      "jak": 37,
       "none": 1
     },
     "semarang": {
@@ -5578,6 +5873,9 @@ export const LEARNED: AnswerCounts = {
     },
     "serang": {
       "geh": 3
+    },
+    "surabaya": {
+      "none": 1
     },
     "tapalkuda": {
       "none": 1
@@ -5595,13 +5893,14 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "bali": {
-      "nok": 21,
+      "nok": 23,
       "pang": 1,
       "none": 3,
+      "kah": 1,
       "skip": 1
     },
     "bandung": {
-      "none": 23,
+      "none": 25,
       "kah": 2,
       "pang": 1,
       "skip": 3
@@ -5610,7 +5909,7 @@ export const LEARNED: AnswerCounts = {
       "none": 1
     },
     "banjarmasin": {
-      "kah": 9,
+      "kah": 10,
       "none": 3,
       "pang": 8,
       "skip": 1
@@ -5649,10 +5948,10 @@ export const LEARNED: AnswerCounts = {
       "kah": 1
     },
     "kaltim": {
-      "kah": 55,
-      "pang": 8,
+      "kah": 64,
+      "pang": 10,
       "skip": 1,
-      "none": 4
+      "none": 5
     },
     "kediri": {
       "none": 2,
@@ -5669,7 +5968,7 @@ export const LEARNED: AnswerCounts = {
     },
     "lombok": {
       "none": 2,
-      "skip": 2,
+      "skip": 4,
       "nok": 1,
       "kah": 1
     },
@@ -5677,9 +5976,9 @@ export const LEARNED: AnswerCounts = {
       "kah": 1
     },
     "makassar": {
-      "mi": 37,
-      "none": 2,
-      "kah": 2
+      "mi": 39,
+      "none": 3,
+      "kah": 3
     },
     "malang": {
       "none": 4,
@@ -5687,12 +5986,12 @@ export const LEARNED: AnswerCounts = {
     },
     "manado": {
       "mi": 1,
-      "kwa": 16,
+      "kwa": 18,
       "kah": 1,
       "none": 2
     },
     "medan": {
-      "kah": 4,
+      "kah": 5,
       "none": 1,
       "skip": 1
     },
@@ -5706,7 +6005,8 @@ export const LEARNED: AnswerCounts = {
       "skip": 2
     },
     "palangkaraya": {
-      "kah": 2
+      "pang": 2,
+      "kah": 3
     },
     "palembang": {
       "none": 1
@@ -5720,7 +6020,7 @@ export const LEARNED: AnswerCounts = {
       "none": 2
     },
     "pekanbaru": {
-      "none": 1,
+      "none": 2,
       "skip": 1
     },
     "pontianak": {
@@ -5740,21 +6040,23 @@ export const LEARNED: AnswerCounts = {
       "nok": 1
     },
     "surabaya": {
-      "none": 5,
+      "none": 7,
       "skip": 3
     },
     "tapalkuda": {
+      "skip": 1,
       "none": 1
     },
     "ternate": {
-      "skip": 1
+      "skip": 2
     }
   },
   "pasar": {
     "aceh": {
       "mlijo": 1,
       "pajak": 3,
-      "pasar": 2
+      "pasar": 2,
+      "app": 1
     },
     "bandung": {
       "mlijo": 2
@@ -5766,7 +6068,7 @@ export const LEARNED: AnswerCounts = {
       "pasar": 3
     },
     "batam": {
-      "pasar": 10,
+      "pasar": 11,
       "tukang-sayur": 1
     },
     "gorontalo": {
@@ -5791,7 +6093,7 @@ export const LEARNED: AnswerCounts = {
     },
     "kediri": {
       "pasar": 11,
-      "tukang-sayur": 7,
+      "tukang-sayur": 8,
       "mlijo": 1
     },
     "lampung": {
@@ -5802,20 +6104,21 @@ export const LEARNED: AnswerCounts = {
     },
     "medan": {
       "app": 6,
-      "pajak": 9,
+      "pajak": 13,
       "pasar": 4,
       "tukang-sayur": 2,
       "skip": 1
     },
     "padang": {
-      "tukang-sayur": 1
+      "tukang-sayur": 1,
+      "pasar": 1
     },
     "palembang": {
       "tukang-sayur": 1
     },
     "pekanbaru": {
       "tukang-sayur": 2,
-      "pasar": 2,
+      "pasar": 3,
       "skip": 1
     },
     "semarang": {
@@ -5825,22 +6128,27 @@ export const LEARNED: AnswerCounts = {
     },
     "solo": {
       "tukang-sayur": 6,
-      "pasar": 6
+      "pasar": 7
     },
     "surabaya": {
-      "mlijo": 1,
+      "mlijo": 2,
       "tukang-sayur": 2,
-      "pasar": 3
+      "pasar": 4
     },
     "tapalkuda": {
-      "mlijo": 1
+      "mlijo": 1,
+      "tukang-sayur": 1
     }
   },
   "putar-balik": {
     "bandung": {
+      "balek": 1,
       "skip": 1,
-      "uturn": 1,
-      "puter": 2
+      "puter": 3,
+      "uturn": 1
+    },
+    "bangka": {
+      "skip": 1
     },
     "batam": {
       "uturn": 2
@@ -5850,7 +6158,7 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "skip": 1,
-      "puter": 6,
+      "puter": 8,
       "uturn": 2
     },
     "kediri": {
@@ -5869,10 +6177,14 @@ export const LEARNED: AnswerCounts = {
       "uturn": 1,
       "puter": 1
     },
+    "palembang": {
+      "puter": 1
+    },
     "papua": {
       "puter": 1
     },
     "pekanbaru": {
+      "puter": 1,
       "uturn": 1
     },
     "pontianak": {
@@ -5883,6 +6195,9 @@ export const LEARNED: AnswerCounts = {
     },
     "solo": {
       "skip": 1
+    },
+    "surabaya": {
+      "uturn": 1
     }
   },
   "rasa": {
@@ -5891,7 +6206,7 @@ export const LEARNED: AnswerCounts = {
     },
     "bandung": {
       "manis": 1,
-      "gurih": 1,
+      "gurih": 2,
       "pedas": 1
     },
     "bangka": {
@@ -5902,15 +6217,16 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "banyumas": {
-      "manis": 6,
+      "manis": 7,
       "pedas": 3,
-      "skip": 2,
+      "skip": 3,
       "gurih": 2
     },
     "batam": {
       "pedas": 2
     },
     "bengkulu": {
+      "santan": 1,
       "pedas": 1,
       "gurih": 1
     },
@@ -5923,18 +6239,18 @@ export const LEARNED: AnswerCounts = {
     "jabodetabek": {
       "gurih": 2,
       "manis": 1,
-      "asam": 1,
-      "pedas": 1
+      "pedas": 2,
+      "asam": 1
     },
     "jambi": {
       "pedas": 1,
       "gurih": 1
     },
     "jogja": {
-      "manis": 54,
-      "gurih": 5,
+      "manis": 70,
+      "gurih": 10,
       "pedas": 5,
-      "skip": 8,
+      "skip": 10,
       "asam": 3,
       "santan": 1
     },
@@ -5946,12 +6262,12 @@ export const LEARNED: AnswerCounts = {
       "santan": 1
     },
     "kediri": {
+      "pedas": 15,
       "santan": 3,
-      "pedas": 14,
       "skip": 4,
-      "gurih": 8,
+      "gurih": 10,
       "manis": 6,
-      "asam": 2
+      "asam": 3
     },
     "lampung": {
       "manis": 1
@@ -5975,6 +6291,7 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "pekanbaru": {
+      "pedas": 1,
       "santan": 1
     },
     "pontianak": {
@@ -5982,27 +6299,28 @@ export const LEARNED: AnswerCounts = {
     },
     "semarang": {
       "gurih": 9,
-      "skip": 6,
-      "manis": 7,
-      "pedas": 7,
-      "asam": 4
+      "skip": 9,
+      "manis": 9,
+      "pedas": 8,
+      "asam": 5
     },
     "serang": {
       "manis": 1
     },
     "solo": {
       "gurih": 5,
-      "manis": 18,
+      "manis": 21,
+      "skip": 10,
       "santan": 4,
-      "skip": 5,
-      "pedas": 3
+      "pedas": 4,
+      "asam": 1
     },
     "surabaya": {
       "skip": 4,
-      "pedas": 8,
+      "pedas": 10,
       "gurih": 3,
       "asam": 1,
-      "manis": 2,
+      "manis": 3,
       "santan": 1
     },
     "tapalkuda": {
@@ -6016,6 +6334,7 @@ export const LEARNED: AnswerCounts = {
     "aceh": {
       "becak-motor": 8,
       "barang": 1,
+      "bajaj": 2,
       "skip": 2
     },
     "ambon": {
@@ -6025,27 +6344,28 @@ export const LEARNED: AnswerCounts = {
     },
     "bali": {
       "becak-motor": 1,
-      "skip": 9,
-      "barang": 7,
+      "skip": 12,
+      "barang": 8,
       "becak": 1,
       "bajaj": 1
     },
     "bandung": {
-      "becak": 26,
-      "bajaj": 6,
-      "skip": 28,
-      "becak-motor": 13,
-      "barang": 14,
+      "becak": 30,
+      "bajaj": 7,
+      "skip": 29,
+      "becak-motor": 15,
+      "barang": 19,
       "bentor": 1
     },
     "bangka": {
-      "bajaj": 1
+      "bajaj": 1,
+      "skip": 1
     },
     "banjarmasin": {
       "barang": 3,
-      "becak": 8,
-      "skip": 8,
-      "becak-motor": 2,
+      "becak": 13,
+      "becak-motor": 3,
+      "skip": 10,
       "bentor": 1
     },
     "banyumas": {
@@ -6053,12 +6373,12 @@ export const LEARNED: AnswerCounts = {
       "barang": 5,
       "becak": 6,
       "becak-motor": 3,
-      "skip": 2
+      "skip": 4
     },
     "batam": {
-      "skip": 7,
+      "skip": 8,
       "barang": 3,
-      "becak-motor": 1
+      "becak-motor": 2
     },
     "bengkulu": {
       "skip": 1
@@ -6074,35 +6394,38 @@ export const LEARNED: AnswerCounts = {
       "barang": 2
     },
     "jabodetabek": {
-      "bajaj": 284,
-      "skip": 156,
-      "barang": 221,
-      "becak": 45,
-      "becak-motor": 31,
-      "bentor": 7
+      "bajaj": 305,
+      "skip": 169,
+      "barang": 255,
+      "becak": 46,
+      "becak-motor": 34,
+      "bentor": 8
     },
     "jambi": {
-      "barang": 1
-    },
-    "jogja": {
-      "becak-motor": 7,
-      "bajaj": 3,
-      "barang": 9,
-      "becak": 6,
-      "bentor": 2,
-      "skip": 10
-    },
-    "kaltim": {
-      "skip": 30,
-      "barang": 21,
-      "bentor": 4,
-      "becak-motor": 1,
+      "cidomo": 1,
+      "barang": 1,
       "bajaj": 1
     },
+    "jogja": {
+      "becak-motor": 9,
+      "bajaj": 3,
+      "barang": 9,
+      "becak": 7,
+      "bentor": 2,
+      "skip": 11
+    },
+    "kaltim": {
+      "skip": 39,
+      "barang": 22,
+      "bentor": 4,
+      "becak-motor": 2,
+      "bajaj": 2
+    },
     "kediri": {
-      "becak-motor": 5,
-      "barang": 3,
-      "cidomo": 1
+      "becak-motor": 6,
+      "barang": 4,
+      "cidomo": 1,
+      "becak": 1
     },
     "kendari": {
       "skip": 5
@@ -6116,108 +6439,113 @@ export const LEARNED: AnswerCounts = {
       "bentor": 1
     },
     "lombok": {
-      "cidomo": 7,
+      "cidomo": 9,
       "skip": 2,
       "bajaj": 1
     },
     "madura": {
-      "becak": 1
+      "becak": 2
     },
     "makassar": {
-      "bentor": 24,
+      "bentor": 27,
       "becak": 6,
-      "becak-motor": 4,
+      "becak-motor": 5,
       "barang": 5,
       "skip": 5
     },
     "malang": {
-      "becak-motor": 3,
+      "becak-motor": 4,
       "becak": 2,
       "bajaj": 1
     },
     "manado": {
       "barang": 10,
       "skip": 3,
-      "bentor": 6,
-      "cidomo": 1
+      "bentor": 7,
+      "cidomo": 2
     },
     "medan": {
-      "becak-motor": 18,
+      "becak-motor": 20,
       "bajaj": 4,
       "barang": 3,
       "bentor": 1
     },
     "ntt": {
-      "skip": 2,
+      "skip": 4,
       "bajaj": 1,
       "barang": 1
     },
     "padang": {
+      "skip": 2,
       "bentor": 1,
-      "barang": 2,
-      "bajaj": 2,
-      "becak-motor": 1,
-      "skip": 1
+      "barang": 3,
+      "bajaj": 3,
+      "becak-motor": 1
     },
     "palangkaraya": {
-      "barang": 2,
+      "skip": 3,
+      "barang": 3,
       "becak": 1
     },
     "palembang": {
+      "skip": 2,
+      "becak": 1,
       "barang": 1
     },
     "palu": {
-      "barang": 1
+      "barang": 1,
+      "skip": 1
     },
     "papua": {
-      "skip": 5,
+      "skip": 6,
       "bajaj": 1,
       "barang": 1
     },
     "pekanbaru": {
+      "bajaj": 2,
       "skip": 5,
-      "becak-motor": 1,
-      "barang": 3,
-      "bajaj": 1
+      "becak-motor": 2,
+      "barang": 3
     },
     "pontianak": {
       "skip": 3,
       "barang": 2
     },
     "semarang": {
-      "skip": 9,
-      "becak-motor": 3,
-      "barang": 18,
+      "skip": 10,
+      "becak-motor": 6,
+      "barang": 20,
       "becak": 6,
       "bentor": 1,
       "bajaj": 1
     },
     "serang": {
-      "becak": 5,
-      "skip": 7,
+      "becak": 7,
+      "skip": 8,
       "barang": 8,
       "bentor": 1,
-      "becak-motor": 2
+      "becak-motor": 3
     },
     "solo": {
-      "barang": 5,
-      "bentor": 1,
+      "barang": 6,
+      "bentor": 2,
       "becak-motor": 5,
-      "becak": 5,
-      "skip": 2
+      "becak": 6,
+      "skip": 3
     },
     "surabaya": {
-      "skip": 2,
-      "becak-motor": 3,
-      "barang": 1,
+      "skip": 4,
+      "becak-motor": 6,
+      "barang": 2,
       "bentor": 1,
       "bajaj": 1
     },
     "tapalkuda": {
+      "becak": 1,
       "becak-motor": 2
     },
     "ternate": {
-      "skip": 1
+      "skip": 2
     }
   },
   "sambal": {
@@ -6226,20 +6554,23 @@ export const LEARNED: AnswerCounts = {
       "bawang": 1
     },
     "ambon": {
-      "colo": 5,
+      "colo": 7,
       "skip": 1,
       "terasi": 1,
       "bawang": 1
     },
     "bali": {
-      "matah": 9,
+      "matah": 11,
       "skip": 3,
+      "terasi": 4,
+      "beberuk": 1,
       "bawang": 4,
-      "terasi": 1,
       "luat": 1
     },
     "bandung": {
-      "dabu": 1,
+      "ijo": 1,
+      "beberuk": 1,
+      "dabu": 2,
       "terasi": 3,
       "matah": 2,
       "skip": 3,
@@ -6247,6 +6578,7 @@ export const LEARNED: AnswerCounts = {
       "colo": 1
     },
     "bangka": {
+      "matah": 1,
       "terasi": 1
     },
     "banjarmasin": {
@@ -6258,8 +6590,11 @@ export const LEARNED: AnswerCounts = {
       "matah": 2
     },
     "batam": {
-      "terasi": 4,
+      "terasi": 5,
       "bawang": 1
+    },
+    "bengkulu": {
+      "ijo": 1
     },
     "cirebon": {
       "terasi": 2,
@@ -6269,8 +6604,8 @@ export const LEARNED: AnswerCounts = {
       "dabu": 1
     },
     "jabodetabek": {
-      "bawang": 13,
-      "terasi": 9,
+      "bawang": 17,
+      "terasi": 13,
       "skip": 8,
       "beberuk": 1,
       "ijo": 1,
@@ -6279,16 +6614,18 @@ export const LEARNED: AnswerCounts = {
     },
     "jogja": {
       "bawang": 2,
+      "skip": 1,
       "matah": 1
     },
     "kaltim": {
       "ijo": 1,
-      "terasi": 1,
+      "terasi": 2,
       "matah": 1
     },
     "kediri": {
       "bawang": 1,
-      "terasi": 2,
+      "terasi": 3,
+      "matah": 1,
       "beberuk": 1
     },
     "kendari": {
@@ -6299,16 +6636,16 @@ export const LEARNED: AnswerCounts = {
       "skip": 2
     },
     "lombok": {
-      "beberuk": 6,
+      "beberuk": 7,
       "matah": 1,
-      "terasi": 1,
+      "terasi": 2,
       "skip": 1
     },
     "madura": {
       "bawang": 1
     },
     "makassar": {
-      "terasi": 2,
+      "terasi": 3,
       "bawang": 1,
       "matah": 5
     },
@@ -6327,55 +6664,66 @@ export const LEARNED: AnswerCounts = {
     },
     "ntt": {
       "luat": 2,
-      "skip": 1,
-      "terasi": 1,
+      "skip": 2,
+      "terasi": 2,
       "bawang": 1
     },
     "padang": {
-      "ijo": 2,
-      "terasi": 1
+      "terasi": 2,
+      "bawang": 1,
+      "ijo": 2
     },
     "palembang": {
+      "skip": 1,
       "bawang": 1
+    },
+    "palu": {
+      "matah": 1
     },
     "papua": {
       "dabu": 1,
       "bawang": 2,
-      "colo": 3,
-      "terasi": 1,
+      "colo": 4,
+      "terasi": 2,
       "skip": 1,
       "beberuk": 1,
       "ijo": 1
     },
     "pekanbaru": {
+      "skip": 1,
       "ijo": 1,
       "matah": 1
     },
     "pontianak": {
-      "bawang": 2,
+      "bawang": 3,
       "terasi": 8,
       "skip": 1,
       "beberuk": 1
     },
     "semarang": {
-      "bawang": 4
+      "bawang": 5,
+      "matah": 1,
+      "skip": 1
     },
     "serang": {
       "beberuk": 1,
-      "terasi": 1,
+      "terasi": 2,
       "ijo": 1,
-      "bawang": 1
+      "bawang": 2
     },
     "solo": {
-      "bawang": 1,
+      "bawang": 2,
       "skip": 3,
       "matah": 1
     },
     "surabaya": {
-      "bawang": 5,
-      "matah": 1
+      "bawang": 6,
+      "terasi": 3,
+      "matah": 3,
+      "ijo": 1
     },
     "tapalkuda": {
+      "matah": 1,
       "bawang": 1
     },
     "ternate": {
@@ -6383,9 +6731,12 @@ export const LEARNED: AnswerCounts = {
     }
   },
   "sapaan-jawa": {
+    "aceh": {
+      "rek": 1
+    },
     "bali": {
       "sam": 2,
-      "skip": 2,
+      "skip": 3,
       "rek": 1,
       "bro": 2,
       "semeton": 1
@@ -6406,7 +6757,7 @@ export const LEARNED: AnswerCounts = {
     },
     "banyumas": {
       "bro": 10,
-      "skip": 14,
+      "skip": 16,
       "ndes": 2,
       "dab": 4,
       "cong": 1,
@@ -6424,11 +6775,11 @@ export const LEARNED: AnswerCounts = {
       "dab": 2
     },
     "jabodetabek": {
-      "bro": 39,
+      "bro": 41,
       "rek": 2,
       "ndes": 1,
       "skip": 6,
-      "cong": 2,
+      "cong": 3,
       "sam": 1,
       "semeton": 1
     },
@@ -6436,24 +6787,24 @@ export const LEARNED: AnswerCounts = {
       "semeton": 1
     },
     "jogja": {
-      "bro": 30,
-      "dab": 43,
-      "skip": 27,
-      "ndes": 26,
-      "rek": 6,
+      "bro": 33,
+      "dab": 44,
+      "skip": 29,
+      "ndes": 30,
+      "rek": 7,
       "sam": 2
     },
     "kaltim": {
       "bro": 3
     },
     "kediri": {
-      "skip": 29,
-      "rek": 20,
+      "skip": 31,
+      "rek": 21,
       "dab": 9,
-      "ndes": 9,
+      "ndes": 10,
       "cong": 2,
       "sam": 7,
-      "bro": 15
+      "bro": 16
     },
     "lampung": {
       "bro": 3,
@@ -6463,16 +6814,19 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "madura": {
-      "cong": 2,
-      "bro": 1
+      "cong": 3,
+      "bro": 2
     },
     "malang": {
-      "sam": 43,
+      "sam": 47,
       "skip": 3,
-      "rek": 29,
+      "rek": 37,
       "bro": 5,
-      "ndes": 2,
+      "ndes": 3,
       "dab": 1
+    },
+    "manado": {
+      "sam": 1
     },
     "medan": {
       "bro": 1
@@ -6490,39 +6844,40 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "semarang": {
-      "ndes": 34,
-      "skip": 16,
-      "bro": 17,
+      "ndes": 36,
+      "skip": 17,
+      "bro": 19,
       "dab": 4,
-      "rek": 3,
+      "rek": 4,
       "cong": 1
     },
     "serang": {
       "dab": 1,
-      "bro": 4
+      "bro": 4,
+      "skip": 1
     },
     "solo": {
       "skip": 18,
       "rek": 4,
       "sam": 2,
-      "dab": 9,
-      "ndes": 13,
-      "bro": 16
+      "dab": 10,
+      "ndes": 15,
+      "bro": 17
     },
     "surabaya": {
-      "rek": 134,
-      "skip": 19,
-      "bro": 16,
-      "ndes": 6,
-      "sam": 2,
+      "rek": 162,
+      "skip": 21,
+      "bro": 19,
+      "ndes": 8,
+      "sam": 3,
       "dab": 3,
       "semeton": 1
     },
     "tapalkuda": {
-      "rek": 25,
-      "skip": 8,
-      "cong": 7,
-      "dab": 1,
+      "rek": 27,
+      "skip": 10,
+      "cong": 8,
+      "dab": 3,
       "bro": 3
     },
     "ternate": {
@@ -6531,7 +6886,7 @@ export const LEARNED: AnswerCounts = {
   },
   "sapaan-luar": {
     "aceh": {
-      "wal": 1,
+      "wal": 2,
       "lae": 4
     },
     "ambon": {
@@ -6539,10 +6894,14 @@ export const LEARNED: AnswerCounts = {
       "kanti": 1
     },
     "bali": {
-      "skip": 10
+      "skip": 12,
+      "none": 2,
+      "lae": 1
     },
     "bandung": {
-      "skip": 10,
+      "skip": 13,
+      "cappo": 1,
+      "tamang": 1,
       "none": 8,
       "lae": 1,
       "wal": 1,
@@ -6550,13 +6909,13 @@ export const LEARNED: AnswerCounts = {
       "ces": 1
     },
     "bangka": {
-      "kanti": 4,
+      "kanti": 5,
       "lae": 1
     },
     "banjarmasin": {
-      "sanak": 16,
-      "skip": 6,
-      "wal": 17,
+      "sanak": 20,
+      "skip": 7,
+      "wal": 21,
       "none": 6,
       "tamang": 2,
       "ces": 2
@@ -6570,11 +6929,11 @@ export const LEARNED: AnswerCounts = {
     "batam": {
       "lae": 3,
       "none": 2,
-      "skip": 5
+      "skip": 6
     },
     "bengkulu": {
       "skip": 3,
-      "sanak": 6,
+      "sanak": 7,
       "kanti": 1
     },
     "cirebon": {
@@ -6589,35 +6948,35 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "lae": 4,
-      "none": 38,
+      "none": 46,
       "ces": 2,
       "sanak": 2,
-      "skip": 26,
+      "skip": 35,
       "tamang": 2
     },
     "jambi": {
-      "kanti": 14,
-      "ces": 1,
+      "kanti": 17,
+      "ces": 2,
+      "lae": 3,
       "skip": 4,
       "sanak": 1,
-      "lae": 2,
       "cappo": 1
     },
     "jogja": {
       "none": 6,
-      "skip": 1,
+      "skip": 3,
       "lae": 1
     },
     "kaltim": {
-      "none": 11,
-      "ces": 46,
-      "wal": 14,
+      "none": 13,
+      "ces": 56,
+      "wal": 16,
       "sanak": 3,
-      "skip": 13,
+      "skip": 15,
       "cappo": 1
     },
     "kediri": {
-      "skip": 1,
+      "skip": 2,
       "none": 1,
       "ces": 1
     },
@@ -6637,19 +6996,19 @@ export const LEARNED: AnswerCounts = {
     "makassar": {
       "skip": 4,
       "cappo": 5,
-      "none": 3
+      "none": 4
     },
     "malang": {
       "none": 2,
       "skip": 2
     },
     "manado": {
-      "tamang": 15,
+      "tamang": 17,
       "none": 1,
       "cappo": 1
     },
     "medan": {
-      "skip": 7,
+      "skip": 8,
       "lae": 14,
       "none": 5
     },
@@ -6657,22 +7016,22 @@ export const LEARNED: AnswerCounts = {
       "none": 2
     },
     "padang": {
+      "sanak": 10,
       "skip": 2,
-      "lae": 2,
-      "sanak": 7,
+      "lae": 3,
       "none": 2,
       "kanti": 1
     },
     "palangkaraya": {
+      "skip": 6,
       "wal": 7,
-      "skip": 3,
-      "sanak": 5
+      "sanak": 6
     },
     "palembang": {
       "sanak": 2,
-      "kanti": 15,
-      "skip": 7,
-      "none": 4,
+      "kanti": 17,
+      "skip": 10,
+      "none": 6,
       "lae": 3,
       "ces": 5,
       "cappo": 1
@@ -6698,26 +7057,27 @@ export const LEARNED: AnswerCounts = {
       "ces": 1
     },
     "semarang": {
-      "skip": 4,
+      "skip": 6,
       "none": 2,
       "sanak": 1
     },
     "serang": {
-      "none": 6,
+      "none": 7,
       "lae": 1,
-      "skip": 3,
+      "skip": 4,
       "sanak": 1
     },
     "solo": {
       "skip": 3,
-      "none": 4
+      "none": 5
     },
     "surabaya": {
-      "none": 2,
-      "skip": 2
+      "none": 4,
+      "skip": 5
     },
     "ternate": {
-      "none": 1
+      "none": 1,
+      "tamang": 1
     }
   },
   "sarapan": {
@@ -6731,12 +7091,13 @@ export const LEARNED: AnswerCounts = {
     },
     "bali": {
       "skip": 1,
-      "kuning": 4,
+      "kuning": 6,
       "lontong": 1,
-      "uduk": 3
+      "uduk": 4,
+      "pecel": 1
     },
     "bandung": {
-      "uduk": 13,
+      "uduk": 15,
       "pempek": 2,
       "rebus": 2,
       "skip": 2,
@@ -6746,8 +7107,8 @@ export const LEARNED: AnswerCounts = {
     },
     "bangka": {
       "bakmi": 4,
-      "pempek": 4,
-      "uduk": 3,
+      "pempek": 5,
+      "uduk": 4,
       "skip": 1
     },
     "banjarmasin": {
@@ -6759,13 +7120,13 @@ export const LEARNED: AnswerCounts = {
     },
     "banyumas": {
       "pecel": 2,
-      "uduk": 4,
+      "uduk": 5,
       "kuning": 2
     },
     "batam": {
-      "lontong": 9,
-      "gemuk": 6,
-      "uduk": 9,
+      "lontong": 10,
+      "gemuk": 7,
+      "uduk": 11,
       "pempek": 1,
       "pecel": 1,
       "skip": 1
@@ -6774,6 +7135,7 @@ export const LEARNED: AnswerCounts = {
       "uduk": 3,
       "lontong": 6,
       "skip": 1,
+      "pempek": 1,
       "gemuk": 1
     },
     "cirebon": {
@@ -6786,31 +7148,32 @@ export const LEARNED: AnswerCounts = {
       "bakmi": 1
     },
     "jabodetabek": {
-      "uduk": 124,
+      "uduk": 139,
       "bakmi": 13,
-      "kuning": 21,
-      "lontong": 10,
-      "skip": 12,
+      "kuning": 23,
+      "lontong": 13,
+      "skip": 13,
       "pecel": 10,
       "rebus": 3,
       "pempek": 2,
-      "gemuk": 2
+      "gemuk": 3
     },
     "jambi": {
-      "gemuk": 14,
+      "gemuk": 15,
       "pempek": 3,
-      "kuning": 1,
+      "kuning": 2,
       "uduk": 1,
-      "lontong": 3,
+      "lontong": 4,
+      "skip": 1,
       "rebus": 1
     },
     "jogja": {
       "rebus": 1,
       "skip": 1,
-      "pecel": 4,
+      "pecel": 5,
       "pempek": 1,
       "gemuk": 1,
-      "uduk": 2
+      "uduk": 3
     },
     "kaltim": {
       "kuning": 10,
@@ -6829,9 +7192,9 @@ export const LEARNED: AnswerCounts = {
       "uduk": 1
     },
     "lampung": {
-      "uduk": 10,
-      "lontong": 1,
-      "skip": 2
+      "uduk": 11,
+      "skip": 3,
+      "lontong": 1
     },
     "lombok": {
       "uduk": 1,
@@ -6840,11 +7203,12 @@ export const LEARNED: AnswerCounts = {
     "madura": {
       "gemuk": 1,
       "uduk": 1,
-      "pecel": 3
+      "pecel": 3,
+      "skip": 1
     },
     "makassar": {
-      "kuning": 24,
-      "uduk": 10,
+      "kuning": 26,
+      "uduk": 11,
       "rebus": 2,
       "skip": 2
     },
@@ -6853,12 +7217,13 @@ export const LEARNED: AnswerCounts = {
     },
     "manado": {
       "uduk": 1,
+      "lontong": 1,
       "kuning": 6
     },
     "medan": {
       "lontong": 11,
       "bakmi": 4,
-      "uduk": 7,
+      "uduk": 8,
       "skip": 2,
       "gemuk": 2,
       "kuning": 1
@@ -6867,23 +7232,25 @@ export const LEARNED: AnswerCounts = {
       "uduk": 2
     },
     "padang": {
-      "uduk": 2,
-      "lontong": 11,
+      "lontong": 14,
+      "uduk": 4,
       "skip": 2,
       "gemuk": 1,
       "pempek": 1,
       "bakmi": 1
     },
     "palangkaraya": {
-      "pecel": 1,
-      "kuning": 3
+      "kuning": 4,
+      "pecel": 1
     },
     "palembang": {
-      "pempek": 35,
-      "gemuk": 10,
-      "lontong": 1,
+      "pempek": 38,
+      "gemuk": 12,
+      "skip": 1,
+      "lontong": 2,
+      "uduk": 3,
       "kuning": 1,
-      "uduk": 1
+      "pecel": 1
     },
     "papua": {
       "kuning": 1,
@@ -6893,39 +7260,42 @@ export const LEARNED: AnswerCounts = {
       "skip": 1
     },
     "pekanbaru": {
-      "uduk": 4,
+      "uduk": 6,
+      "lontong": 15,
       "skip": 1,
-      "lontong": 10,
       "gemuk": 2
     },
     "pontianak": {
-      "kuning": 20,
+      "kuning": 22,
       "skip": 5,
       "lontong": 3,
       "bakmi": 2,
-      "uduk": 10,
+      "uduk": 12,
       "rebus": 1
     },
     "semarang": {
       "lontong": 1,
       "kuning": 1,
-      "pecel": 2,
+      "pecel": 4,
       "skip": 1,
-      "uduk": 1
+      "uduk": 3
     },
     "serang": {
       "lontong": 3,
       "rebus": 1,
-      "uduk": 5,
+      "uduk": 6,
       "kuning": 1
     },
     "solo": {
       "uduk": 2,
-      "pecel": 2,
+      "pecel": 3,
       "skip": 1
     },
     "surabaya": {
-      "pecel": 1
+      "pecel": 2,
+      "uduk": 1,
+      "rebus": 1,
+      "kuning": 1
     },
     "tapalkuda": {
       "uduk": 2
@@ -6935,6 +7305,9 @@ export const LEARNED: AnswerCounts = {
     }
   },
   "sarapan-jawa": {
+    "aceh": {
+      "none": 1
+    },
     "ambon": {
       "jamblang": 1,
       "nasi-ayam": 1
@@ -6942,25 +7315,26 @@ export const LEARNED: AnswerCounts = {
     "bali": {
       "pecel": 1,
       "gudeg": 1,
-      "none": 7,
+      "none": 8,
       "jamblang": 1
     },
     "bandung": {
-      "none": 16,
+      "none": 17,
+      "gudeg": 1,
       "jamblang": 2,
-      "nasi-ayam": 1,
-      "liwet": 1
+      "liwet": 2,
+      "nasi-ayam": 1
     },
     "bangka": {
       "none": 1
     },
     "banjarmasin": {
-      "none": 1
+      "none": 2
     },
     "banyumas": {
-      "none": 63,
-      "jamblang": 10,
-      "sroto": 21,
+      "none": 72,
+      "jamblang": 13,
+      "sroto": 28,
       "pecel": 4,
       "gudeg": 1
     },
@@ -6969,21 +7343,22 @@ export const LEARNED: AnswerCounts = {
       "liwet": 1
     },
     "cirebon": {
-      "jamblang": 24,
+      "jamblang": 25,
       "none": 11
     },
     "jabodetabek": {
-      "none": 78,
+      "none": 83,
       "liwet": 1,
       "gudeg": 2,
       "pecel": 1,
       "puyung": 1
     },
     "jogja": {
-      "sroto": 32,
-      "none": 80,
-      "gudeg": 57,
+      "sroto": 35,
+      "none": 94,
+      "gudeg": 65,
       "pecel": 5,
+      "nasi-ayam": 1,
       "liwet": 3
     },
     "kaltim": {
@@ -6991,12 +7366,12 @@ export const LEARNED: AnswerCounts = {
       "serpang": 1
     },
     "kediri": {
-      "pecel": 104,
-      "none": 9,
+      "pecel": 110,
+      "none": 11,
       "gudeg": 1
     },
     "lampung": {
-      "none": 12
+      "none": 13
     },
     "lombok": {
       "none": 1,
@@ -7004,13 +7379,13 @@ export const LEARNED: AnswerCounts = {
       "liwet": 1
     },
     "madura": {
-      "pecel": 1,
+      "pecel": 2,
       "serpang": 1,
       "gudeg": 1
     },
     "malang": {
       "none": 8,
-      "pecel": 42,
+      "pecel": 43,
       "nasi-ayam": 1
     },
     "medan": {
@@ -7020,33 +7395,33 @@ export const LEARNED: AnswerCounts = {
       "pecel": 1
     },
     "semarang": {
-      "nasi-ayam": 18,
-      "none": 75,
-      "pecel": 30,
-      "sroto": 12,
-      "liwet": 5,
+      "nasi-ayam": 19,
+      "none": 80,
+      "pecel": 32,
+      "sroto": 13,
+      "liwet": 6,
       "gudeg": 2
     },
     "serang": {
-      "none": 10,
+      "none": 11,
       "liwet": 1
     },
     "solo": {
-      "liwet": 33,
-      "pecel": 30,
-      "none": 18,
-      "sroto": 11
+      "liwet": 38,
+      "pecel": 32,
+      "none": 22,
+      "sroto": 12
     },
     "surabaya": {
-      "none": 23,
-      "pecel": 79,
-      "nasi-ayam": 1,
+      "none": 26,
+      "pecel": 82,
+      "nasi-ayam": 2,
       "gudeg": 1,
       "sroto": 1
     },
     "tapalkuda": {
-      "pecel": 29,
-      "none": 8,
+      "pecel": 31,
+      "none": 9,
       "nasi-ayam": 1,
       "serpang": 1
     }
@@ -7060,30 +7435,30 @@ export const LEARNED: AnswerCounts = {
       "ayam": 2
     },
     "bandung": {
-      "ayam": 33,
+      "ayam": 37,
       "kambing": 1,
       "bebek": 1,
       "sapi": 1
     },
     "bangka": {
-      "ayam": 3
+      "ayam": 4
     },
     "banjarmasin": {
       "skip": 1,
       "ayam": 1
     },
     "banyumas": {
-      "ayam": 10,
+      "ayam": 12,
       "kambing": 2
     },
     "bengkulu": {
-      "padang": 3
+      "padang": 4
     },
     "cirebon": {
       "ayam": 2
     },
     "jabodetabek": {
-      "ayam": 69,
+      "ayam": 70,
       "sapi": 1,
       "padang": 5,
       "skip": 1,
@@ -7093,17 +7468,17 @@ export const LEARNED: AnswerCounts = {
     },
     "jambi": {
       "padang": 4,
-      "ayam": 2,
+      "ayam": 3,
       "sapi": 1
     },
     "jogja": {
-      "ayam": 41,
+      "ayam": 42,
       "sapi": 2,
       "padang": 1,
       "kambing": 1
     },
     "kediri": {
-      "ayam": 12,
+      "ayam": 13,
       "kambing": 3,
       "skip": 1
     },
@@ -7112,18 +7487,20 @@ export const LEARNED: AnswerCounts = {
     },
     "madura": {
       "ayam": 2,
+      "skip": 1,
       "sapi": 1
     },
     "malang": {
       "ayam": 2
     },
     "padang": {
+      "kambing": 1,
       "padang": 1
     },
     "palembang": {
-      "ayam": 12,
+      "ayam": 13,
       "kambing": 2,
-      "padang": 2
+      "padang": 3
     },
     "papua": {
       "ayam": 1
@@ -7135,35 +7512,39 @@ export const LEARNED: AnswerCounts = {
       "ayam": 1
     },
     "semarang": {
-      "ayam": 15,
+      "ayam": 16,
       "kambing": 2
     },
     "serang": {
       "ayam": 7
     },
     "solo": {
-      "ayam": 14,
+      "ayam": 15,
       "padang": 1,
       "kambing": 1
     },
     "surabaya": {
-      "ayam": 20,
+      "ayam": 25,
       "skip": 3
     },
     "tapalkuda": {
-      "ayam": 14,
+      "ayam": 17,
       "skip": 1,
       "kambing": 1
     }
   },
   "soto": {
+    "aceh": {
+      "santan": 1
+    },
     "bali": {
       "santan": 1,
-      "kuning": 3,
+      "kuning": 5,
       "banjar": 1
     },
     "bandung": {
-      "kuning": 4,
+      "coto": 1,
+      "kuning": 5,
       "skip": 4,
       "santan": 2
     },
@@ -7173,13 +7554,17 @@ export const LEARNED: AnswerCounts = {
       "kuning": 3
     },
     "banyumas": {
-      "bening": 9,
+      "bening": 11,
       "banjar": 1,
       "kuning": 6
     },
     "batam": {
       "skip": 1,
+      "bening": 1,
       "kuning": 1,
+      "santan": 1
+    },
+    "bengkulu": {
       "santan": 1
     },
     "cirebon": {
@@ -7195,15 +7580,16 @@ export const LEARNED: AnswerCounts = {
       "santan": 11,
       "skip": 5,
       "banjar": 2,
-      "kuning": 11,
-      "bening": 5,
+      "kuning": 13,
+      "bening": 6,
       "coto": 1
     },
     "jambi": {
-      "santan": 1
+      "santan": 1,
+      "bening": 1
     },
     "jogja": {
-      "bening": 30,
+      "bening": 34,
       "santan": 2,
       "kuning": 6,
       "skip": 1,
@@ -7212,14 +7598,14 @@ export const LEARNED: AnswerCounts = {
     "kaltim": {
       "banjar": 8,
       "kuning": 3,
-      "bening": 5,
+      "bening": 6,
       "coto": 2,
       "skip": 3
     },
     "kediri": {
-      "kuning": 24,
+      "kuning": 28,
       "santan": 6,
-      "bening": 14
+      "bening": 16
     },
     "kendari": {
       "coto": 2,
@@ -7233,6 +7619,7 @@ export const LEARNED: AnswerCounts = {
     },
     "makassar": {
       "kuning": 5,
+      "bening": 1,
       "coto": 2,
       "skip": 1,
       "banjar": 1
@@ -7242,26 +7629,28 @@ export const LEARNED: AnswerCounts = {
       "banjar": 1
     },
     "manado": {
-      "kuning": 4,
+      "kuning": 5,
       "skip": 1
     },
     "medan": {
-      "santan": 6,
+      "santan": 7,
       "bening": 1,
       "kuning": 1
     },
     "padang": {
-      "bening": 3,
+      "banjar": 2,
+      "bening": 5,
       "kuning": 1,
       "skip": 2,
-      "santan": 1,
-      "banjar": 1
+      "santan": 1
     },
     "palangkaraya": {
+      "bening": 1,
       "banjar": 2,
       "kuning": 1
     },
     "palembang": {
+      "bening": 1,
       "banjar": 1,
       "kuning": 1,
       "skip": 1
@@ -7284,8 +7673,8 @@ export const LEARNED: AnswerCounts = {
       "bening": 2
     },
     "semarang": {
-      "kuning": 12,
-      "bening": 15,
+      "kuning": 14,
+      "bening": 18,
       "santan": 2,
       "banjar": 2,
       "skip": 2
@@ -7296,17 +7685,17 @@ export const LEARNED: AnswerCounts = {
       "bening": 1
     },
     "solo": {
-      "bening": 31,
-      "kuning": 6,
+      "bening": 34,
+      "kuning": 7,
       "skip": 1
     },
     "surabaya": {
-      "kuning": 19,
+      "kuning": 31,
       "bening": 2,
       "skip": 1
     },
     "tapalkuda": {
-      "kuning": 6,
+      "kuning": 9,
       "santan": 1,
       "skip": 1
     }
@@ -7315,6 +7704,9 @@ export const LEARNED: AnswerCounts = {
     "bandung": {
       "kembalian": 7
     },
+    "bangka": {
+      "kembalian": 1
+    },
     "banjarmasin": {
       "kembalian": 1
     },
@@ -7322,28 +7714,28 @@ export const LEARNED: AnswerCounts = {
       "kembalian": 1
     },
     "batam": {
-      "kembalian": 1
+      "kembalian": 2
     },
     "jabodetabek": {
-      "kembalian": 126,
-      "susuk": 3
+      "kembalian": 158,
+      "susuk": 5
     },
     "jogja": {
-      "kembalian": 3
+      "kembalian": 5
     },
     "kediri": {
       "kembalian": 1,
       "susuk": 1
     },
     "lampung": {
-      "susuk": 11,
-      "kembalian": 2
+      "susuk": 16,
+      "kembalian": 3
     },
     "lombok": {
       "kembalian": 1
     },
     "malang": {
-      "kembalian": 1
+      "kembalian": 2
     },
     "ntt": {
       "kembalian": 2
@@ -7351,21 +7743,29 @@ export const LEARNED: AnswerCounts = {
     "padang": {
       "kembalian": 1
     },
+    "palembang": {
+      "susuk": 2,
+      "kembalian": 1
+    },
+    "palu": {
+      "kembalian": 1
+    },
     "pekanbaru": {
       "kembalian": 1
     },
     "semarang": {
-      "kembalian": 2,
+      "kembalian": 3,
       "susuk": 1
     },
     "serang": {
-      "kembalian": 13
+      "kembalian": 15
     },
     "solo": {
       "kembalian": 1
     },
     "surabaya": {
-      "susuk": 1
+      "susuk": 1,
+      "kembalian": 1
     }
   },
   "tahu-isi": {
@@ -7374,22 +7774,23 @@ export const LEARNED: AnswerCounts = {
     },
     "bali": {
       "brontak": 1,
-      "isi": 5
+      "isi": 6
     },
     "bandung": {
-      "gehu": 246,
-      "isi": 20,
+      "gehu": 295,
+      "isi": 21,
       "susur": 1
     },
     "bangka": {
-      "gehu": 1
+      "gehu": 1,
+      "skip": 1
     },
     "banjarmasin": {
       "gehu": 1
     },
     "banyumas": {
-      "brontak": 43,
-      "isi": 34,
+      "brontak": 52,
+      "isi": 39,
       "susur": 7,
       "skip": 6
     },
@@ -7404,8 +7805,8 @@ export const LEARNED: AnswerCounts = {
       "brontak": 1
     },
     "jabodetabek": {
-      "gehu": 50,
-      "isi": 115,
+      "gehu": 56,
+      "isi": 137,
       "brontak": 7,
       "skip": 1,
       "susur": 2
@@ -7415,37 +7816,41 @@ export const LEARNED: AnswerCounts = {
       "isi": 1
     },
     "jogja": {
-      "isi": 22,
+      "isi": 26,
       "gehu": 2,
-      "susur": 20,
-      "brontak": 8
+      "susur": 21,
+      "brontak": 10
     },
     "kaltim": {
       "skip": 1,
       "isi": 1
     },
     "kediri": {
-      "isi": 4,
+      "isi": 5,
       "brontak": 1
     },
     "lampung": {
-      "isi": 5
+      "isi": 6
     },
     "lombok": {
       "isi": 2,
       "gehu": 1
     },
     "malang": {
-      "brontak": 1
+      "brontak": 1,
+      "isi": 1
     },
     "medan": {
-      "isi": 2
+      "isi": 3
     },
     "padang": {
       "isi": 1
     },
     "palembang": {
-      "isi": 2
+      "isi": 6
+    },
+    "palu": {
+      "isi": 1
     },
     "papua": {
       "gehu": 1
@@ -7455,25 +7860,25 @@ export const LEARNED: AnswerCounts = {
       "gehu": 1
     },
     "semarang": {
-      "isi": 19,
-      "susur": 14,
+      "isi": 21,
+      "susur": 15,
       "gehu": 1,
       "brontak": 1,
       "skip": 1
     },
     "serang": {
       "gehu": 9,
-      "isi": 13
+      "isi": 15
     },
     "solo": {
       "gehu": 1,
       "brontak": 1,
-      "isi": 11,
+      "isi": 12,
       "susur": 2
     },
     "surabaya": {
-      "brontak": 1,
-      "isi": 3,
+      "brontak": 2,
+      "isi": 4,
       "susur": 1
     },
     "tapalkuda": {
@@ -7482,19 +7887,22 @@ export const LEARNED: AnswerCounts = {
     }
   },
   "taksi": {
-    "ambon": {
-      "angkot": 1,
-      "argo": 2,
-      "skip": 1,
+    "aceh": {
       "online": 1
     },
+    "ambon": {
+      "angkot": 2,
+      "argo": 2,
+      "skip": 1,
+      "online": 2
+    },
     "bali": {
-      "online": 5,
-      "argo": 4
+      "online": 7,
+      "argo": 5
     },
     "bandung": {
-      "online": 4,
-      "argo": 3
+      "argo": 4,
+      "online": 4
     },
     "banjarmasin": {
       "angkot": 1,
@@ -7511,18 +7919,19 @@ export const LEARNED: AnswerCounts = {
     "bengkulu": {
       "angkot": 2,
       "online": 1,
-      "argo": 1
+      "argo": 2
     },
     "gorontalo": {
       "online": 1
     },
     "jabodetabek": {
-      "online": 27,
+      "online": 28,
       "argo": 19,
       "skip": 1
     },
     "jambi": {
-      "online": 2
+      "online": 3,
+      "travel": 1
     },
     "jogja": {
       "online": 4,
@@ -7530,13 +7939,13 @@ export const LEARNED: AnswerCounts = {
     },
     "kaltim": {
       "skip": 3,
-      "online": 5,
+      "online": 6,
       "argo": 3,
       "angkot": 7,
       "travel": 1
     },
     "kediri": {
-      "online": 2
+      "online": 3
     },
     "kendari": {
       "argo": 1,
@@ -7559,7 +7968,7 @@ export const LEARNED: AnswerCounts = {
       "online": 1
     },
     "medan": {
-      "online": 2,
+      "online": 3,
       "travel": 1,
       "argo": 1
     },
@@ -7573,13 +7982,16 @@ export const LEARNED: AnswerCounts = {
     "palangkaraya": {
       "argo": 1
     },
+    "palembang": {
+      "travel": 1
+    },
     "palu": {
       "angkot": 1,
       "argo": 1
     },
     "papua": {
-      "online": 3,
-      "angkot": 7,
+      "online": 4,
+      "angkot": 8,
       "skip": 1,
       "travel": 1
     },
@@ -7604,7 +8016,8 @@ export const LEARNED: AnswerCounts = {
       "online": 2
     },
     "surabaya": {
-      "online": 3
+      "online": 3,
+      "argo": 1
     },
     "ternate": {
       "online": 1
@@ -7620,25 +8033,26 @@ export const LEARNED: AnswerCounts = {
     },
     "bali": {
       "hajatan": 3,
-      "macet": 1,
+      "macet": 3,
       "skip": 1
     },
     "bandung": {
-      "macet": 20,
+      "macet": 24,
       "hajatan": 3,
       "banjir": 2,
       "skip": 2,
       "antre": 1
     },
     "bangka": {
-      "hajatan": 1
+      "hajatan": 1,
+      "skip": 1
     },
     "banjarmasin": {
       "macet": 1,
       "hajatan": 1
     },
     "banyumas": {
-      "hajatan": 4,
+      "hajatan": 5,
       "skip": 5,
       "macet": 2,
       "antre": 3
@@ -7657,17 +8071,17 @@ export const LEARNED: AnswerCounts = {
       "macet": 1
     },
     "jabodetabek": {
-      "macet": 355,
-      "skip": 27,
+      "macet": 430,
+      "skip": 35,
       "antre": 12,
-      "banjir": 9,
-      "hajatan": 13,
-      "tol": 4
+      "banjir": 10,
+      "hajatan": 15,
+      "tol": 8
     },
     "jogja": {
-      "skip": 13,
-      "macet": 16,
-      "hajatan": 10,
+      "skip": 15,
+      "macet": 17,
+      "hajatan": 11,
       "tol": 1,
       "banjir": 2,
       "antre": 2
@@ -7678,9 +8092,10 @@ export const LEARNED: AnswerCounts = {
       "banjir": 1
     },
     "kediri": {
-      "hajatan": 5,
+      "hajatan": 6,
       "skip": 1,
-      "macet": 2
+      "banjir": 1,
+      "macet": 3
     },
     "lampung": {
       "skip": 3,
@@ -7695,11 +8110,11 @@ export const LEARNED: AnswerCounts = {
       "macet": 1
     },
     "malang": {
-      "hajatan": 1,
+      "hajatan": 2,
       "macet": 2
     },
     "medan": {
-      "macet": 6
+      "macet": 7
     },
     "ntt": {
       "antre": 1,
@@ -7709,22 +8124,28 @@ export const LEARNED: AnswerCounts = {
       "macet": 4,
       "skip": 1
     },
+    "palembang": {
+      "banjir": 1
+    },
+    "palu": {
+      "skip": 1
+    },
     "pekanbaru": {
-      "skip": 2,
-      "macet": 1
+      "macet": 2,
+      "skip": 2
     },
     "pontianak": {
       "banjir": 1
     },
     "semarang": {
-      "macet": 12,
+      "macet": 13,
       "hajatan": 15,
       "banjir": 2,
-      "skip": 4
+      "skip": 6
     },
     "serang": {
-      "macet": 5,
-      "skip": 5,
+      "macet": 8,
+      "skip": 6,
       "antre": 3,
       "tol": 1,
       "hajatan": 2
@@ -7733,23 +8154,23 @@ export const LEARNED: AnswerCounts = {
       "hajatan": 5,
       "skip": 4,
       "antre": 1,
-      "macet": 3
+      "macet": 5
     },
     "surabaya": {
-      "hajatan": 2,
+      "hajatan": 5,
       "antre": 1,
       "macet": 1,
       "skip": 1
     },
     "tapalkuda": {
       "tol": 1,
-      "hajatan": 1,
+      "hajatan": 2,
       "macet": 1
     }
   },
   "tidak": {
     "aceh": {
-      "kada": 1,
+      "kada": 2,
       "nggak": 1,
       "tak": 2,
       "skip": 1
@@ -7760,16 +8181,16 @@ export const LEARNED: AnswerCounts = {
     },
     "bali": {
       "skip": 1,
-      "nggak": 8,
+      "nggak": 9,
       "ora": 1,
       "beli": 1,
       "timur": 1
     },
     "bandung": {
-      "nggak": 105,
+      "nggak": 141,
+      "skip": 20,
       "ndak": 5,
       "beli": 3,
-      "skip": 11,
       "dak": 2,
       "ora": 1,
       "tak": 1
@@ -7778,35 +8199,36 @@ export const LEARNED: AnswerCounts = {
       "dak": 10,
       "skip": 1,
       "ora": 1,
-      "ndak": 1,
-      "nggak": 1
+      "ndak": 2,
+      "nggak": 2
     },
     "banjarmasin": {
-      "kada": 44,
+      "kada": 51,
+      "ora": 1,
       "nggak": 5,
       "ndak": 1
     },
     "banyumas": {
-      "ora": 36,
+      "ora": 51,
       "beli": 2,
       "ndak": 2,
-      "nggak": 11,
-      "skip": 6,
+      "nggak": 12,
+      "skip": 7,
       "tak": 1
     },
     "batam": {
-      "tak": 11,
-      "nggak": 15,
+      "tak": 13,
+      "nggak": 16,
       "ndak": 1,
       "skip": 1
     },
     "bengkulu": {
       "ndak": 2,
-      "dak": 1,
+      "dak": 2,
       "nggak": 1
     },
     "cirebon": {
-      "beli": 26,
+      "beli": 27,
       "skip": 2,
       "nggak": 3,
       "ndak": 2,
@@ -7814,38 +8236,40 @@ export const LEARNED: AnswerCounts = {
     },
     "jabodetabek": {
       "skip": 12,
-      "nggak": 251,
+      "nggak": 289,
       "ora": 2,
-      "timur": 1,
       "ndak": 14,
+      "timur": 1,
       "beli": 2,
       "dak": 1,
       "tak": 6,
       "kada": 3
     },
     "jambi": {
-      "ndak": 2,
-      "tak": 2,
-      "dak": 2,
+      "kada": 1,
+      "ndak": 3,
+      "tak": 3,
+      "dak": 3,
       "ora": 1
     },
     "jogja": {
-      "ora": 36,
-      "nggak": 28,
+      "ora": 39,
+      "nggak": 31,
       "ndak": 2,
-      "tak": 2
+      "tak": 2,
+      "dak": 1
     },
     "kaltim": {
-      "nggak": 36,
-      "ndak": 22,
-      "kada": 22,
+      "nggak": 38,
+      "ndak": 30,
+      "kada": 24,
       "skip": 4,
       "tak": 2,
       "beli": 1
     },
     "kediri": {
       "ora": 7,
-      "ndak": 3,
+      "ndak": 5,
       "nggak": 4,
       "skip": 1
     },
@@ -7854,7 +8278,7 @@ export const LEARNED: AnswerCounts = {
       "ndak": 1
     },
     "lampung": {
-      "nggak": 16,
+      "nggak": 18,
       "skip": 1
     },
     "lombok": {
@@ -7868,7 +8292,7 @@ export const LEARNED: AnswerCounts = {
     },
     "makassar": {
       "ndak": 3,
-      "nggak": 1,
+      "nggak": 2,
       "kada": 1,
       "skip": 1
     },
@@ -7878,63 +8302,66 @@ export const LEARNED: AnswerCounts = {
       "ndak": 1
     },
     "manado": {
+      "ora": 1,
       "ndak": 1,
       "nggak": 1
     },
     "medan": {
-      "nggak": 17,
+      "nggak": 18,
       "tak": 1,
       "timur": 1,
+      "skip": 1,
       "ora": 1
     },
     "ntt": {
       "nggak": 2
     },
     "padang": {
-      "nggak": 6,
-      "ndak": 26,
+      "ndak": 31,
+      "nggak": 8,
       "dak": 2,
       "kada": 1
     },
     "palangkaraya": {
-      "kada": 11,
+      "kada": 14,
       "nggak": 4
     },
     "palembang": {
-      "dak": 12,
-      "nggak": 2,
-      "tak": 3,
-      "ora": 1
+      "dak": 14,
+      "ora": 3,
+      "nggak": 3,
+      "tak": 3
     },
     "palu": {
-      "ndak": 1
+      "ndak": 1,
+      "nggak": 1
     },
     "papua": {
-      "timur": 8,
+      "timur": 10,
       "nggak": 2,
       "ndak": 1,
       "kada": 1
     },
     "pekanbaru": {
+      "nggak": 6,
       "ndak": 4,
-      "nggak": 5,
-      "tak": 1,
+      "tak": 2,
       "skip": 1
     },
     "pontianak": {
-      "tak": 7,
-      "ndak": 19,
+      "tak": 8,
+      "ndak": 22,
       "nggak": 9,
       "skip": 1
     },
     "semarang": {
-      "nggak": 12,
-      "ora": 21,
+      "nggak": 13,
+      "ora": 22,
       "ndak": 1,
       "skip": 1
     },
     "serang": {
-      "nggak": 11,
+      "nggak": 12,
       "ora": 8,
       "dak": 1,
       "tak": 2,
@@ -7942,18 +8369,19 @@ export const LEARNED: AnswerCounts = {
     },
     "solo": {
       "ora": 8,
-      "nggak": 8,
-      "ndak": 1,
+      "nggak": 9,
+      "ndak": 2,
       "skip": 1
     },
     "surabaya": {
+      "nggak": 6,
       "skip": 1,
-      "nggak": 3,
-      "ora": 6,
+      "ora": 9,
       "ndak": 3
     },
     "tapalkuda": {
       "ndak": 1,
+      "ora": 2,
       "nggak": 4,
       "tak": 1
     },
@@ -7966,29 +8394,30 @@ export const LEARNED: AnswerCounts = {
       "sonde": 1
     },
     "ambon": {
-      "seng": 7,
+      "seng": 9,
       "tra": 1
     },
     "bali": {
-      "none": 6,
-      "sing": 24,
+      "none": 9,
+      "sing": 27,
       "nyanda": 1
     },
     "bandung": {
-      "none": 6,
+      "none": 9,
+      "ndeq": 1,
       "seng": 1,
-      "te": 1,
+      "te": 2,
       "dia": 1
     },
     "banjarmasin": {
-      "none": 3
+      "none": 5
     },
     "banyumas": {
       "nyanda": 1,
       "none": 9
     },
     "batam": {
-      "none": 2,
+      "none": 3,
       "te": 1
     },
     "bengkulu": {
@@ -8002,7 +8431,7 @@ export const LEARNED: AnswerCounts = {
       "none": 1
     },
     "jabodetabek": {
-      "none": 49,
+      "none": 66,
       "nyanda": 1,
       "tra": 1,
       "te": 1,
@@ -8012,10 +8441,10 @@ export const LEARNED: AnswerCounts = {
       "none": 1
     },
     "jogja": {
-      "none": 5
+      "none": 6
     },
     "kaltim": {
-      "none": 6
+      "none": 8
     },
     "kediri": {
       "none": 35,
@@ -8025,25 +8454,25 @@ export const LEARNED: AnswerCounts = {
       "none": 2
     },
     "lampung": {
-      "none": 6
+      "none": 7
     },
     "lombok": {
-      "ndeq": 8,
-      "none": 1
+      "ndeq": 9,
+      "none": 2
     },
     "madura": {
       "ndeq": 1,
-      "none": 1
+      "none": 2
     },
     "makassar": {
       "tra": 1,
       "none": 7
     },
     "malang": {
-      "none": 37
+      "none": 38
     },
     "manado": {
-      "nyanda": 16,
+      "nyanda": 18,
       "te": 1,
       "none": 1
     },
@@ -8052,19 +8481,21 @@ export const LEARNED: AnswerCounts = {
       "tra": 1
     },
     "ntt": {
-      "sonde": 4,
+      "sonde": 6,
       "tra": 1
     },
     "padang": {
-      "none": 5,
+      "none": 6,
       "nyanda": 1,
       "sonde": 1
     },
     "palangkaraya": {
+      "none": 1,
       "dia": 1
     },
     "palembang": {
-      "none": 1
+      "none": 4,
+      "ndeq": 1
     },
     "palu": {
       "te": 2,
@@ -8074,32 +8505,32 @@ export const LEARNED: AnswerCounts = {
       "tra": 1
     },
     "pekanbaru": {
-      "none": 2
+      "none": 3
     },
     "pontianak": {
       "none": 4
     },
     "semarang": {
-      "none": 9
+      "none": 11
     },
     "serang": {
-      "none": 5
+      "none": 7
     },
     "solo": {
-      "none": 3,
+      "none": 4,
       "nyanda": 1
     },
     "surabaya": {
-      "none": 94
+      "none": 101
     },
     "tapalkuda": {
-      "none": 23,
+      "none": 25,
       "sing": 1,
       "ndeq": 2,
       "sonde": 1
     },
     "ternate": {
-      "tra": 1
+      "tra": 2
     }
   },
   "warung": {
@@ -8116,7 +8547,7 @@ export const LEARNED: AnswerCounts = {
     },
     "bandung": {
       "toko": 2,
-      "warung": 8,
+      "warung": 9,
       "skip": 1
     },
     "bangka": {
@@ -8129,7 +8560,7 @@ export const LEARNED: AnswerCounts = {
       "warung": 2
     },
     "batam": {
-      "warung": 5,
+      "warung": 6,
       "kedai": 2,
       "skip": 1
     },
@@ -8145,10 +8576,10 @@ export const LEARNED: AnswerCounts = {
       "kios": 1
     },
     "jabodetabek": {
-      "warung": 32,
-      "toko": 9,
+      "warung": 33,
+      "toko": 10,
       "skip": 3,
-      "kedai": 2,
+      "kedai": 3,
       "kios": 1
     },
     "jambi": {
@@ -8176,9 +8607,9 @@ export const LEARNED: AnswerCounts = {
       "kios": 1
     },
     "makassar": {
-      "warung": 21,
+      "warung": 22,
       "kios": 5,
-      "gadde": 11,
+      "gadde": 14,
       "toko": 3
     },
     "malang": {
@@ -8196,10 +8627,10 @@ export const LEARNED: AnswerCounts = {
       "warung": 1
     },
     "padang": {
-      "warung": 1
+      "warung": 2
     },
     "palembang": {
-      "warung": 1
+      "warung": 2
     },
     "papua": {
       "kios": 1,
@@ -8207,6 +8638,7 @@ export const LEARNED: AnswerCounts = {
       "warung": 1
     },
     "pekanbaru": {
+      "kedai": 1,
       "warung": 2
     },
     "pontianak": {
@@ -8224,6 +8656,9 @@ export const LEARNED: AnswerCounts = {
     "solo": {
       "skip": 1
     },
+    "surabaya": {
+      "toko": 1
+    },
     "tapalkuda": {
       "warung": 2
     }
@@ -8233,52 +8668,54 @@ export const LEARNED: AnswerCounts = {
 export const PLACE_LEARNED: PlaceCounts = {
   "jajan-sby": {
     "gresik": {
-      "pudak": 2,
-      "none": 1
+      "pudak": 4,
+      "none": 1,
+      "udang": 1
     },
     "mojokerto": {
-      "onde": 1,
+      "onde": 2,
       "none": 1
     },
     "sidoarjo": {
       "none": 7,
-      "spikoe": 1,
+      "spikoe": 2,
       "udang": 8,
       "pudak": 1,
-      "onde": 1
+      "onde": 2
     },
     "surabaya": {
-      "udang": 1,
-      "spikoe": 7,
-      "onde": 2
+      "none": 1,
+      "udang": 2,
+      "spikoe": 12,
+      "onde": 3
     }
   },
   "krl-jabo": {
     "bekasi": {
-      "biru": 47,
+      "biru": 56,
       "jarang": 3,
       "mrt": 1
     },
     "bogor": {
-      "merah": 28,
+      "merah": 31,
       "jarang": 2
     },
     "depok": {
-      "merah": 7,
+      "merah": 9,
       "jarang": 2,
       "mrt": 1,
       "biru": 1
     },
     "jakarta": {
-      "jarang": 4,
-      "mrt": 14,
-      "hijau": 12,
-      "biru": 15,
+      "jarang": 8,
+      "mrt": 28,
+      "hijau": 14,
+      "biru": 16,
       "merah": 6
     },
     "tangerang": {
       "jarang": 8,
-      "hijau": 44,
+      "hijau": 54,
       "biru": 1,
       "merah": 1,
       "mrt": 1
@@ -8290,17 +8727,18 @@ export const PLACE_LEARNED: PlaceCounts = {
       "sunda": 1
     },
     "bogor": {
-      "sunda": 20,
+      "sunda": 23,
       "gue": 10
     },
     "depok": {
-      "gue": 8,
-      "sunda": 2
+      "gue": 9,
+      "sunda": 2,
+      "betawi": 1
     },
     "jakarta": {
-      "gue": 24,
+      "gue": 38,
       "sunda": 2,
-      "betawi": 2
+      "betawi": 4
     },
     "tangerang": {
       "gue": 36,
@@ -8309,46 +8747,49 @@ export const PLACE_LEARNED: PlaceCounts = {
   },
   "oleh-oleh-jabo": {
     "bekasi": {
-      "none": 50,
+      "none": 59,
       "asinan": 1
     },
     "bogor": {
-      "asinan": 30
+      "asinan": 33
     },
     "depok": {
-      "asinan": 5,
+      "asinan": 6,
       "none": 2,
-      "belimbing": 4
+      "belimbing": 5
     },
     "jakarta": {
-      "betawi": 10,
-      "none": 35,
-      "asinan": 6
+      "betawi": 14,
+      "none": 51,
+      "asinan": 6,
+      "belimbing": 1
     },
     "tangerang": {
-      "none": 34,
-      "laksa": 18,
+      "none": 41,
+      "laksa": 21,
       "asinan": 3
     }
   },
   "sarapan-sby": {
     "gresik": {
-      "krawu": 3
+      "krawu": 5,
+      "none": 1
     },
     "mojokerto": {
-      "none": 1,
+      "none": 2,
       "krawu": 1
     },
     "sidoarjo": {
       "none": 7,
-      "kupang": 9,
+      "kupang": 11,
       "krawu": 1,
       "komoh": 1
     },
     "surabaya": {
+      "none": 5,
+      "komoh": 1,
       "kupang": 1,
-      "cingur": 7,
-      "none": 2
+      "cingur": 11
     }
   }
 }
