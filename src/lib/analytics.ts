@@ -70,8 +70,8 @@ export function trackVerdict(
   })
 }
 
-export function trackMadeByClick() {
-  capture('made_by_clicked', { game_id: gameId })
+export function trackMadeByClick(from: 'start' | 'result') {
+  capture('made_by_clicked', { game_id: gameId, from })
 }
 
 export function trackReveal(game: GameState, guess: RegionId, stop: string | null) {

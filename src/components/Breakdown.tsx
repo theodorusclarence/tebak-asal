@@ -242,6 +242,7 @@ export function Breakdown({ game, onReplay }: Props) {
             </div>
           )}
         </section>
+        <p className="result__site">tebak-asal.thcl.dev · made by clarence</p>
 
         {wide && share}
       </div>
@@ -337,7 +338,7 @@ export function Breakdown({ game, onReplay }: Props) {
           href="https://theodorusclarence.com/splash?utm_source=tebak-asal&utm_medium=referral&utm_campaign=made-by"
           target="_blank"
           rel="noopener"
-          onClick={trackMadeByClick}
+          onClick={() => trackMadeByClick('result')}
         >
           made by <span className="result__credit-name">clarence</span>
         </a>

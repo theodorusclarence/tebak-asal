@@ -1,4 +1,5 @@
 import { CONFIG } from '../game/engine'
+import { trackMadeByClick } from '../lib/analytics'
 import type { Posterior } from '../game/types'
 import { ArrowIcon } from './icons'
 import { IndonesiaMap } from './IndonesiaMap'
@@ -36,11 +37,18 @@ export function StartScreen({ prior, onStart }: Props) {
       <p className="start__fine">
         Cuma buat seru-seruan. Jawaban kamu disave secara anonim, biar tebakanku makin jago.
         <br />
-        Kodenya open source, cek di{' '}
+        <a
+          href="https://theodorusclarence.com/splash?utm_source=tebak-asal&utm_medium=referral&utm_campaign=made-by&utm_content=start"
+          target="_blank"
+          rel="noopener"
+          onClick={() => trackMadeByClick('start')}
+        >
+          made by clarence
+        </a>
+        {' · '}kodenya open source di{' '}
         <a href="https://github.com/theodorusclarence/tebak-asal" target="_blank" rel="noopener">
           GitHub
         </a>
-        .
       </p>
     </main>
   )

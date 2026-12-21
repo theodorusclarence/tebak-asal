@@ -44,6 +44,14 @@
   color: var(--ink);
   font-weight: 900;
 }
+.result__site {
+  margin-top: -24px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.75;
+}
 
 /* ── Tepat atau meleset? ─────────────────────────────────────────────── */
 
