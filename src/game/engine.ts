@@ -34,7 +34,7 @@ export const CONFIG: {
   /** After the region stops, ask place questions only when the region guess is at least this sure. */
   placeFrom: 0.8,
   /** Most place questions in one game. */
-  maxPlaceQuestions: 3,
+  maxPlaceQuestions: 4,
   /** Stop asking place questions once one place reaches this probability. */
   placeConfidentAt: 0.9,
   /** The reveal names the place from this probability; below it, the region. */

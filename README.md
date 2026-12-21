@@ -14,7 +14,7 @@ No account, no name, no email. The game sends PostHog which option you picked fo
 
 The game runs fully in the browser; a small Worker only answers `/api/stats`. A Bayesian engine starts from a flattened population prior over 38 regions, picks each next question by expected information gain, and stops once one region reaches 95% after at least 8 answers. Newer regions borrow weights from the regions they sound most like (`BASES` in `src/game/questions.ts`) until a question names them.
 
-Some regions go one level down. Once a game settles on Jabodetabek or Surabaya Raya (80% or more), it asks up to three of that region's place questions (`src/game/places.ts`), each picked by information gain over its cities, and the reveal names the city when one reaches 70%. Below that it names the region as before.
+Some regions go one level down. Once a game settles on Jabodetabek, Surabaya Raya or Makassar & Sulsel (80% or more), it asks up to four of that region's place questions (`src/game/places.ts`), each picked by information gain over its cities, and the reveal names the city when one reaches 70%. Below that it names the region as before.
 
 ## Run
 

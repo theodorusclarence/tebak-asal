@@ -11,7 +11,7 @@ import type { Region } from './types'
  * the map's edge that the lasso and the share card's circle run off it.
  */
 export const REGIONS: Region[] = [
-  { id: 'jabodetabek', name: 'Jabodetabek', label: 'Jabodetabek (Jakarta/Bogor/Depok/Tangerang/Bekasi)', towns: ['Jakarta', 'Bogor', 'Depok', 'Tangerang', 'Tangerang Selatan', 'Bekasi', 'Cibinong', 'Cibitung', 'Cikarang', 'Matraman'], population: 33, map: { x: 26.3, y: 28.0 } },
+  { id: 'jabodetabek', name: 'Jabodetabek', label: 'Jabodetabek (Jakarta/Bogor/Depok/Tangerang/Bekasi)', towns: ['Jakarta', 'Bogor', 'Depok', 'Tangerang', 'Tangerang Selatan', 'Tangsel', 'Serpong', 'BSD', 'Bintaro', 'Pamulang', 'Ciputat', 'Bekasi', 'Cibinong', 'Cibitung', 'Cikarang', 'Matraman'], population: 33, map: { x: 26.3, y: 28.0 } },
   { id: 'bandung', name: 'Jawa Barat', label: 'Bandung & Tatar Sunda (Garut/Tasik/Ciamis/Sukabumi/Purwakarta)', towns: ['Bandung', 'Cimahi', 'Garut', 'Tasikmalaya', 'Tasik', 'Ciamis', 'Banjar', 'Pangandaran', 'Sukabumi', 'Cianjur', 'Sumedang', 'Purwakarta', 'Karawang', 'Subang', 'Majalengka', 'Kuningan'], population: 8.8, map: { x: 27.9, y: 29.5 } },
   { id: 'jogja', name: 'Jogja', label: 'Jogja (DIY, Magelang, Klaten, Purworejo)', towns: ['Jogja', 'Yogyakarta', 'Sleman', 'Bantul', 'Gunungkidul', 'Kulon Progo', 'Magelang', 'Temanggung', 'Klaten', 'Purworejo'], population: 3.8, map: { x: 33.8, y: 31.5 } },
   { id: 'semarang', name: 'Semarang & Pantura', label: 'Semarang & Pantura Jateng (Salatiga/Kendal/Demak/Kudus)', towns: ['Semarang', 'Ungaran', 'Salatiga', 'Kendal', 'Demak', 'Kudus', 'Pati', 'Jepara', 'Rembang', 'Blora', 'Grobogan', 'Purwodadi', 'Pekalongan', 'Batang'], population: 6.2, map: { x: 33.9, y: 29.7 } },
@@ -27,7 +27,7 @@ export const REGIONS: Region[] = [
   { id: 'palembang', name: 'Sumsel', label: 'Palembang & Sumsel (Prabumulih/Ogan/Banyuasin)', towns: ['Palembang', 'Prabumulih', 'Banyuasin', 'Lubuklinggau'], population: 6.0, map: { x: 21.8, y: 21.2 } },
   { id: 'pekanbaru', name: 'Pekanbaru', label: 'Pekanbaru (Riau daratan)', population: 1.9, map: { x: 14.8, y: 13.7 } },
   { id: 'lampung', name: 'Lampung', label: 'Lampung', towns: ['Bandar Lampung', 'Metro'], population: 9.2, map: { x: 22.9, y: 26.4 } },
-  { id: 'makassar', name: 'Makassar', label: 'Makassar & sekitarnya', towns: ['Makassar', 'Gowa', 'Maros', 'Parepare', 'Bone', 'Enrekang', 'Palopo', 'Luwu'], population: 2.9, map: { x: 53.1, y: 25.8 } },
+  { id: 'makassar', name: 'Makassar', label: 'Makassar & Sulsel (Gowa/Maros/Bone/Palopo/Toraja)', towns: ['Makassar', 'Gowa', 'Maros', 'Takalar', 'Pangkep', 'Parepare', 'Bone', 'Wajo', 'Soppeng', 'Sidrap', 'Pinrang', 'Barru', 'Sinjai', 'Bulukumba', 'Enrekang', 'Palopo', 'Luwu', 'Luwu Timur', 'Luwu Utara', 'Tana Toraja', 'Toraja Utara'], population: 2.9, map: { x: 53.1, y: 25.8 } },
   { id: 'manado', name: 'Manado', label: 'Manado & Minahasa', population: 1.5, map: { x: 64.6, y: 11.7 } },
   { id: 'pontianak', name: 'Pontianak', label: 'Pontianak', towns: ['Pontianak', 'Singkawang', 'Sambas', 'Sintang', 'Ketapang'], population: 1.5, map: { x: 31.6, y: 14.9 } },
   { id: 'banjarmasin', name: 'Kalsel', label: 'Banjarmasin & Kalsel (Banjarbaru/Martapura)', towns: ['Banjarmasin', 'Banjarbaru', 'Martapura', 'Pelaihari'], population: 2.4, map: { x: 42.8, y: 21.9 } },

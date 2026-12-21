@@ -81,12 +81,19 @@ const PLACE_CHEER: Record<string, string> = {
   depok: 'Belimbing sama macetnya Margonda emang nggak asing buat kamu.',
   tangerang: 'Laksa sama Commuter Line Tangerang emang udah akrab banget sama kamu.',
   bekasi: 'Bekasi bukan planet lain, kan? Commuter Line Cikarang kamu ketahuan.',
+  tangsel: 'BSD, Bintaro, sama KRL Rangkasbitung emang udah akrab banget sama kamu.',
   surabaya: 'Rujak cingur, lontong balap, sama “rek” kamu nggak bisa ditutupin.',
   sidoarjo: 'Lontong kupang sama kerupuk udang kamu kebaca dari jauh.',
   gresik: 'Nasi krawu sama pudak kamu kebaca dari jauh.',
   mojokerto: 'Onde-onde Mojokerto kamu kebaca dari jauh.',
   pasuruan: 'Bipang sama rawon komoh kamu kebaca dari jauh.',
   lamongan: 'Wingko Babat sama soto Lamongan kamu kebaca dari jauh.',
+  makassar: 'Coto, pisang epe, sama sore di Losari emang nggak bisa jauh dari kamu.',
+  gowa: 'Tenteng Malino sama bahasa Makassar kamu kebaca dari jauh.',
+  maros: 'Roti Maros kamu kebaca dari jauh.',
+  bugis: 'Barobbo, nasu palekko, sama bahasa Bugis kamu kebaca dari jauh.',
+  luwu: 'Kapurung sama bahasa Tae’ kamu kebaca dari jauh.',
+  toraja: 'Pa’piong sama kopi Toraja kamu kebaca dari jauh.',
 }
 
 /** What the game says once the player confirms the guess: about the named city when there is one. */

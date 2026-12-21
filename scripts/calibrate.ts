@@ -2,7 +2,7 @@
  * Learns answer weights from real games: reads every game's last `game_verdict` from PostHog,
  * counts which option players from each region picked, writes src/game/learned.ts, and reports how
  * real games score with and without those counts (each game held out of its own score). It does the
- * same for place questions, counted by the city players picked inside Jabodetabek or Surabaya Raya.
+ * same for place questions, counted by the city players picked inside a region with cities (src/game/places.ts).
  *
  *   POSTHOG_PERSONAL_API_KEY=phx_… npx tsx scripts/calibrate.ts      key needs query:read
  *   npx tsx scripts/calibrate.ts --file=verdicts.json                [{ actual, answers, other?, place? }, …]
@@ -32,8 +32,10 @@ const TYPED: Record<string, RegionId> = {
 /** Towns that sit inside one of a region's places, lowercased, plus misspellings. Place names map to themselves. */
 const PLACE_TOWNS: Record<string, string> = {
   ...Object.fromEntries(Object.values(PLACES).flatMap((places) => places!.map((place) => [place.name.toLowerCase(), place.id]))),
-  'tangerang selatan': 'tangerang', tangsel: 'tangerang', tanggerang: 'tangerang', cibinong: 'bogor', cibitung: 'bekasi',
+  tangsel: 'tangsel', serpong: 'tangsel', bsd: 'tangsel', bintaro: 'tangsel', pamulang: 'tangsel', ciputat: 'tangsel', tanggerang: 'tangerang', cibinong: 'bogor', cibitung: 'bekasi',
   cikarang: 'bekasi', matraman: 'jakarta', jakar: 'jakarta', jomomerto: 'mojokerto',
+  bone: 'bugis', wajo: 'bugis', soppeng: 'bugis', sidrap: 'bugis', pinrang: 'bugis', parepare: 'bugis', barru: 'bugis', sinjai: 'bugis',
+  palopo: 'luwu', luwu: 'luwu', 'luwu timur': 'luwu', 'luwu utara': 'luwu', 'tana toraja': 'toraja', 'toraja utara': 'toraja',
 }
 
 interface Verdict {
