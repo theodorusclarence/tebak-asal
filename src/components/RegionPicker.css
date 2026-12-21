@@ -1,6 +1,7 @@
 /* ── The field: looks the same whether it opens a dropdown or a drawer ── */
 
 .picker__field {
+  --drop: 3px;
   position: relative;
   display: flex;
   align-items: center;
@@ -10,7 +11,7 @@
   border: 2.5px solid var(--ink);
   border-radius: 14px;
   background: var(--paper);
-  box-shadow: 0 3px 0 var(--ink);
+  box-shadow: 0 var(--drop) 0 var(--ink);
   font-size: 17px;
   font-weight: 800;
   text-align: left;
@@ -23,8 +24,18 @@
     box-shadow 0.12s var(--ease-out);
 }
 .picker__field--button:active {
+  --drop: 1px;
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--ink);
+}
+/* An outline would trace only the box and run into the drop below it, and a second ink line reads as a
+   double border. A highlighter ring hugs both instead. */
+.picker__field--button:focus-visible,
+.picker__field--input:has(.picker__input:focus-visible) {
+  outline: 0;
+  box-shadow:
+    0 var(--drop) 0 var(--ink),
+    0 0 0 5px var(--hl),
+    0 var(--drop) 0 5px var(--hl);
 }
 .picker__placeholder {
   color: var(--ink-soft);
@@ -44,10 +55,6 @@
 .picker__input::placeholder {
   color: var(--ink-soft);
   opacity: 1;
-}
-.picker__field--input:has(.picker__input:focus-visible) {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
 }
 .picker__field--input .picker__input:focus-visible {
   outline: 0;
