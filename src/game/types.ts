@@ -10,6 +10,11 @@ export interface Region {
   name: string
   /** Longer label for pickers, e.g. "Malang Raya (Malang/Batu)" */
   label: string
+  /**
+   * Towns players call home here, from what they typed after "Daerah lain". The picker finds the
+   * region by them, lets a player from the guessed region pick theirs, and calibrate maps typed towns.
+   */
+  towns?: string[]
   /** Relative population weight before flattening. */
   population: number
   /** Map position in the 0–100 × 0–40 viewBox of the Indonesia SVG. */

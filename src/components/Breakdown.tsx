@@ -49,8 +49,11 @@ export function Breakdown({ game, onReplay }: Props) {
 
   const ranking = topRegions(game.posterior, REGIONS.length)
   const podium = ranking.slice(0, 3)
-  // Picking another city of the guessed region keeps the region and says which city.
-  const actualPlace = actual.startsWith('place:') ? PLACES[guess]?.find((p) => `place:${p.id}` === actual) : undefined
+  // Picking another city or town of the guessed region keeps the region and says which one.
+  const picked = actual.startsWith('place:') ? actual.slice(6) : ''
+  const actualPlace = picked
+    ? (PLACES[guess]?.find((p) => p.id === picked) ?? { name: regionOf(guess).towns!.find((t) => t.toLowerCase() === picked)! })
+    : undefined
   const actualRegion: RegionId | '' = actual === OTHER ? '' : actualPlace ? guess : (actual as RegionId | '')
   const actualRank = actualRegion ? ranking.findIndex((r) => r.region === actualRegion) + 1 : 0
 
@@ -194,7 +197,7 @@ export function Breakdown({ game, onReplay }: Props) {
                 <div className="podium" aria-live="polite">
                   <p className="podium__verdict">
                     Ooh, <strong>{actualPlace.name}</strong>.{' '}
-                    {place ? `Masih ${regionName(guess)}, cuma beda kota. Dikit lagi!` : `Sekarang aku baru bisa nebak sampai ${regionName(guess)}. Aku lagi di-improve biar bisa lebih spesifik, sampai ke kotanya.`}
+                    {place ? `Masih ${regionName(guess)}, cuma beda kota. Dikit lagi!` : `Sekarang aku baru bisa nebak sampai ${regionOf(guess).label.split(' (')[0]}. Aku lagi di-improve biar bisa lebih spesifik, sampai ke kotanya.`}
                   </p>
                 </div>
               )}

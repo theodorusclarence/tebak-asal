@@ -21,24 +21,10 @@ import { POSTHOG_HOST, POSTHOG_PROJECT_ID, RENAMED, fetchGuessStats, hogql } fro
 
 const PROJECT_ID = process.env.POSTHOG_PROJECT_ID ?? POSTHOG_PROJECT_ID
 const HOST = process.env.POSTHOG_HOST ?? POSTHOG_HOST
-/** Places players typed after "Daerah lain" that an existing region covers, lowercased without "kabupaten"/"kota". */
+/** Places players typed after "Daerah lain", lowercased: every region's name and towns, plus misspellings. */
 const TYPED: Record<string, RegionId> = {
-  mojokerto: 'surabaya', sidoarjo: 'surabaya', gresik: 'surabaya', pasuruan: 'surabaya',
-  purwakarta: 'bandung', sukabumi: 'bandung', banjar: 'bandung', ciamis: 'bandung', garut: 'bandung', tasikmalaya: 'bandung',
-  cianjur: 'bandung', sumedang: 'bandung',
-  salatiga: 'semarang', kendal: 'semarang', demak: 'semarang', kudus: 'semarang',
-  purworejo: 'jogja', magelang: 'jogja', klaten: 'jogja',
-  kediri: 'kediri', tulungagung: 'kediri', blitar: 'kediri', madiun: 'kediri', ponorogo: 'kediri', nganjuk: 'kediri',
-  trenggalek: 'kediri', magetan: 'kediri', ngawi: 'kediri', pacitan: 'kediri',
-  indramayu: 'cirebon', banjarbaru: 'banjarmasin', martapura: 'banjarmasin', tanjungpinang: 'batam', bintan: 'batam',
-  'palangka raya': 'palangkaraya',
-  jakarta: 'jabodetabek', cibitung: 'jabodetabek', cikarang: 'jabodetabek', matraman: 'jabodetabek',
-  cilegon: 'serang', pandeglang: 'serang', lebak: 'serang',
-  purbalingga: 'banyumas', tegal: 'banyumas', brebes: 'banyumas', kebumen: 'banyumas', cilacap: 'banyumas',
-  banjarnegara: 'banyumas', pemalang: 'banyumas',
-  banyuwangi: 'tapalkuda', jember: 'tapalkuda', situbondo: 'tapalkuda', bondowoso: 'tapalkuda', probolinggo: 'tapalkuda',
-  lumajang: 'tapalkuda',
-  grobogan: 'semarang', luwu: 'makassar', prabumulih: 'palembang', banyuasin: 'palembang',
+  ...Object.fromEntries(REGIONS.flatMap((region) => [region.name, ...(region.towns ?? [])].map((t) => [t.toLowerCase(), region.id]))),
+  tanggerang: 'jabodetabek', jakar: 'jabodetabek', jomomerto: 'surabaya', 'kalimantan utara': 'kaltim',
 }
 
 interface Verdict {
@@ -88,7 +74,7 @@ const optionsOf = new Map(QUESTIONS.map((question) => [question.id, new Set(ques
 
 /** Games with a known home region, keeping only answers to questions and options that still exist. */
 const games = verdicts.flatMap((verdict) => {
-  const typed = (verdict.other ?? '').toLowerCase().replace(/^(kabupaten|kab\.?|kota)\s+/, '').trim()
+  const typed = (verdict.other ?? '').toLowerCase().split(/[,(]/)[0].replace(/^(kabupaten|kab\.?|kota)\s+/, '').replace(/\s+(jawa|jateng|jatim|jabar|kalimantan|sumatera|sulawesi)\b.*$/, '').trim()
   const fromTyped = verdict.actual === 'lainnya' ? (TYPED[typed] ?? (regionIds.has(typed) ? typed : null)) : null
   const actual = fromTyped ?? RENAMED[verdict.actual ?? ''] ?? verdict.actual
   if (!actual || !regionIds.has(actual)) return []

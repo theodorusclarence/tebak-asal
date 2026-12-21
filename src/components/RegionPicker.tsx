@@ -1,6 +1,7 @@
 import { Combobox } from '@base-ui/react/combobox'
 import { Drawer } from '@base-ui/react/drawer'
 import { useMemo, useRef, useState } from 'react'
+import { PLACES } from '../game/places'
 import { REGIONS } from '../game/regions'
 import type { Place, RegionId } from '../game/types'
 import { OTHER } from '../lib/copy'
@@ -24,13 +25,12 @@ interface Option {
 const OPTIONS: Option[] = [
   ...REGIONS.map((r) => {
     const [name, detail = ''] = r.label.split(/ \((.*)\)$/)
-    const cities = detail.replace(/^[^:]*: /, '').split('/')
     return {
       id: r.id,
       name,
       detail: detail.replaceAll('/', ', '),
-      search: `${r.name} ${r.label}`,
-      names: [r.name, name, ...cities].map((n) => n.trim().toLowerCase()),
+      search: `${r.name} ${r.label} ${r.towns?.join(' ') ?? ''}`,
+      names: [r.name, name, ...(r.towns ?? [])].map((n) => n.toLowerCase()),
     }
   }).sort((a, b) => a.name.localeCompare(b.name, 'id')),
   { id: OTHER, name: 'Daerah lain', detail: 'Nggak ada di daftar? Tulis sendiri', search: '', names: [] },
@@ -67,8 +67,21 @@ export function RegionPicker({ id, exclude, places, value, onChange }: Props) {
       search: `${place.name} ${region.name}`,
       names: [place.name.toLowerCase()],
     }))
-    return [...cities, ...OPTIONS.filter((o) => o.id !== exclude)]
-  }, [exclude, places])
+    // The guessed region's other towns join once the player types, so a Madiun player told "Kediri"
+    // finds Madiun instead of sending it as a place the game doesn't know.
+    const known = new Set([...cities.map((c) => c.name), ...(PLACES[exclude] ?? []).map((p) => p.name)])
+    // The picked one stays listed after the search clears, so the field still shows it.
+    const towns = (REGIONS.find((r) => r.id === exclude)!.towns ?? [])
+      .filter((town) => !known.has(town) && (typed || value === `place:${town.toLowerCase()}`))
+      .map((town): Option => ({
+        id: `place:${town.toLowerCase()}`,
+        name: town,
+        detail: region.name,
+        search: town,
+        names: [town.toLowerCase()],
+      }))
+    return [...cities, ...towns, ...OPTIONS.filter((o) => o.id !== exclude)]
+  }, [exclude, places, typed, value])
   const items = useMemo(() => Combobox.createItems(options, { getValue: (o) => o.id, getLabel: (o) => o.name }), [options])
   const selected = options.find((o) => o.id === value)
 
