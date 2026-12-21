@@ -86,3 +86,8 @@ export function trackReveal(game: GameState, guess: RegionId, stop: string | nul
     stop_reason: stop,
   })
 }
+
+/** What the player did on the reveal: answered, tapped Ada deh, or let its countdown run out. */
+export function trackRevealChoice(choice: Verdict | 'ada_deh' | 'timeout') {
+  capture('reveal_choice', { game_id: gameId, choice })
+}
