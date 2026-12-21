@@ -1397,6 +1397,19 @@ const JAJANAN: Question[] = [
     o('tette', 'Kerupuk tette / jamu Madura', { madura: 0.7, tapalkuda: 0.1, surabaya: 0.03 }, 0.001),
     none('Yang lain / nggak ada yang khas', { surabaya: 0.25, malang: 0.15, kediri: 0.25, tapalkuda: 0.2, madura: 0.3 }, 0.95),
   ]),
+
+  // Splits Jogja, Solo Raya and Semarang & Pantura, which answer most other questions alike; everyone else takes `none`.
+  // Sources: https://id.wikipedia.org/wiki/Bakpia_Pathok , https://id.wikipedia.org/wiki/Geplak ,
+  // https://id.wikipedia.org/wiki/Serabi_Notosuman , https://id.wikipedia.org/wiki/Intip ,
+  // https://id.wikipedia.org/wiki/Lumpia_Semarang , https://id.wikipedia.org/wiki/Bandeng_presto , https://id.wikipedia.org/wiki/Jenang_Kudus ,
+  // https://id.wikipedia.org/wiki/Mendoan , https://id.wikipedia.org/wiki/Nopia
+  q('oleh-oleh-jateng', 'jajanan', 'Temen dari luar kota minta dibawain oleh-oleh khas tempat kamu. Kamu beliin:', [
+    o('bakpia', 'Bakpia / geplak / yangko', { jogja: 0.8, solo: 0.06, semarang: 0.04, banyumas: 0.03 }, 0.002),
+    o('serabi', 'Serabi Notosuman / intip / ampyang', { solo: 0.75, jogja: 0.04, semarang: 0.03 }, 0.001),
+    o('lumpia', 'Lumpia / bandeng presto / jenang Kudus', { semarang: 0.8, solo: 0.04, jogja: 0.03, banyumas: 0.03 }, 0.002),
+    o('nopia', 'Mendoan / getuk goreng / nopia', { banyumas: 0.8, jogja: 0.02, semarang: 0.03, solo: 0.01 }, 0.001),
+    none('Yang lain / nggak ada yang khas', { jogja: 0.12, solo: 0.25, semarang: 0.2, banyumas: 0.2, cirebon: 0.7, kediri: 0.85 }, 0.95),
+  ]),
 ]
 
 export const QUESTIONS: Question[] = [...KOSAKATA, ...MAKANAN, ...TRANSPORTASI, ...KEBIASAAN, ...JAJANAN]
