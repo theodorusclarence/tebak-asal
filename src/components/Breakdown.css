@@ -97,23 +97,27 @@
   animation: rise-in 0.35s var(--ease-out) both;
 }
 .podium__verdict {
+  overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 .podium__verdict strong {
   font-weight: 900;
 }
+/* The rows share one set of columns, so every bar starts at the same x and no column is
+   narrower than what it holds: a two-digit rank, or a name's longest word ("Palangkaraya"). */
 .podium__list {
   display: grid;
-  gap: 2px;
+  grid-template-columns: minmax(26px, max-content) fit-content(48%) minmax(36px, 1fr) auto;
+  gap: 2px 8px;
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
 .podium__row {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1.25fr) minmax(0, 1fr) 44px;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 8px;
   min-height: 40px;
   padding: 4px 8px 4px 6px;
   border-radius: 10px;
