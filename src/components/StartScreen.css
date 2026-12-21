@@ -64,6 +64,12 @@
   text-underline-offset: 3px;
   transition: color 0.12s var(--ease-out);
 }
+.start__fine .start__credit {
+  text-decoration: none;
+}
+.start__credit-name {
+  text-decoration: underline;
+}
 @media (hover: hover) and (pointer: fine) {
   .start__fine a:hover {
     color: var(--ink);

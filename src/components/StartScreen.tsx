@@ -41,9 +41,10 @@ export function StartScreen({ prior, onStart }: Props) {
           href="https://theodorusclarence.com/splash?utm_source=tebak-asal&utm_medium=referral&utm_campaign=made-by&utm_content=start"
           target="_blank"
           rel="noopener"
+          className="start__credit"
           onClick={() => trackMadeByClick('start')}
         >
-          made by clarence
+          made by <span className="start__credit-name">clarence</span>
         </a>
         {' · '}kodenya open source di{' '}
         <a href="https://github.com/theodorusclarence/tebak-asal" target="_blank" rel="noopener">
