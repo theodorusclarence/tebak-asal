@@ -4,7 +4,6 @@ const fmt = new Intl.NumberFormat('en-US')
 const n = (v) => fmt.format(Math.round(v))
 const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 + '%' : '–')
 const esc = (s) => String(s == null || s === '' ? '(none)' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
-const COLORS = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)']
 const RENAMED = { jakarta: 'jabodetabek', bodetabek: 'jabodetabek' }
 const WIB = 7 * 3600e3
 let data, range = new URLSearchParams(location.search).get('range') || 'all'
@@ -43,39 +42,151 @@ function perDay(list, filter) {
 }
 const dayLabel = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 
-/* ---------- tooltip ---------- */
+/* ---------- charts (Chart.js) ---------- */
 
-const tip = document.getElementById('tip')
-function showTip(html, e) {
-  tip.innerHTML = html
-  tip.classList.add('on')
-  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight
-  let x = e.clientX + pad, y = e.clientY + pad
-  if (x + w > innerWidth - 8) x = e.clientX - w - pad
-  if (y + h > innerHeight - 8) y = e.clientY - h - pad
-  tip.style.left = Math.max(8, x) + 'px'
-  tip.style.top = Math.max(8, y) + 'px'
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+const theme = () => ({ ink: css('--ink'), bg: css('--bg'), card: css('--card'), muted: css('--muted'), line: css('--line'), soft: css('--soft'), colors: ['--c1', '--c2', '--c3', '--c4', '--c5'].map(css) })
+const alpha = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0')
+const trunc = (s, max) => (s.length > max ? s.slice(0, max - 1) + '…' : s)
+const EMPTY = '<p class="empty">No data in this range.</p>'
+
+// Configs waiting for their canvas; render() mounts them once the tiles are in the page.
+const pending = []
+let live = []
+function canvas(height, build) {
+  const id = 'c' + Math.random().toString(36).slice(2)
+  pending.push([id, build])
+  return '<div class="chart" style="height:' + height + 'px"><canvas id="' + id + '"></canvas></div>'
 }
-const hideTip = () => tip.classList.remove('on')
-// Elements with data-tip show it on hover; set once for the whole page.
-document.addEventListener('pointermove', (e) => {
-  const el = e.target.closest && e.target.closest('[data-tip]')
-  if (el) showTip(el.dataset.tip, e)
-  else if (!e.target.closest || !e.target.closest('.chart')) hideTip()
+function mountCharts() {
+  live.forEach((c) => c.destroy())
+  const t = theme()
+  live = pending.splice(0).map(([id, build]) => new Chart(document.getElementById(id), build(t)))
+}
+
+function tooltip(t, extra) {
+  return Object.assign({
+    backgroundColor: t.ink, titleColor: t.bg, bodyColor: t.bg, footerColor: alpha(t.bg.slice(0, 7), 0.7),
+    padding: 10, cornerRadius: 8, caretSize: 0, boxWidth: 8, boxHeight: 8, boxPadding: 4, usePointStyle: true,
+    titleFont: { weight: '600' }, footerFont: { weight: '400' }, animation: { duration: 120 },
+  }, extra)
+}
+
+// A dashed line at the hovered x, for line charts.
+const crosshair = {
+  id: 'crosshair',
+  afterDatasetsDraw(chart) {
+    const active = chart.tooltip && chart.tooltip.getActiveElements()
+    if (!active || !active.length) return
+    const x = active[0].element.x, area = chart.chartArea, ctx = chart.ctx
+    ctx.save()
+    ctx.strokeStyle = chart.options.plugins.crosshair.color
+    ctx.setLineDash([3, 3])
+    ctx.beginPath(); ctx.moveTo(x, area.top); ctx.lineTo(x, area.bottom); ctx.stroke()
+    ctx.restore()
+  },
+}
+
+// Count and share at the end of each horizontal bar, like the rows they replace. Made per chart:
+// Chart.js would call a function passed through its options as a scriptable option.
+const barValues = (text, color) => ({
+  id: 'barValues',
+  afterDatasetsDraw(chart) {
+    const ctx = chart.ctx
+    ctx.save()
+    ctx.font = '12px system-ui, sans-serif'
+    ctx.fillStyle = color
+    ctx.textBaseline = 'middle'
+    chart.getDatasetMeta(0).data.forEach((bar, i) => ctx.fillText(text(i), bar.x + 6, bar.y))
+    ctx.restore()
+  },
 })
 
-/* ---------- charts ---------- */
-
-function bars(list, opts) {
+// series: [{ name, values, n? }] over labels; n is each point's sample size, shown for rates.
+function line(labels, series, opts) {
   opts = opts || {}
-  list = list.filter((r) => r[1] > 0).slice(0, opts.limit || 15)
-  if (!list.length) return '<p class="empty">No data in this range.</p>'
-  const max = Math.max(...list.map((r) => r[1])), sumAll = opts.total || list.reduce((s, r) => s + r[1], 0)
-  return '<div' + (opts.cls ? ' class="' + opts.cls + '"' : '') + '>' + list.map((r, i) => {
-    const share = pct(r[1], sumAll), extra = r[2] || ''
-    const tipHtml = '<b>' + esc(r[0]) + '</b><br>' + n(r[1]) + ' · ' + share + (opts.of ? ' of ' + opts.of : '') + (extra ? '<br>' + extra : '')
-    return '<div class="row" data-tip="' + esc(tipHtml) + '"><span class="label">' + esc(r[0]) + '</span><span class="track"><span class="fill" style="width:' + (r[1] / max) * 100 + '%' + (opts.color ? ';background:' + opts.color : '') + '"></span></span><span class="n">' + n(r[1]) + ' · ' + share + '</span></div>'
-  }).join('') + '</div>'
+  if (!labels.length || series.every((s) => s.values.every((v) => !v))) return EMPTY
+  return canvas(opts.height || 220, (t) => {
+    const many = labels.length > 40 || opts.sparkline, single = series.length === 1
+    return {
+      type: 'line',
+      data: {
+        labels,
+        datasets: series.map((s, i) => {
+          const color = s.color ? css(s.color.slice(4, -1)) : t.colors[i % t.colors.length]
+          return {
+            label: s.name, data: s.values, borderColor: color, backgroundColor: color, borderWidth: 2, tension: 0.25,
+            pointRadius: many ? 0 : 2.5, pointHoverRadius: 5, pointHoverBorderWidth: 2, pointHoverBorderColor: t.card,
+            fill: single ? { target: 'origin', above: alpha(color, 0.08) } : false, spanGaps: true, _n: s.n,
+          }
+        }),
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          x: { display: !opts.sparkline, grid: { display: false }, border: { color: t.line }, ticks: { color: t.muted, maxRotation: 0, autoSkipPadding: 16, font: { size: 11 }, callback(v) { const l = this.getLabelForValue(v); return opts.short ? opts.short(l) : l } } },
+          y: { display: !opts.sparkline, beginAtZero: true, max: opts.pct ? 1 : undefined, grid: { color: t.line }, border: { display: false }, ticks: { color: t.muted, maxTicksLimit: 5, font: { size: 11 }, callback: (v) => (opts.pct ? Math.round(v * 100) + '%' : n(v)) } },
+        },
+        plugins: {
+          crosshair: { color: t.muted },
+          legend: { display: !single, position: 'bottom', align: 'start', labels: { color: t.ink, usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 8, boxHeight: 8, padding: 14 } },
+          tooltip: tooltip(t, {
+            callbacks: {
+              title: (items) => (opts.long ? opts.long(items[0].label) : items[0].label),
+              label: (item) => {
+                const v = item.raw, nn = item.dataset._n
+                return ' ' + item.dataset.label + ': ' + (v == null ? '–' : opts.pct ? Math.round(v * 1000) / 10 + '%' : n(v)) + (nn ? '  (n=' + n(nn[item.dataIndex] || 0) + ')' : '')
+              },
+              footer: opts.footer,
+            },
+          }),
+        },
+      },
+      plugins: [crosshair],
+    }
+  })
+}
+
+// list: [[label, value]]; total sets what shares are of; steps turns it into a funnel.
+function hbar(list, opts) {
+  opts = opts || {}
+  list = opts.steps ? list : list.filter((r) => r[1] > 0).slice(0, opts.limit || 15)
+  if (!list.length || !list[0][1]) return EMPTY
+  const sumAll = opts.steps ? list[0][1] : opts.total || list.reduce((s, r) => s + r[1], 0)
+  const label = (r, i) => (opts.steps ? i + 1 + '. ' : '') + (r[0] === '' ? '(none)' : r[0])
+  const text = (i) => n(list[i][1]) + ' · ' + pct(list[i][1], sumAll) + (opts.steps && i > 1 ? '  (' + pct(list[i][1], list[i - 1][1]) + ' of step ' + i + ')' : '')
+  return canvas(list.length * 28 + 12, (t) => {
+    const color = opts.color ? css(opts.color.slice(4, -1)) : opts.steps ? t.colors[2] : t.colors[0]
+    return {
+      type: 'bar',
+      data: { labels: list.map(label), datasets: [{ data: list.map((r) => r[1]), backgroundColor: alpha(color, 0.85), hoverBackgroundColor: color, borderRadius: 4, borderSkipped: false, barPercentage: 0.8, categoryPercentage: 0.9 }] },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+        layout: { padding: { right: opts.steps ? 200 : 96 } },
+        interaction: { mode: 'nearest', axis: 'y', intersect: false },
+        scales: {
+          x: { display: false, beginAtZero: true },
+          y: { grid: { display: false }, border: { display: false }, ticks: { color: t.ink, font: { size: 12 }, callback(v) { return trunc(this.getLabelForValue(v), 28) } } },
+        },
+        plugins: {
+          legend: { display: false },
+          // Each bar prints its own count, so hovering only darkens it.
+          tooltip: { enabled: false },
+        },
+      },
+      plugins: [barValues(text, t.muted)],
+    }
+  })
+}
+const bars = hbar
+const funnel = (steps) => hbar(steps, { steps: true })
+
+// Small trend under a big number, one point per day of the range.
+function spark(values) {
+  const D = days()
+  if (values.length < 2) return ''
+  return line(D, [{ name: 'Per day', values, color: 'var(--c2)' }], { height: 56, short: dayLabel, sparkline: true })
 }
 
 // columns: [{ label, num, bar, fmt }]; rows: arrays of raw values. Headers sort.
@@ -107,92 +218,12 @@ document.addEventListener('click', (e) => {
   document.getElementById(th.dataset.table).innerHTML = tableHtml(th.dataset.table)
 })
 
-function funnel(steps) {
-  if (!steps[0] || !steps[0][1]) return '<p class="empty">No data in this range.</p>'
-  return '<div class="funnel">' + steps.map((s, i) => {
-    const prev = i ? steps[i - 1][1] : s[1]
-    const tipHtml = '<b>' + esc(s[0]) + '</b><br>' + n(s[1]) + '<br>' + pct(s[1], steps[0][1]) + ' of the first step' + (i ? '<br>' + pct(s[1], prev) + ' of the step before' : '')
-    return '<div class="row" data-tip="' + esc(tipHtml) + '"><span class="label">' + (i + 1) + '. ' + esc(s[0]) + '</span><span class="track"><span class="fill" style="width:' + Math.min(100, (s[1] / steps[0][1]) * 100) + '%"></span></span><span class="n">' + n(s[1]) + ' · ' + pct(s[1], steps[0][1]) + '</span></div>'
-  }).join('') + '</div>'
-}
-
-// series: [{ name, values, color?, n? }] over labels; n gives each point's sample size for percentages.
-const charts = {}
-function line(labels, series, opts) {
-  opts = opts || {}
-  if (!labels.length || series.every((s) => s.values.every((v) => !v))) return '<p class="empty">No data in this range.</p>'
-  const id = 'c' + Math.random().toString(36).slice(2)
-  charts[id] = { labels, series: series.map((s, i) => Object.assign({ color: COLORS[i % COLORS.length], on: true }, s)), opts }
-  return '<div class="chart" id="' + id + '"></div>' + (series.length > 1 ? '<div class="legend">' + charts[id].series.map((s, i) => '<button type="button" aria-pressed="true" data-chart="' + id + '" data-series="' + i + '"><i style="background:' + s.color + '"></i>' + esc(s.name) + '</button>').join('') + '</div>' : '')
-}
-// Drawn at the element's own width, so text and lines aren't stretched.
-function drawCharts() { for (const id in charts) { const el = document.getElementById(id); if (el) el.innerHTML = lineSvg(id, el.clientWidth) } }
-let resizeTimer
-addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawCharts, 100) })
-function lineSvg(id, width) {
-  const c = charts[id], W = Math.max(240, width || c.W || 600), H = 220, L = 44, R = 12, T = 10, B = 24
-  c.W = W
-  const on = c.series.filter((s) => s.on)
-  const max = c.opts.pct ? 1 : Math.max(1, ...on.flatMap((s) => s.values.filter((v) => v != null)))
-  const x = (i) => L + (c.labels.length === 1 ? (W - L - R) / 2 : (i / (c.labels.length - 1)) * (W - L - R))
-  const y = (v) => T + (1 - v / max) * (H - T - B)
-  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">'
-  for (let k = 0; k <= 4; k++) {
-    const v = (max * k) / 4
-    svg += '<line class="gridline" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="axis" x="' + (L - 6) + '" y="' + (y(v) + 3) + '" text-anchor="end">' + (c.opts.pct ? Math.round(v * 100) + '%' : n(v)) + '</text>'
-  }
-  const every = Math.max(1, Math.ceil(c.labels.length / Math.max(2, Math.floor((W - L - R) / 90))))
-  c.labels.forEach((l, i) => { if (i % every === 0 || i === c.labels.length - 1) svg += '<text class="axis" x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="' + (c.labels.length > 1 && i === 0 ? 'start' : c.labels.length > 1 && i === c.labels.length - 1 ? 'end' : 'middle') + '">' + esc(c.opts.short ? c.opts.short(l) : l) + '</text>' })
-  for (const s of on) {
-    let d = '', pen = false
-    s.values.forEach((v, i) => { if (v == null) { pen = false; return } d += (pen ? 'L' : 'M') + x(i) + ' ' + y(v); pen = true })
-    svg += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'
-    if (c.labels.length <= 40) s.values.forEach((v, i) => { if (v != null) svg += '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="2.5" fill="' + s.color + '" vector-effect="non-scaling-stroke"/>' })
-  }
-  svg += '<line class="cross" id="' + id + 'x" y1="' + T + '" y2="' + (H - B) + '" visibility="hidden" vector-effect="non-scaling-stroke"/>'
-  svg += '<rect x="' + L + '" y="0" width="' + (W - L - R) + '" height="' + H + '" fill="transparent" data-hover="' + id + '"/></svg>'
-  return svg
-}
-document.addEventListener('pointermove', (e) => {
-  const rect = e.target.closest && e.target.closest('rect[data-hover]')
-  document.querySelectorAll('.cross').forEach((l) => { if (!rect || l.id !== rect.dataset.hover + 'x') l.setAttribute('visibility', 'hidden') })
-  if (!rect) return
-  const id = rect.dataset.hover, c = charts[id], box = rect.getBoundingClientRect()
-  const i = Math.max(0, Math.min(c.labels.length - 1, Math.round(((e.clientX - box.left) / box.width) * (c.labels.length - 1))))
-  const svgX = 44 + (c.labels.length === 1 ? (c.W - 56) / 2 : (i / (c.labels.length - 1)) * (c.W - 56))
-  const cross = document.getElementById(id + 'x')
-  cross.setAttribute('x1', svgX); cross.setAttribute('x2', svgX); cross.setAttribute('visibility', 'visible')
-  const label = c.opts.long ? c.opts.long(c.labels[i]) : c.labels[i]
-  showTip('<b>' + esc(label) + '</b>' + c.series.filter((s) => s.on).map((s) => {
-    const v = s.values[i]
-    const val = v == null ? '–' : c.opts.pct ? Math.round(v * 1000) / 10 + '%' : n(v)
-    return '<br><span class="sw" style="background:' + s.color + '"></span>' + esc(s.name) + ': <b>' + val + '</b>' + (s.n ? ' <span style="opacity:.7">(n=' + n(s.n[i] || 0) + ')</span>' : '')
-  }).join(''), e)
-})
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-chart]')
-  if (!b) return
-  const c = charts[b.dataset.chart], s = c.series[Number(b.dataset.series)]
-  if (s.on && c.series.filter((x) => x.on).length === 1) return
-  s.on = !s.on
-  b.setAttribute('aria-pressed', String(s.on))
-  document.getElementById(b.dataset.chart).innerHTML = lineSvg(b.dataset.chart, c.W)
-})
-
-function spark(values) {
-  if (values.length < 2) return ''
-  const max = Math.max(1, ...values), W = 300, H = 40
-  const pts = values.map((v, i) => (i / (values.length - 1)) * W + ',' + (H - 2 - (v / max) * (H - 4))).join(' ')
-  return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><polyline points="' + pts + '" fill="none" stroke="var(--c2)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'
-}
-
 /* ---------- tiles ---------- */
 
 const tile = (w, title, desc, body) => '<article class="tile w' + w + '"><h2>' + title + '</h2>' + (desc ? '<p class="desc">' + desc + '</p>' : '<div style="height:8px"></div>') + body + '</article>'
 const band = (title, yellow) => '<div class="band' + (yellow ? ' yellow' : '') + '">' + title + '</div>'
 
 function render() {
-  for (const k in charts) delete charts[k]
   for (const k in tables) delete tables[k]
   const D = days(), dayOpts = { short: dayLabel, long: (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) }
   const hourly = rows('hourly'), revealed = rows('revealedHourly'), verdictH = rows('verdictHourly')
@@ -238,7 +269,7 @@ function render() {
     tile(6, '"made by clarence" clicks', 'Clicks on the credit that opens theodorusclarence.com/splash, per day.', line(D, [{ name: 'Clicks', values: perDay(madeBy), color: 'var(--c4)' }], dayOpts)),
     tile(12, 'Win rate over time', 'Share of answered rounds the game got right, per 3 hours (WIB). Hover for how many rounds each point has.',
       line(w3Keys, [{ name: 'Win rate', values: w3Keys.map((k) => w3.get(k)[0] / w3.get(k)[1]), n: w3Keys.map((k) => w3.get(k)[1]), color: 'var(--c2)' }],
-        { pct: true, short: (k) => dayLabel(k.slice(0, 10)) + ' ' + k.slice(11) + 'h', long: (k) => dayLabel(k.slice(0, 10)) + ', ' + k.slice(11) + ':00–' + String(Number(k.slice(11)) + 3).padStart(2, '0') + ':00 WIB' })),
+        { pct: true, short: (k) => dayLabel(k.slice(0, 10)) + ' ' + k.slice(11) + 'h', long: (k) => dayLabel(k.slice(0, 10)) + ', ' + k.slice(11) + ':00–' + String((Number(k.slice(11)) + 3) % 24).padStart(2, '0') + ':00 WIB' })),
     tile(6, 'Guess accuracy', 'Share of rounds the game guessed right. Top 2 means the real region was first or second.',
       '<div class="kpis"><div><div class="big">' + pct(nRight, nV) + '</div><small>Right</small></div><div><div class="big">' + pct(top2, nV) + '</div><small>Top 2</small></div><div><div class="big">' + n(nV) + '</div><small>Rounds with a verdict</small></div></div>'),
     tile(6, 'Rounds: start to verdict', 'Rounds that reached each step.', funnel([['Started', total(started)], ['Revealed', total(revealed)], ['Gave a verdict', total(verdictH)]])),
@@ -301,7 +332,7 @@ function render() {
         [...sum(teaser, (r) => r.d[0])].map(([g, all]) => { const one = total(teaser, (r) => r.d[0] === g && r.d[1] === '0'); return [g, all, one, (all - one) / all] }), { sort: 1 })),
   ]
   document.getElementById('grid').innerHTML = html.join('')
-  drawCharts()
+  mountCharts()
 }
 
 /* ---------- loading ---------- */
@@ -381,16 +412,8 @@ export const PAGE = /* html */ `<!doctype html>
   .big { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
   .kpis { display: flex; flex-wrap: wrap; gap: 24px; }
   .kpis small { display: block; color: var(--muted); font-size: 12px; }
-  .spark { display: block; width: 100%; height: 40px; margin-top: 8px; }
-  .row { display: grid; grid-template-columns: minmax(90px, 36%) 1fr auto; gap: 8px; align-items: center; font-size: 13px; padding: 3px 4px; border-radius: 6px; cursor: default; }
-  .row:hover { background: var(--soft); }
-  .row .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .track { display: block; height: 10px; background: var(--soft); border-radius: 5px; overflow: hidden; }
   .fill { display: block; height: 100%; background: var(--c1); border-radius: 5px; transition: filter .15s; }
-  .row:hover .fill { filter: brightness(1.1) saturate(1.2); }
-  .n { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 72px; text-align: right; }
-  .funnel .row { grid-template-columns: minmax(110px, 30%) 1fr auto; }
-  .funnel .fill { background: var(--c3); }
   table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
   th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 4px 6px; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; white-space: nowrap; }
   th:hover { color: var(--ink); }
@@ -402,22 +425,10 @@ export const PAGE = /* html */ `<!doctype html>
   td .fill { background: var(--good); }
   .scroll { max-height: 340px; overflow: auto; }
   .chart { position: relative; }
-  .chart svg { display: block; width: 100%; height: 220px; overflow: visible; }
-  .chart .axis { fill: var(--muted); font-size: 10px; }
-  .chart .gridline { stroke: var(--line); stroke-width: 1; }
-  .chart .cross { stroke: var(--muted); stroke-dasharray: 3 3; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: 12px; }
-  .legend button { font: inherit; color: var(--ink); background: none; border: 0; padding: 2px 4px; border-radius: 6px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
-  .legend button:hover { background: var(--soft); }
-  .legend button[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
-  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-  #tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.5; max-width: 280px; opacity: 0; transition: opacity .1s; box-shadow: 0 4px 16px rgb(0 0 0 / .2); }
-  #tip.on { opacity: 1; }
-  #tip b { font-weight: 600; }
-  #tip .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
   .empty { color: var(--muted); font-size: 12px; }
   .error { color: var(--bad); }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>
 </head>
 <body>
 <main>
@@ -437,7 +448,6 @@ export const PAGE = /* html */ `<!doctype html>
   </header>
   <section class="grid" id="grid"></section>
 </main>
-<div id="tip" role="tooltip"></div>
 <script>
 __CLIENT__
 </script>
