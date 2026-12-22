@@ -243,14 +243,19 @@ function Consensus({ questionId, splits, pair }: { questionId: string; splits: S
         )}
       </p>
       {ownWay.length > 0 && (
-        <ul className="stat__notes">
-          {ownWay.map((s) => (
-            <li key={s.region} className="hand">
-              Pemain dari {regionName(s.region)} punya versi sendiri: {percent(s.share[s.top])} bilang{' '}
-              {inSentence(questionId, s.top)}.
-            </li>
-          ))}
-        </ul>
+        <div>
+          <h3 className="names__heading">Punya versi sendiri</h3>
+          <ul className="own">
+            {ownWay.map((s) => (
+              <li key={s.region} className="own__row">
+                <span className="own__word">{labelOf(questionId, s.top)}</span>
+                <span className="own__region">
+                  {regionName(s.region)} <strong>{percent(s.share[s.top])}</strong>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </>
   )
