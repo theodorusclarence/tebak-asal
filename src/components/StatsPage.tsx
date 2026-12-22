@@ -483,7 +483,7 @@ function Headline({ games, accuracy }: { games: number; accuracy?: Partial<Recor
       {told > 0 && (
         <div className="headline__item paper">
           <span className="headline__number headline__number--hit display">{percent(hits / told)}</span>
-          <span className="headline__label">tebakan daerahku bener, dari {count(told)} pemain</span>
+          <span className="headline__label">tebakan daerahku bener, dari {count(told)} pemain yang ngasih tau asalnya</span>
         </div>
       )}
     </section>
