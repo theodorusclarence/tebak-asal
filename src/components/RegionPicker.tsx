@@ -1,5 +1,6 @@
 import { Combobox } from '@base-ui/react/combobox'
 import { Drawer } from '@base-ui/react/drawer'
+import { ScrollArea } from '@base-ui/react/scroll-area'
 import { useMemo, useRef, useState } from 'react'
 import { PLACES } from '../game/places'
 import { REGIONS } from '../game/regions'
@@ -149,7 +150,14 @@ export function RegionPicker({ id, exclude, places, value, onChange }: Props) {
         </Combobox.InputGroup>
         <Combobox.Portal>
           <Combobox.Positioner className="picker__positioner" sideOffset={10} collisionAvoidance={{ side: 'none' }}>
-            <Combobox.Popup className="picker__popup" ref={popup}>{list}</Combobox.Popup>
+            <Combobox.Popup className="picker__popup" ref={popup}>
+              <ScrollArea.Root className="picker__scroll">
+                <ScrollArea.Viewport className="picker__viewport fade-y">{list}</ScrollArea.Viewport>
+                <ScrollArea.Scrollbar className="picker__scrollbar">
+                  <ScrollArea.Thumb className="picker__thumb" />
+                </ScrollArea.Scrollbar>
+              </ScrollArea.Root>
+            </Combobox.Popup>
           </Combobox.Positioner>
         </Combobox.Portal>
       </Combobox.Root>
