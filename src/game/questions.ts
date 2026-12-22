@@ -629,20 +629,6 @@ const MAKANAN: Question[] = [
     skip({}, 0.02),
   ]),
 
-  q('makan-besar', 'makanan', 'Lagi ada acara besar di rumah. Menu yang nggak pernah absen:', [
-    o('papeda', 'Papeda + ikan kuah kuning', { ambon: 0.65, papua: 0.45, manado: 0.03, ternate: 0.55 }, 0.002),
-    o('bakar-batu', 'Bakar batu, masaknya rame-rame', { papua: 0.35 }, 0.002),
-    o('bose', 'Jagung bose + se’i', { ntt: 0.6, lombok: 0.002 }, 0.002),
-    o('beulangong', 'Kuah beulangong, sekuali buat sekampung', { aceh: 0.6 }, 0.002),
-    o('rabeg', 'Rabeg / angeun lada', { serang: 0.45 }, 0.002),
-    o('topak', 'Topak ladeh', { madura: 0.4 }, 0.001),
-    none('Opor / rendang / ayam goreng', {
-      aceh: 0.32, ntt: 0.32, ambon: 0.28, papua: 0.15, sulawesi: 0.7, bali: 0.7, kalimantan: 0.8,
-      serang: 0.55, madura: 0.55, ternate: 0.3, lombok: 0.75,
-    }, 0.9),
-    skip({ sulawesi: 0.25, bali: 0.25, kalimantan: 0.15 }, 0.04),
-  ]),
-
   // Sources: https://www.kompas.id/artikel/mencicip-rasa-madura ,
   // https://food.detik.com/info-kuliner/d-8057529/10-tempat-sarapan-di-solo-menunya-timlo-hingga-tahu-kupat-yang-sedap ,
   // https://harianbanyumas.com/makanan-khas-purwokerto-banyumas/
@@ -659,62 +645,6 @@ const MAKANAN: Question[] = [
       padang: 0.7, pekanbaru: 0.45, bengkulu: 0.25, jambi: 0.15, batam: 0.2, medan: 0.15, aceh: 0.1, jabodetabek: 0.08,
     }, 0.03),
     skip({}, 0.04),
-  ]),
-
-  // Sources: https://www.kompas.com/food/read/2024/06/16/141700575/10-kuliner-pagi-di-semarang-ada-nasi-ayam-dan-mie-kopyok ,
-  // https://www.detik.com/jabar/cirebon-raya/d-8712093/5-kuliner-sarapan-murah-meriah-di-dekat-stasiun-kejaksan-cirebon ,
-  // https://nativeindonesia.com/kuliner-madura
-  q('sarapan-jawa', 'makanan', 'Sarapan yang dijual pagi-pagi deket rumah dan cepet abis:', [
-    o('liwet', 'Nasi liwet / timlo', { solo: 0.7, jogja: 0.05, semarang: 0.05, kediri: 0.05 }, 0.002),
-    o('nasi-ayam', 'Nasi ayam / nasi pindang / mie kopyok', { semarang: 0.65, solo: 0.02, banyumas: 0.05, cirebon: 0.05 }, 0.002),
-    o('gudeg', 'Gudeg', { jogja: 0.65, solo: 0.15, semarang: 0.15, banyumas: 0.05, cirebon: 0.02 }, 0.003),
-    o('sroto', 'Sroto + mendoan', { banyumas: 0.7 }, 0.001),
-    o('jamblang', 'Nasi jamblang / docang / nasi lengko', { cirebon: 0.75 }, 0.001),
-    o('serpang', 'Nasi serpang / kaldu kokot', { madura: 0.6 }, 0.001),
-    // Pecel tumpang is Kediri's: https://www.detik.com/jatim/kuliner/d-7372446/resep-nasi-pecel-tumpang-kuliner-khas-kediri
-    o('pecel', 'Nasi pecel / sego tumpang / rawon', {
-      surabaya: 0.75, malang: 0.75, kediri: 0.85, madura: 0.2, jogja: 0.1, solo: 0.1, semarang: 0.1, lampung: 0.2, bali: 0.1,
-    }, 0.02),
-    o('puyung', 'Nasi balap puyung', { lombok: 0.4 }, 0.001),
-    none('Nasi uduk / lontong / nasi kuning / yang lain', {
-      jabodetabek: 0.85, bandung: 0.85, serang: 0.7, cirebon: 0.15, jawa: 0.05, solo: 0.05, banyumas: 0.05, madura: 0.1, lampung: 0.5,
-      lombok: 0.35,
-    }, 0.85),
-  ]),
-
-  // Sources: https://www.detik.com/sumbagsel/kuliner/d-7936557/12-daftar-makanan-khas-jambi-dan-fakta-uniknya ,
-  // https://humasjournal.my.id/index.php/HJ/article/download/183/118/468 ,
-  // https://acehtourism.travel/blog/kuliner/tergoda-kuliner-khas-aceh-asam-keueng/
-  q('lauk-ikan', 'makanan', 'Lauk ikan yang hampir tiap minggu ada di meja makan rumah kamu:', [
-    o('pindang', 'Pindang patin, kuah asem-pedes', { palembang: 0.6, jambi: 0.4, bengkulu: 0.3, bangka: 0.08, lampung: 0.15 }, 0.03),
-    o('lempah', 'Lempah kuning', { bangka: 0.65, palembang: 0.03 }, 0.001),
-    o('pendap', 'Pendap', { bengkulu: 0.35 }, 0.001),
-    o('gulai', 'Gulai ikan / asam padeh', {
-      padang: 0.75, pekanbaru: 0.55, jambi: 0.2, bengkulu: 0.15, batam: 0.2, medan: 0.1, aceh: 0.1,
-    }, 0.03),
-    o('keueng', 'Asam keueng / keumamah', { aceh: 0.6 }, 0.001),
-    o('arsik', 'Arsik / ikan sambal', { medan: 0.45, batam: 0.15, pekanbaru: 0.1, aceh: 0.1 }, 0.02),
-    o('goreng', 'Ikan goreng / ikan bakar biasa', {
-      jabodetabek: 0.75, lampung: 0.6, batam: 0.5, medan: 0.35, bangka: 0.2, palembang: 0.15, jambi: 0.15, bengkulu: 0.15, padang: 0.15,
-      pekanbaru: 0.15, aceh: 0.15,
-    }, 0.8),
-    skip({}, 0.04),
-  ]),
-
-  // Sources: https://palukota.go.id/kaledo-kaki-lembu-donggala , https://id.wikipedia.org/wiki/Masakan_Gorontalo ,
-  // https://rri.co.id/ternate/kuliner/1113526/7-kuliner-khas-ternate-yang-wajib-dicoba ,
-  // https://www.traveloka.com/id-id/explore/destination/10-makanan-khas-kendari-yang-wajib-anda-coba-dan-bikin-nagih/1007674
-  q('kangen-masakan', 'makanan', 'Lagi merantau, masakan rumahan yang paling bikin kangen:', [
-    o('kaledo', 'Kaledo / uta dada', { palu: 0.75 }, 0.001),
-    o('binte', 'Binte biluhuta / ilabulo', { gorontalo: 0.75, manado: 0.05 }, 0.001),
-    o('gohu', 'Gohu ikan / ikan kuah soru', { ternate: 0.65, manado: 0.03, ambon: 0.03 }, 0.001),
-    o('sinonggi', 'Sinonggi / sate pokea', { kendari: 0.55 }, 0.001),
-    o('konro', 'Konro / pallubasa', { makassar: 0.7, kendari: 0.12, palu: 0.05, kaltim: 0.05, lombok: 0.003 }, 0.003),
-    o('tinutuan', 'Tinutuan / woku / cakalang fufu', { manado: 0.7, gorontalo: 0.08, ternate: 0.1 }, 0.002),
-    o('juhu', 'Juhu singkah / wadi', { palangkaraya: 0.35, banjarmasin: 0.05 }, 0.001),
-    none('Masakan rumah biasa: sayur, ikan/ayam goreng, sambal', {
-      palu: 0.15, gorontalo: 0.12, ternate: 0.2, kendari: 0.3, makassar: 0.3, manado: 0.18, palangkaraya: 0.6,
-    }, 0.92),
   ]),
 ]
 
@@ -1381,34 +1311,6 @@ const JAJANAN: Question[] = [
     o('kembalian', 'Kembalian', { lampung: 0.5, jawa: 0.68 }, 0.95),
     o('susuk', 'Susuk', { lampung: 0.47, jawa: 0.3, jabodetabek: 0.04, palembang: 0.05, bengkulu: 0.06, jambi: 0.04, pekanbaru: 0.02 }, 0.01),
     skip({}, 0.03),
-  ]),
-
-  // Splits East Java once it is in play; everyone else takes `none`.
-  // Sources: https://id.wikipedia.org/wiki/Almond_crispy , https://id.wikipedia.org/wiki/Bandeng_asap ,
-  // https://id.wikipedia.org/wiki/Keripik_tempe , https://id.wikipedia.org/wiki/Tahu_takwa , https://id.wikipedia.org/wiki/Brem ,
-  // https://www.detik.com/jatim/wisata/d-6357524/8-oleh-oleh-khas-bondowoso-salah-satunya-nasi-mamong ,
-  // https://id.wikipedia.org/wiki/Suwar-suwir , https://kikomunal-indonesia.dgip.go.id/home/explore/origin/31526 ,
-  // https://madura.tribunnews.com/travel/230335/3-kuliner-khas-pamekasan-yang-menyimpan-cerita-tradisi-dari-kerupuk-tette-hingga-lopes
-  q('oleh-oleh-jatim', 'jajanan', 'Temen dari luar kota minta dibawain oleh-oleh khas tempat kamu. Kamu beliin:', [
-    o('almond', 'Almond crispy / bandeng asap / kerupuk udang', { surabaya: 0.7, madura: 0.05, tapalkuda: 0.03, malang: 0.03, kediri: 0.02 }, 0.002),
-    o('keripik-tempe', 'Keripik tempe / keripik apel / strudel', { malang: 0.8, surabaya: 0.05, kediri: 0.04, tapalkuda: 0.03 }, 0.003),
-    o('tahu-kuning', 'Tahu kuning / gethuk pisang / brem / sambel pecel', { kediri: 0.8, surabaya: 0.03, malang: 0.03, solo: 0.02 }, 0.002),
-    o('tape', 'Tape / prol tape / suwar-suwir / bagiak', { tapalkuda: 0.8, madura: 0.03, surabaya: 0.03, malang: 0.03 }, 0.001),
-    o('tette', 'Kerupuk tette / jamu Madura', { madura: 0.7, tapalkuda: 0.1, surabaya: 0.03 }, 0.001),
-    none('Yang lain / nggak ada yang khas', { surabaya: 0.25, malang: 0.15, kediri: 0.25, tapalkuda: 0.2, madura: 0.3 }, 0.95),
-  ]),
-
-  // Splits Jogja, Solo Raya and Semarang & Pantura, which answer most other questions alike; everyone else takes `none`.
-  // Sources: https://id.wikipedia.org/wiki/Bakpia_Pathok , https://id.wikipedia.org/wiki/Geplak ,
-  // https://id.wikipedia.org/wiki/Serabi_Notosuman , https://id.wikipedia.org/wiki/Intip ,
-  // https://id.wikipedia.org/wiki/Lumpia_Semarang , https://id.wikipedia.org/wiki/Bandeng_presto , https://id.wikipedia.org/wiki/Jenang_Kudus ,
-  // https://id.wikipedia.org/wiki/Mendoan , https://id.wikipedia.org/wiki/Nopia
-  q('oleh-oleh-jateng', 'jajanan', 'Temen dari luar kota minta dibawain oleh-oleh khas tempat kamu. Kamu beliin:', [
-    o('bakpia', 'Bakpia / geplak / yangko', { jogja: 0.8, solo: 0.06, semarang: 0.04, banyumas: 0.03 }, 0.002),
-    o('serabi', 'Serabi Notosuman / intip / ampyang', { solo: 0.75, jogja: 0.04, semarang: 0.03 }, 0.001),
-    o('lumpia', 'Lumpia / bandeng presto / jenang Kudus', { semarang: 0.8, solo: 0.04, jogja: 0.03, banyumas: 0.03 }, 0.002),
-    o('nopia', 'Mendoan / getuk goreng / nopia', { banyumas: 0.8, jogja: 0.02, semarang: 0.03, solo: 0.01 }, 0.001),
-    none('Yang lain / nggak ada yang khas', { jogja: 0.12, solo: 0.25, semarang: 0.2, banyumas: 0.2, cirebon: 0.7, kediri: 0.85 }, 0.95),
   ]),
 ]
 

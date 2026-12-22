@@ -209,9 +209,7 @@ const FAMILIES = [
   ['tidak', 'tidak-timur'],
   ['banget', 'banget-timur'],
   ['aku-kamu-daerah', 'aku-kamu-jawa'],
-  ['sarapan', 'sarapan-jawa'],
   ['bakwan', 'tahu-isi'],
-  ['lauk-ikan', 'kangen-masakan'],
 ]
 
 function blockedByFamily(state: GameState, questionId: string): boolean {
