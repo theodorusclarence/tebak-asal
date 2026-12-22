@@ -185,20 +185,22 @@
     opacity 0.16s var(--ease-out);
 }
 /* The popup keeps the border; the viewport inside scrolls, so the fade runs to the border
-   and the drawn scrollbar sits in the same 6px inset as the rows (recipe: overflow-fade). */
+   and the drawn scrollbar sits beside the rows instead of across them (recipe: overflow-fade). */
 .picker__scroll {
   position: relative;
 }
 .picker__viewport {
   max-height: 375px;
-  padding: 6px;
+  /* The right gutter is the scrollbar's width, so the thumb never covers a highlighted row. */
+  padding: 6px 12px 6px 6px;
   overscroll-behavior: contain;
 }
 .picker__scrollbar {
   display: flex;
   justify-content: center;
-  width: 6px;
-  padding-block: 6px;
+  width: 12px;
+  /* Clear the popup's inner corner radius (14px - 2.5px border) so the thumb never runs into the curve. */
+  padding-block: 12px;
   opacity: 0;
   transition: opacity 0.16s var(--ease-out);
 }
