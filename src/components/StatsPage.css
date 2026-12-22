@@ -379,6 +379,18 @@
   padding: 0;
   list-style: none;
 }
+/* Lists in one group share their columns, so every bar starts and ends at the same place. */
+.bars-group {
+  display: grid;
+  grid-template-columns: fit-content(45%) minmax(48px, 1fr) auto;
+  gap: 14px 10px;
+}
+.bars-group > * {
+  grid-column: 1 / -1;
+}
+.bars-group > .bars {
+  grid-template-columns: subgrid;
+}
 .bars__row {
   display: grid;
   grid-column: 1 / -1;

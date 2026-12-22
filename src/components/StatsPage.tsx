@@ -483,10 +483,12 @@ function AccuracyCard({ accuracy }: { accuracy?: Partial<Record<RegionId, [numbe
       }
       players={Object.values(accuracy ?? {}).reduce((sum, [games]) => sum + games, 0)}
     >
-      <h3 className="names__heading">Paling gampang ketebak</h3>
-      <Bars rows={easiest.map((r) => ({ key: r.region, name: regionName(r.region), p: r.p }))} />
-      <h3 className="names__heading">Paling sering bikin aku meleset</h3>
-      <Bars rows={hardest.map((r) => ({ key: r.region, name: regionName(r.region), p: r.p }))} />
+      <div className="bars-group">
+        <h3 className="names__heading">Paling gampang ketebak</h3>
+        <Bars rows={easiest.map((r) => ({ key: r.region, name: regionName(r.region), p: r.p }))} />
+        <h3 className="names__heading">Paling sering bikin aku meleset</h3>
+        <Bars rows={hardest.map((r) => ({ key: r.region, name: regionName(r.region), p: r.p }))} />
+      </div>
     </Card>
   )
 }
