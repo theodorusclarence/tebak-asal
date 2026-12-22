@@ -295,6 +295,7 @@ function DuelCard({
         <p className="duel__legend" aria-hidden="true">
           <span className="duel__key duel__key--left">{leftLabel}</span>
           <span className="duel__key duel__key--right">{rightLabel}</span>
+          <span className="duel__key duel__key--other">lainnya</span>
         </p>
         <ol className="duel">
           {rows.map((s) => {
