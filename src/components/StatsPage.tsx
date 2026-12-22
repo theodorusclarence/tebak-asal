@@ -3,6 +3,7 @@ import { LEARNED, type AnswerCounts } from '../game/learned'
 import { QUESTIONS } from '../game/questions'
 import type { CategoryId, RegionId } from '../game/types'
 import { CATEGORY, count, percent, regionName, regionOf } from '../lib/copy'
+import { trackStatsRegionsOpened, trackStatsShared } from '../lib/analytics'
 import { usePlayerStats } from '../lib/hooks'
 import { STATS_QUESTIONS } from '../lib/posthogQuery'
 import { ArrowIcon } from './icons'
@@ -156,14 +157,18 @@ function Card({
   const [copied, setCopied] = useState(false)
   const share = async () => {
     const url = `${window.location.origin}/statistik#${id}`
+    // The title can hold markup, so the share text reads the heading as shown.
+    const text = `${document.getElementById(`${id}-title`)?.textContent ?? ''} · Tebak Asal Daerah`
     if (typeof navigator.share === 'function') {
+      trackStatsShared(id, 'share')
       try {
-        await navigator.share({ text: `${title} · Tebak Asal Daerah`, url })
+        await navigator.share({ text, url })
       } catch {
         // The player closed the share sheet; nothing to do.
       }
       return
     }
+    trackStatsShared(id, 'copy')
     await navigator.clipboard.writeText(url)
     setCopied(true)
   }
@@ -292,7 +297,7 @@ function DuelCard({
   return (
     <Card id={id} title={title} category={categoryOf(questionId)} players={playersIn(splits)}>
       <Consensus questionId={questionId} splits={splits} pair={[left, right]} />
-      <details className="duel__more">
+      <details className="duel__more" onToggle={(e) => e.currentTarget.open && trackStatsRegionsOpened(id)}>
         <summary className="link-btn">Lihat per daerah ({rows.length})</summary>
         <p className="duel__legend" aria-hidden="true">
           <span className="duel__key duel__key--left">{leftLabel}</span>

@@ -36,6 +36,10 @@ PostHog records every answer so the weights can be recalibrated from real player
 - `question_answered`: `question_id`, `option_id`, `position`, `top_region`, `top_p`
 - `game_revealed`: `guess`, `guess_place` (the city the reveal named, or null), `confidence`, `questions`, `stop_reason`
 - `game_verdict`: `verdict`, `guess`, `guess_place`, `actual` (`lainnya` when the player picked "Daerah lain"), `actual_place` (a city or town picked inside the guessed region, lowercased), `actual_other` (the place they then typed), `actual_rank`, and `answers` as a question → option map
+- `stats_opened`: `from` (`start`, `result`, or `link` when `/statistik` was the first page loaded). The `stats_*` events carry a null `game_id` when no game was played yet
+- `stats_shared`: `card` (the card's anchor, such as `martabak`) and `method` (`share` sheet or `copy` link)
+- `stats_regions_opened`: `card`, when a player opens its "Lihat per daerah" list
+- `stats_play_clicked`: "Coba tebak" at the end of the stats page
 
 The result page's "Pemain lain aku tebak dari mana" reads guess counts from `/api/stats` (`worker/index.ts`), which works like ISR: it answers at once from Cloudflare's cache, or from the snapshot in `src/game/stats.ts` before anything is cached, and when the cached counts are over an hour old it regenerates them from PostHog's `game_revealed` events after responding. It needs a PostHog personal API key with query:read, set as the Worker secret `POSTHOG_PERSONAL_API_KEY` (Cloudflare dashboard → Workers → tebak-asal-daerah → Settings → Variables and Secrets). The page also starts from that snapshot, which is all it shows in `pnpm dev`.
 

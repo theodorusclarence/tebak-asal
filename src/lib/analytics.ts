@@ -92,6 +92,25 @@ export function trackReveal(game: GameState, guess: RegionId, stop: string | nul
   })
 }
 
+/** Where the stats page was opened from; `link` when it was the first page loaded. */
+export function trackStatsOpened(from: 'start' | 'result' | 'link') {
+  capture('stats_opened', { game_id: gameId || null, from })
+}
+
+export function trackStatsShared(card: string, method: 'share' | 'copy') {
+  capture('stats_shared', { game_id: gameId || null, card, method })
+}
+
+/** A card's "Lihat per daerah" list was opened. */
+export function trackStatsRegionsOpened(card: string) {
+  capture('stats_regions_opened', { game_id: gameId || null, card })
+}
+
+/** "Coba tebak" at the end of the stats page; the game_started that follows gets its own id. */
+export function trackStatsPlay() {
+  capture('stats_play_clicked', { game_id: gameId || null })
+}
+
 /** What the player did on the reveal: answered, tapped Ada deh, or let its countdown run out. */
 export function trackRevealChoice(choice: Verdict | 'ada_deh' | 'timeout') {
   capture('reveal_choice', { game_id: gameId, choice })

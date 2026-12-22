@@ -6,7 +6,7 @@ import { Reveal } from './components/Reveal'
 import { StartScreen } from './components/StartScreen'
 import { answer, createGame, finalGuess, nextQuestion, stopReason } from './game/engine'
 import type { GameState, Question } from './game/types'
-import { trackAnswer, trackReveal, trackStart, trackTeaser, trackVerdict, type Verdict } from './lib/analytics'
+import { trackAnswer, trackReveal, trackStart, trackStatsOpened, trackStatsPlay, trackTeaser, trackVerdict, type Verdict } from './lib/analytics'
 import { TEASER_ID, teaserFor } from './lib/copy'
 
 type Phase = 'start' | 'play' | 'reveal' | 'result'
@@ -14,6 +14,7 @@ type Phase = 'start' | 'play' | 'reveal' | 'result'
 const DEBUG = new URLSearchParams(window.location.search).get('debug') === '1'
 
 const STATS_PATH = '/statistik'
+if (window.location.pathname === STATS_PATH) trackStatsOpened('link')
 const StatsPage = lazy(() => import('./components/StatsPage').then((m) => ({ default: m.StatsPage })))
 
 export default function App() {
@@ -38,7 +39,8 @@ export default function App() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
 
-  const openStats = () => {
+  const openStats = (from: 'start' | 'result') => {
+    trackStatsOpened(from)
     scrollBeforeStats.current = window.scrollY
     window.history.pushState({ fromGame: true }, '', STATS_PATH)
     setStatsOpen(true)
@@ -107,6 +109,7 @@ export default function App() {
           <StatsPage
             onBack={closeStats}
             onPlay={() => {
+              trackStatsPlay()
               window.history.pushState(null, '', '/')
               setStatsOpen(false)
               start()
@@ -116,7 +119,7 @@ export default function App() {
       )}
 
       <div hidden={statsOpen}>
-      {phase === 'start' && <StartScreen prior={game.prior} onStart={start} onStats={openStats} />}
+      {phase === 'start' && <StartScreen prior={game.prior} onStart={start} onStats={() => openStats('start')} />}
 
       {(phase === 'play' || phase === 'reveal') && question && (
         <QuestionScreen
@@ -132,7 +135,7 @@ export default function App() {
 
       {phase === 'reveal' && <Reveal game={game} onContinue={toResult} />}
 
-      {phase === 'result' && <Breakdown game={game} initialVerdict={verdict} onReplay={start} onStats={openStats} />}
+      {phase === 'result' && <Breakdown game={game} initialVerdict={verdict} onReplay={start} onStats={() => openStats('result')} />}
 
       {DEBUG && <DebugDrawer game={game} />}
       </div>
