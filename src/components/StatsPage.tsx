@@ -143,7 +143,7 @@ function Card({
   title,
   category,
   players,
-  counted = 'pemain yang ngasih tau asalnya',
+  counted = 'pemain',
   children,
 }: {
   id: string
@@ -151,7 +151,7 @@ function Card({
   category?: CategoryId
   /** How many players the card counts, said under it. */
   players: number
-  /** Who those are. Most cards count only players who said where they're from. */
+  /** What the number counts: players, or finished games on the card that counts every game. */
   counted?: string
   children: ReactNode
 }) {
@@ -478,12 +478,12 @@ function Headline({ games, accuracy }: { games: number; accuracy?: Partial<Recor
     <section className="headline" aria-label="Ringkasan">
       <div className="headline__item paper">
         <span className="headline__number display">{count(games)}</span>
-        <span className="headline__label">kali main sampai selesai</span>
+        <span className="headline__label">game selesai dimainin</span>
       </div>
       {told > 0 && (
         <div className="headline__item paper">
           <span className="headline__number headline__number--hit display">{percent(hits / told)}</span>
-          <span className="headline__label">tebakan daerahku bener, dari {count(told)} pemain yang ngasih tau asalnya</span>
+          <span className="headline__label">tebakan daerahku bener, dari {count(told)} pemain</span>
         </div>
       )}
     </section>
@@ -503,7 +503,7 @@ function GuessesCard({ games, guesses }: { games: number; guesses: Partial<Recor
         </>
       }
       players={games}
-      counted="game selesai"
+      counted="game"
     >
       <Bars rows={top.map(([region, n]) => ({ key: region, name: regionName(region), p: n / games }))} max={max} />
     </Card>
