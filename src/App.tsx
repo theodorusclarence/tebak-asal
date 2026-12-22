@@ -6,7 +6,7 @@ import { Reveal } from './components/Reveal'
 import { StartScreen } from './components/StartScreen'
 import { answer, createGame, finalGuess, nextQuestion, stopReason } from './game/engine'
 import type { GameState, Question } from './game/types'
-import { trackReveal, trackStart, trackStatsOpened, trackStatsPlay, trackTeaser, trackVerdict, type Verdict } from './lib/analytics'
+import { newRound, trackReveal, trackStatsOpened, trackStatsPlay, trackVerdict, type Verdict } from './lib/analytics'
 import { TEASER_ID, teaserFor } from './lib/copy'
 import { markPlayed } from './lib/played'
 
@@ -59,7 +59,7 @@ export default function App() {
     const fresh = createGame()
     const first = nextQuestion(fresh)
     setGame(fresh)
-    trackStart()
+    newRound()
     setQuestion(first)
     setNumber(1)
     setPhase(first ? 'play' : 'reveal')
@@ -69,7 +69,6 @@ export default function App() {
   const handleAnswer = (optionId: string) => {
     if (!question) return
     if (question.id === TEASER_ID) {
-      trackTeaser(finalGuess(game), optionId, question.options.find((o) => o.id === optionId)?.label ?? optionId)
       upNext.current = null
       return
     }

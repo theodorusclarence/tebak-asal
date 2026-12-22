@@ -31,7 +31,7 @@ pnpm run deploy   # Cloudflare Workers static assets, needs wrangler login or CL
 
 OneDollarStats counts page views by domain, so add the deployed domain in its dashboard.
 
-PostHog records every answer so the weights can be recalibrated from real players. The public project key lives in `.env.production` (US cloud; set `VITE_POSTHOG_HOST` for another). Without a key PostHog never loads. Events, all tied by `game_id`:
+PostHog counts finished games and verdicts. The free plan allows 1M events a month, so the game sends only the events below, with automatic click, page and survey tracking turned off; that also means a verdict is the only place answers are stored, which is what `pnpm calibrate` and the stats page read. The public project key lives in `.env.production` (US cloud; set `VITE_POSTHOG_HOST` for another). Without a key PostHog never loads. Events, all tied by `game_id`:
 
 - `game_revealed`: `guess`, `guess_place` (the city the reveal named, or null), `confidence`, `questions`, `stop_reason`
 - `game_verdict`: `verdict`, `guess`, `guess_place`, `actual` (`lainnya` when the player picked "Daerah lain"), `actual_place` (a city or town picked inside the guessed region, lowercased), `actual_other` (the place they then typed), `actual_rank`, and `answers` as a question → option map

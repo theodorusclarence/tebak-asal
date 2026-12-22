@@ -12,6 +12,13 @@ const posthog = KEY
       client.init(KEY, {
         api_host: (import.meta.env.VITE_POSTHOG_HOST as string | undefined) ?? 'https://us.i.posthog.com',
         person_profiles: 'identified_only',
+        // The free plan allows 1M events a month. Automatic click and page tracking alone filled
+        // half of it; OneDollarStats already counts page views.
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        rageclick: false,
+        disable_surveys: true,
       })
       return client
     })
@@ -24,9 +31,9 @@ function capture(event: string, properties: Record<string, unknown>) {
 /** Ties every event of one round together, so answers can be joined to the verdict. */
 let gameId = ''
 
-export function trackStart() {
+/** A new round gets a new id. Starting a round isn't an event: game_revealed counts finished games. */
+export function newRound() {
   gameId = crypto.randomUUID()
-  capture('game_started', { game_id: gameId })
 }
 
 export type Verdict = 'tepat' | 'meleset'
@@ -57,11 +64,6 @@ export function trackVerdict(
     questions: game.steps.length,
     answers: Object.fromEntries(game.steps.map((s) => [s.questionId, s.optionId])),
   })
-}
-
-/** The joke question before the reveal. Its own event, so it never reaches calibration. */
-export function trackTeaser(region: RegionId, optionId: string, answer: string) {
-  capture('teaser_answered', { game_id: gameId, region, option_id: optionId, answer })
 }
 
 export function trackMadeByClick(from: 'start' | 'result' | 'verdict') {
@@ -101,9 +103,4 @@ export function trackStatsSpoiler(choice: 'play' | 'view' | 'close') {
 /** "Coba tebak" at the end of the stats page; the game_started that follows gets its own id. */
 export function trackStatsPlay() {
   capture('stats_play_clicked', { game_id: gameId || null })
-}
-
-/** What the player did on the reveal: answered, tapped Ada deh, or let its countdown run out. */
-export function trackRevealChoice(choice: Verdict | 'ada_deh' | 'timeout') {
-  capture('reveal_choice', { game_id: gameId, choice })
 }
