@@ -441,7 +441,10 @@ export const PAGE = /* html */ `<!doctype html>
   .seg button[aria-pressed="true"] { background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / .12); font-weight: 600; }
   .refresh { border: 1px solid var(--line); background: var(--card); display: inline-flex; gap: 6px; align-items: center; }
   .refresh:hover, .seg button:hover { background: var(--card); }
-  .refresh[disabled] { opacity: .6; cursor: progress; }
+  .refresh { min-width: 122px; justify-content: center; transition: background .15s, color .15s, border-color .15s; }
+  .refresh[disabled] { cursor: progress; background: color-mix(in oklab, var(--c3) 14%, var(--card)); border-color: color-mix(in oklab, var(--c3) 35%, transparent); color: var(--c3); font-weight: 600; }
+  .refresh .busy, .refresh[disabled] .idle { display: none; }
+  .refresh[disabled] .busy { display: inline; }
   .refresh svg { width: 14px; height: 14px; }
   .refresh[disabled] svg { animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -482,14 +485,14 @@ export const PAGE = /* html */ `<!doctype html>
   <header>
     <div>
       <h1>Tebak Asal Daerah · Game performance</h1>
-      <div class="meta" id="meta">Loading…</div>
+      <div class="meta" id="meta"></div>
     </div>
     <div class="controls">
       <div class="seg" id="ranges" role="group" aria-label="Range">
         <button data-range="24h">24 hours</button><button data-range="today">Today</button><button data-range="7d">7 days</button><button data-range="30d">30 days</button><button data-range="all">All</button>
       </div>
       <button class="refresh" id="refresh" type="button" title="Fetch new numbers (at most once a minute)">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg>Refresh
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg><span class="idle">Refresh</span><span class="busy" role="status">Loading…</span>
       </button>
     </div>
   </header>
