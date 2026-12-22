@@ -50,7 +50,7 @@ The result page's "Pemain lain aku tebak dari mana" reads guess counts from `/ap
 
 ### Dashboard
 
-https://tebak-asal-dash.thcl.dev charts the OneDollarStats events, behind Cloudflare Access (only the owner's email). The page and its queries are the game Worker's `Dashboard` entrypoint (`worker/dashboard.ts`), which no public URL reaches; the small Worker in `dashboard/` serves the domain and calls it through a service binding, so the OneDollarStats key stays a secret of the game Worker. It runs at most one batch of 14 queries per range every 10 minutes, two at a time. Workers Builds deploys only the game Worker; deploy `dashboard/` with `npx wrangler deploy -c dashboard/wrangler.jsonc` when it changes.
+https://tebak-asal-dash.thcl.dev charts the OneDollarStats events, behind Cloudflare Access (only the owner's email). The page and its queries are the game Worker's `Dashboard` entrypoint (`worker/dashboard.ts`), which no public URL reaches; the small Worker in `dashboard/` serves the domain and calls it through a service binding, so the OneDollarStats key stays a secret of the game Worker. It copies the PostHog dashboard: games before the switch come from PostHog, later ones from OneDollarStats, and the page adds them up. It asks OneDollarStats at most once per range every 10 minutes (Refresh can ask again after a minute) and PostHog every 6 hours, two queries at a time. Workers Builds deploys only the game Worker; deploy `dashboard/` with `npx wrangler deploy -c dashboard/wrangler.jsonc` when it changes.
 
 ## Tune
 

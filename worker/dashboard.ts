@@ -1,55 +1,149 @@
 import { WorkerEntrypoint } from 'cloudflare:workers'
+import { hogql, STONKS_SINCE } from '../src/lib/posthogQuery'
+import { PAGE } from './dashboardPage'
 
 /**
- * The owner's dashboard of OneDollarStats events. It isn't served on the game's domain: the
+ * The owner's dashboard, a copy of the PostHog one. It isn't served on the game's domain: the
  * tebak-asal-dashboard Worker (dashboard/worker.js) calls this entrypoint through a service binding,
- * behind Cloudflare Access, so the OneDollarStats key stays in this Worker.
+ * behind Cloudflare Access, so the API keys stay in this Worker.
+ *
+ * Games before STONKS_SINCE come from PostHog, which stopped getting events then; games after it
+ * from OneDollarStats. Each tile has a OneDollarStats query and, where PostHog has that history, a
+ * HogQL query with the same columns, and the page adds the two up.
  */
 interface Env {
   ONEDOLLARSTATS_API_KEY?: string
+  POSTHOG_PERSONAL_API_KEY?: string
+  POSTHOG_HOST?: string
 }
 
 const SITE = 'tebak-asal.thcl.dev'
-const RANGES = ['day', '7d', '30d'] as const
-type Range = (typeof RANGES)[number]
-/** One batch of queries per range at most this often, however often the page is reloaded. */
-const CACHE_SECONDS = 600
+/** The game launched on 20 Dec WIB. */
+const LAUNCH = '2026-12-19T17:00:00Z'
+const RANGES = { today: 1, '7d': 7, '30d': 30, all: 0 } as const
+type Range = keyof typeof RANGES
+/** OneDollarStats is asked at most this often per range; Refresh may skip the wait after a minute. */
+const STONKS_SECONDS = 600
+const REFRESH_AFTER_SECONDS = 60
+/** PostHog's part ends at STONKS_SINCE, so it barely changes. */
+const POSTHOG_SECONDS = 6 * 3600
 
-type Query = { metrics?: string[]; dimensions?: string[]; event?: string }
+type Stonks = { metrics?: string[]; dimensions?: string[]; events?: string[]; sinceStonks?: boolean }
 
-/** Every query the page shows. Each runs once per batch. */
-const QUERIES = {
-  traffic: { metrics: ['visitors', 'pageviews'], dimensions: ['time:day'] },
-  totals: { metrics: ['visitors', 'pageviews'] },
-  funnel: { dimensions: ['time:day', 'event:goal'] },
+const STONKS: Record<string, Stonks> = {
+  traffic: { metrics: ['visitors', 'visits', 'pageviews'], dimensions: ['time:day'] },
+  totals: { metrics: ['visitors', 'visits', 'pageviews'] },
   goals: { dimensions: ['event:goal'] },
-  reached: { event: 'question_answered', dimensions: ['event:props:position'] },
-  verdict: { event: 'game_verdict', dimensions: ['event:props:verdict'] },
-  guess: { event: 'game_revealed', dimensions: ['event:props:guess'] },
-  questions: { event: 'game_revealed', dimensions: ['event:props:questions'] },
-  stop: { event: 'game_revealed', dimensions: ['event:props:stop_reason'] },
-  reveal: { event: 'reveal_choice', dimensions: ['event:props:choice'] },
-  statsFrom: { event: 'stats_opened', dimensions: ['event:props:from'] },
-  spoiler: { event: 'stats_spoiler_choice', dimensions: ['event:props:choice'] },
+  hourly: { events: ['game_started', 'made_by_clicked', 'teaser_answered'], dimensions: ['time:hour'] },
+  revealedHourly: { events: ['game_revealed'], dimensions: ['time:hour', 'event:props:stop_reason'] },
+  verdictHourly: { events: ['game_verdict'], dimensions: ['time:hour', 'event:props:verdict'] },
+  verdicts: {
+    events: ['game_verdict'],
+    dimensions: ['guess', 'actual', 'verdict', 'actual_rank', 'guess_place', 'actual_place'].map((p) => `event:props:${p}`),
+  },
+  confidence: { events: ['game_verdict'], dimensions: ['event:props:confidence', 'event:props:verdict'] },
+  stopVerdict: { events: ['game_verdict'], dimensions: ['event:props:stop_reason', 'event:props:verdict'] },
+  // Visitors who did each step, counted only since the switch so the steps cover the same time.
+  funnelVisitors: { metrics: ['visitors'], dimensions: ['event:goal'], sinceStonks: true },
   referrers: { metrics: ['visitors'], dimensions: ['visit:referrer'] },
-  devices: { metrics: ['visitors'], dimensions: ['visit:device'] },
-} satisfies Record<string, Query>
+  statsHourly: { events: ['stats_opened'], dimensions: ['time:hour', 'event:props:from'] },
+  spoiler: { events: ['stats_spoiler_choice'], dimensions: ['event:props:choice'] },
+  shared: { events: ['stats_shared'], dimensions: ['event:props:card', 'event:props:method'] },
+  madeBy: { events: ['made_by_clicked'], dimensions: ['event:props:from'] },
+  cities: { events: ['game_revealed'], dimensions: ['event:props:guess', 'event:props:guess_place'] },
+  teaser: { events: ['teaser_answered'], dimensions: ['event:props:region', 'event:props:option_id'] },
+}
 
-async function run({ metrics = ['events'], dimensions = [], event }: Query, range: Range, key: string) {
+const HOUR = `formatDateTime(toStartOfHour(timestamp), '%Y-%m-%d %H:00:00')`
+/** Each round's last verdict, like the PostHog tiles. */
+const lastVerdicts = (where: string) => `select argMax(properties.guess, timestamp) as guess,
+  argMax(properties.actual, timestamp) as actual, argMax(properties.verdict, timestamp) as verdict,
+  argMax(properties.actual_rank, timestamp) as actual_rank, argMax(properties.guess_place, timestamp) as guess_place,
+  argMax(properties.actual_place, timestamp) as actual_place, argMax(properties.confidence, timestamp) as confidence,
+  max(timestamp) as at, properties.game_id as game_id
+  from events where event = 'game_verdict' and properties.game_id is not null and ${where} group by game_id`
+
+/** HogQL with the same columns as the OneDollarStats query of the same name, then a count. */
+const POSTHOG: Record<string, (where: string) => string> = {
+  goals: (w) => `select event, count() from events where ${w} and event not like '$%' group by event`,
+  hourly: (w) => `select ${HOUR}, event, count() from events
+    where ${w} and event in ('game_started', 'made_by_clicked', 'teaser_answered') group by 1, 2`,
+  revealedHourly: (w) => `select ${HOUR}, properties.stop_reason, count() from events
+    where ${w} and event = 'game_revealed' group by 1, 2`,
+  verdictHourly: (w) => `select formatDateTime(toStartOfHour(at), '%Y-%m-%d %H:00:00'), verdict, count()
+    from (${lastVerdicts(w)}) group by 1, 2`,
+  verdicts: (w) => `select guess, actual, verdict, actual_rank, guess_place, actual_place, count()
+    from (${lastVerdicts(w)}) group by 1, 2, 3, 4, 5, 6`,
+  confidence: (w) => `select toString(round(toFloat(confidence), 2)), verdict, count() from (${lastVerdicts(w)}) group by 1, 2`,
+  stopVerdict: (w) => `select r.stop_reason, v.verdict, count() from (${lastVerdicts(w)}) as v
+    join (select properties.game_id as game_id, argMax(properties.stop_reason, timestamp) as stop_reason
+      from events where event = 'game_revealed' and ${w} group by game_id) as r on v.game_id = r.game_id
+    group by 1, 2`,
+  funnelVisitors: (w) => `select if(event = '$pageview', null, event), count(distinct distinct_id) from events
+    where ${w} and event in ('$pageview', 'game_started', 'game_revealed') group by 1`,
+  statsHourly: (w) => `select ${HOUR}, properties.from, count() from events where ${w} and event = 'stats_opened' group by 1, 2`,
+  spoiler: (w) => `select properties.choice, count() from events where ${w} and event = 'stats_spoiler_choice' group by 1`,
+  shared: (w) => `select properties.card, properties.method, count() from events where ${w} and event = 'stats_shared' group by 1, 2`,
+  madeBy: (w) => `select properties.from, count() from events where ${w} and event = 'made_by_clicked' group by 1`,
+  cities: (w) => `select guess, place, count() from (select argMax(properties.guess, timestamp) as guess,
+      argMax(properties.guess_place, timestamp) as place from events
+      where event = 'game_revealed' and properties.game_id is not null and ${w} group by properties.game_id)
+    group by 1, 2`,
+  teaser: (w) => `select properties.region, properties.option_id, count() from events where ${w} and event = 'teaser_answered' group by 1, 2`,
+}
+
+type Row = { d: (string | null)[]; m: number[] }
+
+/** Midnight WIB, `days - 1` days ago, but not before launch. */
+function rangeStart(range: Range) {
+  if (!RANGES[range]) return LAUNCH
+  const wib = new Date(Date.now() + 7 * 3600_000)
+  wib.setUTCHours(0, 0, 0, 0)
+  wib.setUTCDate(wib.getUTCDate() - RANGES[range] + 1)
+  const start = new Date(wib.getTime() - 7 * 3600_000).toISOString()
+  return start < LAUNCH ? LAUNCH : start
+}
+
+async function stonks({ metrics = ['events'], dimensions = [], events, sinceStonks }: Stonks, start: string, key: string) {
+  const from = sinceStonks && start < STONKS_SINCE ? STONKS_SINCE : start
   const response = await fetch('https://api.onedollarstats.com/api', {
     method: 'POST',
     headers: { 'x-api-key': key, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       site_id: SITE,
       metrics,
-      date_range: range,
+      date_range: [from, new Date().toISOString()],
       // A filter's dimension must also be grouped on, and an empty filter list fails with a 500.
-      ...(event ? { filters: [['is', 'event:goal', [event]]], dimensions: ['event:goal', ...dimensions] } : { dimensions }),
+      ...(events ? { filters: [['is', 'event:goal', events]], dimensions: [...dimensions, 'event:goal'] } : { dimensions }),
     }),
   })
   if (!response.ok) throw new Error(`OneDollarStats ${response.status}: ${await response.text()}`)
-  const { results } = (await response.json()) as { results: { metrics: number[]; dimensions: (string | null)[] }[] }
-  return results.map((row) => ({ d: event ? row.dimensions.slice(1) : row.dimensions, m: row.metrics }))
+  const { results } = (await response.json()) as { results: { metrics: number[]; dimensions: Row['d'] }[] }
+  // The event name goes last, and only stays when the query asked for several events.
+  return results.map(({ metrics, dimensions: d }): Row => ({ d: events?.length === 1 ? d.slice(0, -1) : d, m: metrics }))
+}
+
+/** Runs `jobs` two at a time, to stay gentle on both APIs. */
+async function twoAtATime<T>(jobs: [string, () => Promise<T>][]) {
+  const queue = [...jobs]
+  const out: Record<string, T> = {}
+  await Promise.all(
+    [0, 1].map(async () => {
+      for (let job = queue.shift(); job; job = queue.shift()) out[job[0]] = await job[1]()
+    }),
+  )
+  return out
+}
+
+async function cached(key: string, seconds: number, fresh: boolean, build: () => Promise<unknown>) {
+  const request = new Request(`https://tebak-asal-dashboard.internal/${key}`)
+  const hit = await caches.default.match(request)
+  const age = (Date.now() - Number(hit?.headers.get('X-Generated-At') ?? 0)) / 1000
+  if (hit && !(fresh && age > REFRESH_AFTER_SECONDS)) return (await hit.json()) as Record<string, unknown>
+  const body = { at: new Date().toISOString(), ...((await build()) as object) }
+  const headers = { 'Cache-Control': `public, max-age=${seconds}`, 'X-Generated-At': String(Date.now()) }
+  await caches.default.put(request, Response.json(body, { headers }))
+  return body as Record<string, unknown>
 }
 
 export class Dashboard extends WorkerEntrypoint<Env> {
@@ -57,170 +151,39 @@ export class Dashboard extends WorkerEntrypoint<Env> {
     const url = new URL(request.url)
     if (url.pathname !== '/data') return new Response(PAGE, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
 
-    const range = (RANGES as readonly string[]).includes(url.searchParams.get('range') ?? '')
-      ? (url.searchParams.get('range') as Range)
-      : '7d'
-    const cacheKey = new Request(`https://tebak-asal-dashboard.internal/data?range=${range}`)
-    const cached = await caches.default.match(cacheKey)
-    if (cached) return cached
+    const param = url.searchParams.get('range') ?? ''
+    const range: Range = param in RANGES ? (param as Range) : 'all'
+    const start = rangeStart(range)
+    const fresh = url.searchParams.has('fresh')
+    const { ONEDOLLARSTATS_API_KEY: stonksKey, POSTHOG_PERSONAL_API_KEY: posthogKey, POSTHOG_HOST: host } = this.env
+    if (!stonksKey) return Response.json({ error: 'ONEDOLLARSTATS_API_KEY is not set on tebak-asal-daerah' }, { status: 500 })
 
-    const key = this.env.ONEDOLLARSTATS_API_KEY
-    if (!key) return Response.json({ error: 'ONEDOLLARSTATS_API_KEY is not set on tebak-asal-daerah' }, { status: 500 })
-    // Two at a time, to stay gentle on OneDollarStats' API.
-    const queue = Object.entries(QUERIES)
-    const entries: [string, Awaited<ReturnType<typeof run>>][] = []
-    await Promise.all(
-      [0, 1].map(async () => {
-        for (let next = queue.shift(); next; next = queue.shift()) entries.push([next[0], await run(next[1], range, key)])
-      }),
-    )
-    const response = Response.json(
-      { range, at: new Date().toISOString(), ...Object.fromEntries(entries) },
-      { headers: { 'Cache-Control': `public, max-age=${CACHE_SECONDS}` } },
-    )
-    await caches.default.put(cacheKey, response.clone())
-    return response
+    try {
+      const [ods, ph] = await Promise.all([
+        cached(`stonks/${range}`, STONKS_SECONDS, fresh, () =>
+          twoAtATime(Object.entries(STONKS).map(([name, query]) => [name, () => stonks(query, start, stonksKey)])),
+        ),
+        posthogKey && start < STONKS_SINCE
+          ? cached(`posthog/${range}`, POSTHOG_SECONDS, false, () => {
+              const where = `timestamp >= toDateTime('${start.slice(0, 19).replace('T', ' ')}', 'UTC')
+                and timestamp < toDateTime('${STONKS_SINCE.slice(0, 19).replace('T', ' ')}', 'UTC')`
+              return twoAtATime(
+                Object.entries(POSTHOG).map(([name, sql]) => [
+                  name,
+                  async () =>
+                    // HogQL returns 100 rows unless told otherwise.
+                    (await hogql<(string | number | null)[]>(sql(where) + ' limit 10000', posthogKey, host)).map((row) => ({
+                      d: row.slice(0, -1).map((v) => (v == null ? null : String(v))),
+                      m: [Number(row.at(-1))],
+                    })),
+                ]),
+              )
+            })
+          : null,
+      ])
+      return Response.json({ range, start, since: STONKS_SINCE, ods, ph }, { headers: { 'Cache-Control': 'no-store' } })
+    } catch (error) {
+      return Response.json({ error: String(error) }, { status: 502 })
+    }
   }
 }
-
-const PAGE = /* html */ `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Tebak Asal · Dashboard</title>
-<style>
-  :root { color-scheme: light dark; --bg: #f6f3ec; --card: #fff; --ink: #1d1b16; --muted: #6f6a5f; --line: #e6e0d3; --bar: #e8833a; --bar2: #2f7d6d; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #16140f; --card: #211e18; --ink: #f1ece1; --muted: #a39d90; --line: #353026; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
-  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
-  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; justify-content: space-between; margin-bottom: 16px; }
-  h1 { font-size: 22px; margin: 0; }
-  .meta { color: var(--muted); font-size: 13px; }
-  .ranges { display: flex; gap: 4px; }
-  .ranges button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
-  .ranges button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
-  .kpi, .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-  .kpi b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
-  .kpi span { color: var(--muted); font-size: 13px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; align-items: start; }
-  .card h2 { font-size: 14px; margin: 0 0 10px; }
-  .card p.note { margin: -6px 0 10px; color: var(--muted); font-size: 12px; }
-  .row { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: 8px; align-items: center; font-size: 13px; margin: 4px 0; }
-  .row .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .row .track { display: block; height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
-  .row .fill { display: block; height: 100%; background: var(--bar); border-radius: 5px; }
-  .row .n { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 64px; text-align: right; }
-  .days { display: flex; align-items: flex-end; gap: 3px; height: 140px; padding-top: 8px; }
-  .day { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 100%; min-width: 0; }
-  .day i { display: block; background: var(--bar2); border-radius: 3px 3px 0 0; min-height: 1px; }
-  .day small { color: var(--muted); font-size: 10px; text-align: center; margin-top: 4px; white-space: nowrap; overflow: hidden; }
-  .wide { grid-column: 1 / -1; }
-  .error { color: #c0392b; }
-</style>
-</head>
-<body>
-<main>
-  <header>
-    <div>
-      <h1>Tebak Asal dashboard</h1>
-      <div class="meta" id="meta">Loading…</div>
-    </div>
-    <div class="ranges" id="ranges">
-      <button data-range="day">Today</button><button data-range="7d">7 days</button><button data-range="30d">30 days</button>
-    </div>
-  </header>
-  <section class="kpis" id="kpis"></section>
-  <section class="grid" id="cards"></section>
-</main>
-<script>
-const fmt = new Intl.NumberFormat('en-US')
-const pct = (a, b) => (b ? Math.round((a / b) * 100) + '%' : '–')
-const esc = (s) => String(s ?? '(none)').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
-
-function bars(rows, { sort = true, limit = 12, total } = {}) {
-  rows = rows.filter((r) => r[0] !== '' && r[0] != null)
-  if (sort) rows.sort((a, b) => b[1] - a[1])
-  rows = rows.slice(0, limit)
-  const max = Math.max(1, ...rows.map((r) => r[1]))
-  const sum = total ?? rows.reduce((s, r) => s + r[1], 0)
-  if (!rows.length) return '<p class="note">No data yet.</p>'
-  return rows.map(([label, n]) =>
-    '<div class="row"><span class="label" title="' + esc(label) + '">' + esc(label) + '</span><span class="track"><span class="fill" style="width:' + (n / max) * 100 + '%"></span></span><span class="n">' + fmt.format(n) + ' · ' + pct(n, sum) + '</span></div>'
-  ).join('')
-}
-
-function days(rows) {
-  if (!rows.length) return '<p class="note">No data yet.</p>'
-  const max = Math.max(1, ...rows.map((r) => r[1]))
-  return '<div class="days">' + rows.map(([day, n]) =>
-    '<div class="day" title="' + esc(day) + ': ' + fmt.format(n) + '"><i style="height:' + (n / max) * 100 + '%"></i><small>' + esc(String(day).slice(5, 10)) + '</small></div>'
-  ).join('') + '</div>'
-}
-
-const card = (title, body, note, wide) =>
-  '<div class="card' + (wide ? ' wide' : '') + '"><h2>' + title + '</h2>' + (note ? '<p class="note">' + note + '</p>' : '') + body + '</div>'
-
-function render(data) {
-  const goal = Object.fromEntries(data.goals.map((r) => [r.d[0], r.m[0]]))
-  const pairs = (rows) => rows.map((r) => [r.d[0], r.m[0]])
-  const [visitors = 0, pageviews = 0] = data.totals[0]?.m ?? []
-  const started = goal.game_started ?? 0, finished = goal.game_revealed ?? 0, verdicts = goal.game_verdict ?? 0
-  const verdict = Object.fromEntries(pairs(data.verdict))
-  const right = verdict.tepat ?? 0, wrong = verdict.meleset ?? 0
-
-  document.getElementById('kpis').innerHTML = [
-    ['Visitors', fmt.format(visitors)],
-    ['Page views', fmt.format(pageviews)],
-    ['Games started', fmt.format(started)],
-    ['Games finished', fmt.format(finished) + ' <span>(' + pct(finished, started) + ')</span>'],
-    ['Verdicts', fmt.format(verdicts) + ' <span>(' + pct(verdicts, finished) + ')</span>'],
-    ['Guessed right', pct(right, right + wrong)],
-  ].map(([k, v]) => '<div class="kpi"><b>' + v + '</b><span>' + k + '</span></div>').join('')
-
-  const byDay = {}
-  for (const r of data.funnel) if (r.d[1] === 'game_revealed') byDay[r.d[0]] = r.m[0]
-  const reached = data.reached.map((r) => [Number(r.d[0]), r.m[0]]).filter((r) => r[0] > 0).sort((a, b) => a[0] - b[0])
-
-  document.getElementById('cards').innerHTML = [
-    card('Visitors per day', days(data.traffic.map((r) => [r.d[0], r.m[0]]))),
-    card('Games finished per day', days(Object.entries(byDay).sort())),
-    card('Players still in, by question number', bars(reached.map(([n, c]) => ['Question ' + n, c]), { sort: false, limit: 40, total: started }), 'Share is of games started', true),
-    card('Bener vs meleset', bars(pairs(data.verdict))),
-    card('Reveal buttons', bars(pairs(data.reveal)), 'timeout = the Ada deh countdown ran out'),
-    card('Guessed region', bars(pairs(data.guess), { limit: 30 })),
-    card('Questions per game', bars(pairs(data.questions).sort((a, b) => a[0] - b[0]), { sort: false, limit: 40 })),
-    card('Why the game stopped', bars(pairs(data.stop))),
-    card('Stats page opened from', bars(pairs(data.statsFrom))),
-    card('Spoiler popup', bars(pairs(data.spoiler))),
-    card('All events', bars(Object.entries(goal).map(([k, n]) => [k === 'null' ? 'page views' : k, n]), { limit: 30 })),
-    card('Referrers', bars(data.referrers.map((r) => [r.d[0] ?? '(direct)', r.m[0]]))),
-    card('Devices', bars(pairs(data.devices))),
-  ].join('')
-
-  document.getElementById('meta').textContent = 'Fetched ' + new Date(data.at).toLocaleString() + ' · refreshes every 10 minutes · days in UTC · game events since 22 Dec'
-}
-
-async function load(range) {
-  for (const b of document.querySelectorAll('#ranges button')) b.setAttribute('aria-pressed', String(b.dataset.range === range))
-  document.getElementById('meta').textContent = 'Loading…'
-  try {
-    const res = await fetch('data?range=' + range)
-    const data = await res.json()
-    if (!res.ok) throw new Error(data.error || res.status)
-    render(data)
-  } catch (e) {
-    document.getElementById('meta').innerHTML = '<span class="error">Could not load: ' + esc(e.message) + '</span>'
-  }
-}
-
-document.getElementById('ranges').addEventListener('click', (e) => {
-  const range = e.target.dataset?.range
-  if (range) { history.replaceState(null, '', '?range=' + range); load(range) }
-})
-load(new URLSearchParams(location.search).get('range') || '7d')
-</script>
-</body>
-</html>`

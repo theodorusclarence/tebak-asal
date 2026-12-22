@@ -1,4 +1,4 @@
-import { finalPlace, topRegions } from '../game/engine'
+import { finalPlace, stopReason, topRegions } from '../game/engine'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
 
@@ -111,6 +111,7 @@ export function trackVerdict(
     actual_place: verdict === 'tepat' ? (finalPlace(game)?.id ?? null) : (actualPlace ?? null),
     confidence: game.posterior[guess],
     questions: game.steps.length,
+    stop_reason: stopReason(game),
     answers: Object.fromEntries(game.steps.map((s) => [s.questionId, s.optionId])),
   })
 }
