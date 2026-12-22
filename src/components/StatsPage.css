@@ -162,7 +162,7 @@
 /* Shared columns, so every bar starts at the same x whatever the region's name. */
 .duel {
   display: grid;
-  grid-template-columns: fit-content(40%) minmax(60px, 1fr) auto;
+  grid-template-columns: fit-content(45%) minmax(60px, 1fr) auto;
   gap: 4px 10px;
   margin: 0;
   padding: 0;
@@ -179,6 +179,13 @@
   font-size: 15px;
   font-weight: 700;
   line-height: 1.15;
+}
+.duel__third {
+  display: block;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 700;
 }
 .duel__bar {
   display: flex;

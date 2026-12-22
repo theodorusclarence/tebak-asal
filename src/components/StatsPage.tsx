@@ -263,6 +263,9 @@ function Consensus({ questionId, splits, pair }: { questionId: string; splits: S
   )
 }
 
+/** A region's row names a third word once this share of its players use it. */
+const MIN_THIRD_SHARE = 0.1
+
 /** Two words for one thing; per region, one bar running from the left word's camp to the right's. */
 function DuelCard({
   id,
@@ -280,8 +283,7 @@ function DuelCard({
   right: string
 }) {
   if (splits.length < MIN_REGIONS) return null
-  // Regions where a third name wins are listed under "Punya versi sendiri" instead.
-  const rows = splits.filter((s) => s.top === left || s.top === right).sort(
+  const rows = [...splits].sort(
     (a, b) => (b.share[left] ?? 0) - (b.share[right] ?? 0) - ((a.share[left] ?? 0) - (a.share[right] ?? 0)),
   )
   const leftLabel = labelOf(questionId, left)
@@ -301,9 +303,20 @@ function DuelCard({
           {rows.map((s) => {
             const l = s.share[left] ?? 0
             const r = s.share[right] ?? 0
+            // The biggest third name in this region, named under it when enough players use it.
+            const [third, thirdShare] = Object.entries(s.share)
+              .filter(([option]) => option !== left && option !== right)
+              .reduce<[string, number]>((a, b) => (b[1] > a[1] ? b : a), ['', 0])
             return (
               <li key={s.region} className="duel__row">
-                <span className="duel__name">{regionName(s.region)}</span>
+                <span className="duel__name">
+                  {regionName(s.region)}
+                  {thirdShare >= MIN_THIRD_SHARE && (
+                    <span className="duel__third">
+                      {percent(thirdShare)} {inSentence(questionId, third).split(' / ')[0]}
+                    </span>
+                  )}
+                </span>
                 <span className="duel__bar" aria-hidden="true">
                   <span className="duel__left" style={{ width: `${l * 100}%` }} />
                   <span className="duel__other" />
