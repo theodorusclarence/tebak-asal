@@ -65,7 +65,7 @@ const REGION_CHEER: Record<RegionId, string> = {
   jambi: 'Tempoyak sama gulai ikan patin kamu kebaca jelas.',
   bengkulu: 'Pendap sama lempuk durian kamu kebaca jelas.',
   bangka: 'Mie Bangka sama lempah kuning kamu kebaca dari jauh.',
-  batam: 'Gonggong sama otak-otak kamu kebaca dari jauh.',
+  batam: 'Es teh manis aja kamu sebut “teh obeng”. Ya jelas ketahuan lah.',
   lombok: 'Ayam taliwang sama plecing kangkung kamu ketahuan banget.',
   palu: 'Kaledo sama logat Kaili kamu kebaca jelas.',
   kendari: 'Sinonggi sama logat Sultra kamu kebaca jelas.',
