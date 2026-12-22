@@ -48,6 +48,10 @@ PostHog counts finished games and verdicts. The free plan allows 1M events a mon
 
 The result page's "Pemain lain aku tebak dari mana" reads guess counts from `/api/stats` (`worker/index.ts`), which works like ISR: it answers at once from Cloudflare's cache, or from the snapshot in `src/game/stats.ts` before anything is cached, and when the cached counts are over an hour old it regenerates them after responding. It needs a PostHog personal API key with query:read, set as the Worker secret `POSTHOG_PERSONAL_API_KEY` (Cloudflare dashboard → Workers → tebak-asal-daerah → Settings → Variables and Secrets). PostHog stopped getting events when its quota ran out, so games since `STONKS_SINCE` come from OneDollarStats' API instead and are added on top, which needs its API key as the Worker secret `ONEDOLLARSTATS_API_KEY`; PostHog's counts stop at that time so no game counts twice. The page also starts from that snapshot, which is all it shows in `pnpm dev`.
 
+### Dashboard
+
+https://tebak-asal-dash.thcl.dev charts the OneDollarStats events, behind Cloudflare Access (only the owner's email). The page and its queries are the game Worker's `Dashboard` entrypoint (`worker/dashboard.ts`), which no public URL reaches; the small Worker in `dashboard/` serves the domain and calls it through a service binding, so the OneDollarStats key stays a secret of the game Worker. It runs at most one batch of 14 queries per range every 10 minutes, two at a time. Workers Builds deploys only the game Worker; deploy `dashboard/` with `npx wrangler deploy -c dashboard/wrangler.jsonc` when it changes.
+
 ## Tune
 
 - `src/game/regions.ts`: regions, population weights, map points, and the towns players typed, which the picker searches and calibrate maps to their region.

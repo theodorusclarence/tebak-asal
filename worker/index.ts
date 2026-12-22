@@ -2,6 +2,8 @@ import { GUESS_STATS } from '../src/game/stats'
 import { addStats, fetchPlayerStats } from '../src/lib/posthogQuery'
 import { fetchStonksStats } from '../src/lib/stonksQuery'
 
+export { Dashboard } from './dashboard'
+
 interface Env {
   ASSETS: Fetcher
   /** PostHog personal API key with query:read, set as a Worker secret. */
