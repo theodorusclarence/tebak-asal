@@ -178,6 +178,9 @@
 .crowd__line strong {
   font-weight: 900;
 }
+.crowd__more {
+  margin-top: 16px;
+}
 
 /* ── Sections ────────────────────────────────────────────────────────── */
 

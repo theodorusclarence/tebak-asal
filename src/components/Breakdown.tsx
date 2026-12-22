@@ -6,9 +6,9 @@ import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
 import { trackMadeByClick, trackVerdict, type Verdict } from '../lib/analytics'
 import { CATEGORY, cheerOf, count, OTHER, percent, regionName, regionOf, revealedOf } from '../lib/copy'
-import { useGuessStats, useWideLayout } from '../lib/hooks'
+import { usePlayerStats, useWideLayout } from '../lib/hooks'
 import { ConfidenceChart } from './ConfidenceChart'
-import { CategoryIcon, CheckIcon, CrossIcon, DropIcon, RestartIcon } from './icons'
+import { ArrowIcon, CategoryIcon, CheckIcon, CrossIcon, DropIcon, RestartIcon } from './icons'
 import { IndonesiaMap } from './IndonesiaMap'
 import { ShareCard } from './ShareCard'
 import type { Pick } from './RegionPicker'
@@ -24,9 +24,10 @@ interface Props {
   /** What the player already picked on the reveal, if anything. */
   initialVerdict: Verdict | null
   onReplay: () => void
+  onStats: () => void
 }
 
-export function Breakdown({ game, initialVerdict, onReplay }: Props) {
+export function Breakdown({ game, initialVerdict, onReplay, onStats }: Props) {
   const [verdict, setVerdict] = useState<Verdict | null>(initialVerdict)
   const [actual, setActual] = useState<Pick | ''>('')
   const [otherPlace, setOtherPlace] = useState('')
@@ -40,7 +41,7 @@ export function Breakdown({ game, initialVerdict, onReplay }: Props) {
     // Fetch the picker now, so it's ready by the time the player taps "Meleset".
     loadPicker()
   }, [])
-  const { games: crowdGames, guesses: crowdGuesses } = useGuessStats()
+  const { games: crowdGames, guesses: crowdGuesses } = usePlayerStats()
 
   const guess = finalGuess(game)
   const region = useMemo(() => revealedOf(game), [game])
@@ -336,6 +337,10 @@ export function Breakdown({ game, initialVerdict, onReplay }: Props) {
                 <PodiumRow rank={guessRank} region={guess} p={guessedHere / crowdGames} max={crowdMax} mine outside />
               )}
             </ol>
+            <button className="btn btn--small btn--block crowd__more" onClick={onStats}>
+              Lihat statistik pemain lainnya
+              <ArrowIcon size={20} />
+            </button>
           </div>
         </section>
 

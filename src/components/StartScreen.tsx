@@ -8,9 +8,10 @@ import './StartScreen.css'
 interface Props {
   prior: Posterior
   onStart: () => void
+  onStats: () => void
 }
 
-export function StartScreen({ prior, onStart }: Props) {
+export function StartScreen({ prior, onStart, onStats }: Props) {
   return (
     <main className="start">
       <div className="start__copy">
@@ -35,7 +36,13 @@ export function StartScreen({ prior, onStart }: Props) {
       </div>
 
       <p className="start__fine">
-        Cuma buat seru-seruan. Jawaban kamu disave secara anonim, biar tebakanku makin jago.
+        Cuma buat seru-seruan. Jawaban kamu disave secara anonim, biar tebakanku makin jago.{' '}
+        <a href="/statistik" onClick={(e) => {
+            e.preventDefault()
+            onStats()
+          }}>
+          Lihat statistik pemain
+        </a>
         <br />
         <a
           href="https://theodorusclarence.com/splash?utm_source=tebak-asal&utm_medium=referral&utm_campaign=made-by&utm_content=start"

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { GUESS_STATS } from '../game/stats'
-import type { GuessStats } from './posthogQuery'
+import type { PlayerStats } from './posthogQuery'
 
 export function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
@@ -29,14 +29,17 @@ export function usePageVisible(): boolean {
 /** Matches the two-column breakpoint in the stylesheets. */
 export const useWideLayout = () => useMediaQuery('(min-width: 900px)')
 
-/** Live guess counts from the Worker, starting from (and falling back to) the bundled snapshot. */
-export function useGuessStats(): GuessStats {
+/**
+ * Live stats from the Worker, starting from the bundled snapshot. A field the Worker's cached
+ * copy doesn't have yet keeps the snapshot's.
+ */
+export function usePlayerStats(): PlayerStats {
   const [stats, setStats] = useState(GUESS_STATS)
   useEffect(() => {
     const controller = new AbortController()
     fetch('/api/stats', { signal: controller.signal })
-      .then((response) => (response.ok ? (response.json() as Promise<GuessStats>) : null))
-      .then((live) => live && live.games > 0 && setStats(live))
+      .then((response) => (response.ok ? (response.json() as Promise<PlayerStats>) : null))
+      .then((live) => live && live.games > 0 && setStats({ ...GUESS_STATS, ...live }))
       .catch(() => {})
     return () => controller.abort()
   }, [])

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Breakdown } from './components/Breakdown'
 import { DebugDrawer } from './components/DebugDrawer'
 import { QuestionScreen } from './components/QuestionScreen'
@@ -13,6 +13,9 @@ type Phase = 'start' | 'play' | 'reveal' | 'result'
 
 const DEBUG = new URLSearchParams(window.location.search).get('debug') === '1'
 
+const STATS_PATH = '/statistik'
+const StatsPage = lazy(() => import('./components/StatsPage').then((m) => ({ default: m.StatsPage })))
+
 export default function App() {
   const [phase, setPhase] = useState<Phase>('start')
   const [game, setGame] = useState<GameState>(createGame)
@@ -21,6 +24,33 @@ export default function App() {
   const [verdict, setVerdict] = useState<Verdict | null>(null)
   // Chosen the moment an answer lands, shown once the answered card has animated away.
   const upNext = useRef<Question | null>(null)
+  // The stats page sits over the game, so going back lands on the same result at the same scroll.
+  const [statsOpen, setStatsOpen] = useState(() => window.location.pathname === STATS_PATH)
+  const scrollBeforeStats = useRef(0)
+
+  useEffect(() => {
+    const sync = () => {
+      const open = window.location.pathname === STATS_PATH
+      setStatsOpen(open)
+      if (!open) requestAnimationFrame(() => window.scrollTo({ top: scrollBeforeStats.current }))
+    }
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [])
+
+  const openStats = () => {
+    scrollBeforeStats.current = window.scrollY
+    window.history.pushState({ fromGame: true }, '', STATS_PATH)
+    setStatsOpen(true)
+  }
+
+  const closeStats = () => {
+    if (window.history.state?.fromGame) return window.history.back()
+    // Opened straight from a link, so there's no game page behind it to go back to.
+    window.history.replaceState(null, '', '/')
+    scrollBeforeStats.current = 0
+    setStatsOpen(false)
+  }
 
   const start = () => {
     const fresh = createGame()
@@ -72,7 +102,21 @@ export default function App() {
     <>
       <InkFilters />
 
-      {phase === 'start' && <StartScreen prior={game.prior} onStart={start} />}
+      {statsOpen && (
+        <Suspense fallback={null}>
+          <StatsPage
+            onBack={closeStats}
+            onPlay={() => {
+              window.history.pushState(null, '', '/')
+              setStatsOpen(false)
+              start()
+            }}
+          />
+        </Suspense>
+      )}
+
+      <div hidden={statsOpen}>
+      {phase === 'start' && <StartScreen prior={game.prior} onStart={start} onStats={openStats} />}
 
       {(phase === 'play' || phase === 'reveal') && question && (
         <QuestionScreen
@@ -88,9 +132,10 @@ export default function App() {
 
       {phase === 'reveal' && <Reveal game={game} onContinue={toResult} />}
 
-      {phase === 'result' && <Breakdown game={game} initialVerdict={verdict} onReplay={start} />}
+      {phase === 'result' && <Breakdown game={game} initialVerdict={verdict} onReplay={start} onStats={openStats} />}
 
       {DEBUG && <DebugDrawer game={game} />}
+      </div>
     </>
   )
 }
