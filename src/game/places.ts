@@ -92,7 +92,7 @@ export const PLACE_QUESTIONS: PlaceQuestion[] = [
     id: 'mal-jabo',
     region: 'jabodetabek',
     category: 'kebiasaan',
-    text: 'Weekend pengin ngadem di mal, paling sering ke:',
+    text: 'Weekend pengen ngadem di mal, paling sering ke:',
     options: [
       o('jakarta', 'Grand Indonesia / Senayan / Kokas', { jakarta: 0.6, depok: 0.1, tangsel: 0.08, bekasi: 0.08, tangerang: 0.05, bogor: 0.04 }),
       o('bsd', 'AEON BSD / Bintaro Xchange / Living World', { tangsel: 0.65, tangerang: 0.1, jakarta: 0.04, depok: 0.02 }, 0.01),
