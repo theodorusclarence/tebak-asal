@@ -427,6 +427,52 @@ const KOSAKATA: Question[] = [
     o('ngoni', 'Ngoni', { manado: 0.75, ternate: 0.75, gorontalo: 0.6 }, 0.001),
     skip({}, 0.03),
   ]),
+
+  // Jawa Serang says "kepremen": https://id.wikipedia.org/wiki/Bahasa_Jawa_Serang ,
+  // https://fib.ugm.ac.id/2026/03/seputar-jawa-bahasa-jawa-dialek-banten-dialek-bahasa-yang-eksis-di-ujung-barat-pulau-jawa.html
+  q('gimana', 'kosakata', 'Temen lagi cerita seru, eh berhenti di tengah. Kamu nanya:', [
+    o('gimana', '“Terus gimana?” / “Terus gimane?”', {
+      jabodetabek: 0.85, serang: 0.35, lampung: 0.5, bandung: 0.12, jawa: 0.12, solo: 0.1, kediri: 0.1, tapalkuda: 0.12, banyumas: 0.1,
+      cirebon: 0.1, madura: 0.15, batam: 0.3, bangka: 0.2, kaltim: 0.4, bali: 0.6, lombok: 0.6,
+    }, 0.25),
+    o('kumaha', '“Terus kumaha?”', { bandung: 0.85, serang: 0.25, cirebon: 0.1, jabodetabek: 0.03 }, 0.003),
+    o('piye', '“Terus piye?”', {
+      jogja: 0.88, semarang: 0.88, solo: 0.88, kediri: 0.8, surabaya: 0.12, malang: 0.15, tapalkuda: 0.1, banyumas: 0.15, cirebon: 0.05,
+      lampung: 0.1, kaltim: 0.04,
+    }, 0.003),
+    o('yaopo', '“Terus yok opo?” / “Terus yaopo?”', {
+      surabaya: 0.82, malang: 0.8, kediri: 0.1, tapalkuda: 0.5, madura: 0.3, kaltim: 0.03,
+    }, 0.002),
+    o('kepriben', '“Terus kepriwe?” / “kepriben?” / “kepremen?”', { banyumas: 0.8, cirebon: 0.75, serang: 0.35, semarang: 0.02 }, 0.001),
+    o('cemana', '“Terus cemana?” / “macam mana?” / “cemane?”', {
+      medan: 0.85, aceh: 0.6, pekanbaru: 0.5, batam: 0.5, pontianak: 0.45, bangka: 0.3,
+    }, 0.003),
+    o('camano', '“Terus cak mano?” / “baa caronyo?”', {
+      palembang: 0.8, jambi: 0.75, bengkulu: 0.7, padang: 0.75, pekanbaru: 0.25, bangka: 0.1, lampung: 0.05,
+    }, 0.002),
+    o('kayapa', '“Terus kayapa?”', { banjarmasin: 0.85, palangkaraya: 0.7, kaltim: 0.35 }, 0.002),
+    o('bagimana', '“Terus bagimana?” / “Kong bagimana?”', {
+      manado: 0.8, gorontalo: 0.6, ternate: 0.75, ambon: 0.8, ntt: 0.7, papua: 0.65, palu: 0.5, makassar: 0.4, kendari: 0.4,
+    }, 0.01),
+    skip({}, 0.03),
+  ]),
+
+  // Jogja answers "njih", Solo "nggih": https://journal.ugm.ac.id/jurnal-humaniora/article/download/5238/4300
+  q('nggih', 'kosakata', 'Dipanggil tetangga yang udah sepuh. Kamu nyautnya:', [
+    o('nggih', '“Nggih” / “inggih”', {
+      solo: 0.8, semarang: 0.75, jogja: 0.6, kediri: 0.75, surabaya: 0.45, malang: 0.55, tapalkuda: 0.35, banyumas: 0.75, cirebon: 0.45,
+      serang: 0.3, madura: 0.1, lampung: 0.15, bali: 0.5, lombok: 0.4, banjarmasin: 0.6, palangkaraya: 0.4, kaltim: 0.15,
+    }, 0.004),
+    o('njih', '“Njih” / “injih”', { jogja: 0.3, solo: 0.06, semarang: 0.06, kediri: 0.06, banyumas: 0.04 }, 0.002),
+    o('enggi', '“Enggi” / “enggeh”', { madura: 0.7, tapalkuda: 0.4, surabaya: 0.2, malang: 0.1 }, 0.002),
+    o('muhun', '“Muhun” / “mangga”', { bandung: 0.75, serang: 0.2, cirebon: 0.15, jabodetabek: 0.04 }, 0.002),
+    o('iye', '“Iye’”', { makassar: 0.7, kendari: 0.5, palu: 0.25, gorontalo: 0.1 }, 0.003),
+    none('“Iya, Pak” / “Iya, Bu” aja', {
+      jabodetabek: 0.9, serang: 0.45, bandung: 0.2, jogja: 0.12, semarang: 0.12, solo: 0.1, kediri: 0.12, surabaya: 0.3, malang: 0.3,
+      tapalkuda: 0.25, madura: 0.2, banyumas: 0.15, cirebon: 0.3, lampung: 0.75, bali: 0.4, lombok: 0.45, makassar: 0.25, kendari: 0.45,
+      palu: 0.7, gorontalo: 0.85, banjarmasin: 0.3, palangkaraya: 0.5, kaltim: 0.7,
+    }, 0.95),
+  ]),
 ]
 
 const MAKANAN: Question[] = [
@@ -692,6 +738,20 @@ const TRANSPORTASI: Question[] = [
       aceh: 0.4, ntt: 0.12, ambon: 0.08,
     }, 0.02),
     skip({ aceh: 0.08, ambon: 0.1 }),
+  ]),
+
+  // Soloraya calls a police check "mokmen": https://solopos.espos.id/kumpulan-bahasa-gaul-di-solo-yang-wajib-kamu-tahu-1453910
+  q('razia', 'transportasi', 'Di depan ada polisi nyetopin motor satu-satu. Kamu bilang ke yang dibonceng:', [
+    o('razia', '“Ada razia!” / “Ada tilangan!”', {
+      jogja: 0.35, semarang: 0.4, solo: 0.2, kediri: 0.35, surabaya: 0.35, malang: 0.35, tapalkuda: 0.4, banyumas: 0.35, cirebon: 0.45,
+      madura: 0.55, lampung: 0.6,
+    }, 0.75),
+    o('cegatan', '“Ada cegatan!”', {
+      jogja: 0.6, semarang: 0.55, solo: 0.25, kediri: 0.6, surabaya: 0.6, malang: 0.6, tapalkuda: 0.55, banyumas: 0.6, cirebon: 0.5,
+      madura: 0.4, lampung: 0.25, bali: 0.15, kaltim: 0.08, banjarmasin: 0.05, jabodetabek: 0.04, serang: 0.05,
+    }, 0.01),
+    o('mokmen', '“Ada mokmen!”', { solo: 0.55, jogja: 0.04, semarang: 0.03, kediri: 0.03 }, 0.001),
+    skip({}, 0.04),
   ]),
 
   q('roda-tiga', 'transportasi', 'Selain mobil sama motor, yang wara-wiri di jalan sekitar kamu:', [
@@ -1085,6 +1145,32 @@ const KEBIASAAN: Question[] = [
     o('cethe', 'Kopi cethe / kopi ijo', { kediri: 0.4, malang: 0.02, surabaya: 0.02, solo: 0.01 }, 0.002),
   ]),
 
+  // Solo "oglangan": https://www.goodnewsfromindonesia.id/indonesiana/sosial-budaya/kosakata-bahasa-jawa-orang-solo
+  q('mati-lampu', 'kebiasaan', 'Lagi asik nonton, tiba-tiba listrik sekampung mati. Kamu teriak:', [
+    o('mati-lampu', '“Yah, mati lampu!”', { solo: 0.4, bandung: 0.5, serang: 0.85, banjarmasin: 0.4, palangkaraya: 0.55, kaltim: 0.8 }, 0.9),
+    o('oglangan', '“Yah, oglangan!”', { solo: 0.55, jogja: 0.04, semarang: 0.03, kediri: 0.05, banyumas: 0.02 }, 0.001),
+    o('pareum', '“Yah, pareum!”', { bandung: 0.45, serang: 0.12, cirebon: 0.05, jabodetabek: 0.01 }, 0.001),
+    o('pajah', '“Yah, lampu pajah!”', { banjarmasin: 0.55, palangkaraya: 0.4, kaltim: 0.15 }, 0.001),
+    skip({}, 0.02),
+  ]),
+
+  // Semarang "setin": https://ahmad.web.id/entri-bahasa-jawa-semarangan
+  q('kelereng', 'kebiasaan', 'Bola kaca kecil yang dulu diadu sama temen SD, kamu nyebutnya:', [
+    o('kelereng', 'Kelereng', {
+      jabodetabek: 0.45, serang: 0.45, bandung: 0.2, jogja: 0.3, solo: 0.3, semarang: 0.35, kediri: 0.25, surabaya: 0.3, malang: 0.4,
+      tapalkuda: 0.3, banyumas: 0.3, cirebon: 0.4, madura: 0.4, medan: 0.3, pekanbaru: 0.3, batam: 0.3, pontianak: 0.4, aceh: 0.4,
+    }, 0.85),
+    o('gundu', 'Gundu', { jabodetabek: 0.5, serang: 0.25, lampung: 0.3, bandung: 0.05 }, 0.03),
+    o('kaleci', 'Kaleci', { bandung: 0.7, serang: 0.25, cirebon: 0.15, jabodetabek: 0.03 }, 0.002),
+    o('neker', 'Neker / nekeran', {
+      jogja: 0.65, solo: 0.65, semarang: 0.35, kediri: 0.7, surabaya: 0.65, malang: 0.55, tapalkuda: 0.6, banyumas: 0.6, cirebon: 0.35,
+      madura: 0.4, lampung: 0.15,
+    }, 0.005),
+    o('setin', 'Setin / stin', { semarang: 0.3, jogja: 0.01, solo: 0.01 }, 0.001),
+    o('guli', 'Guli', { medan: 0.6, pekanbaru: 0.6, batam: 0.6, pontianak: 0.5, aceh: 0.45, jambi: 0.3, bangka: 0.3, palembang: 0.15 }, 0.003),
+    skip({}, 0.05),
+  ]),
+
   // Splits East Java once it is in play; everyone else takes `none`.
   // Sources: https://id.wikipedia.org/wiki/Pendalungan , https://id.wikipedia.org/wiki/Bahasa_Osing
   q('bahasa-jatim', 'kebiasaan', 'Ngobrol sama tetangga sebelah rumah, yang keluar:', [
@@ -1311,6 +1397,8 @@ const JAJANAN: Question[] = [
   q('susuk', 'jajanan', 'Bayar lima ribu, jajannya cuma tiga ribu. Duit yang dibalikin itu kamu sebut:', [
     o('kembalian', 'Kembalian', { lampung: 0.5, jawa: 0.68 }, 0.95),
     o('susuk', 'Susuk', { lampung: 0.47, jawa: 0.3, jabodetabek: 0.04, palembang: 0.05, bengkulu: 0.06, jambi: 0.04, pekanbaru: 0.02 }, 0.01),
+    // https://www.goodnewsfromindonesia.id/indonesiana/sosial-budaya/kosakata-bahasa-jawa-orang-solo
+    o('jujul', 'Jujul', { solo: 0.3, jogja: 0.02, semarang: 0.01, kediri: 0.03 }, 0.001),
     skip({}, 0.03),
   ]),
 ]
