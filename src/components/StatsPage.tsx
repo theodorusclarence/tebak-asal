@@ -81,6 +81,8 @@ export function StatsPage({ onBack, onPlay }: Props) {
         </p>
       </header>
 
+      <Headline games={stats.games} accuracy={stats.accuracy} />
+
       <DuelCard
         id="martabak"
         title="Martabak manis atau terang bulan?"
@@ -141,6 +143,7 @@ function Card({
   title,
   category,
   players,
+  counted = 'pemain yang ngasih tau asalnya',
   children,
 }: {
   id: string
@@ -148,6 +151,8 @@ function Card({
   category?: CategoryId
   /** How many players the card counts, said under it. */
   players: number
+  /** Who those are. Most cards count only players who said where they're from. */
+  counted?: string
   children: ReactNode
 }) {
   const [copied, setCopied] = useState(false)
@@ -173,7 +178,9 @@ function Card({
       </h2>
       {children}
       <footer className="stat__foot">
-        <span>dari {count(players)} pemain</span>
+        <span>
+          dari {count(players)} {counted}
+        </span>
         <button className="link-btn" onClick={share}>
           {copied ? 'Link kecopy' : 'Share'}
         </button>
@@ -350,7 +357,7 @@ function NamesCard({
           .sort((a, b) => a.regions.length - b.regions.length)
         return (
           <div key={questionId} className="names">
-            {heading && <h3 className="names__heading">{heading}</h3>}
+            {heading && <h3 className="names__part display">{heading}</h3>}
             <ul className="names__list">
               {groups.map(({ option, regions }) => (
                 <li key={option.id} className="names__group">
@@ -442,7 +449,7 @@ function AccuracyCard({ accuracy, mixups }: { accuracy?: Partial<Record<RegionId
           Seberapa jago <span className="hl">aku nebak</span>
         </>
       }
-      players={rows.reduce((sum, r) => sum + r.games, 0)}
+      players={Object.values(accuracy ?? {}).reduce((sum, [games]) => sum + games, 0)}
     >
       <h3 className="names__heading">Paling gampang ketebak</h3>
       <Bars rows={easiest.map((r) => ({ key: r.region, name: regionName(r.region), p: r.p }))} />
@@ -464,6 +471,25 @@ function AccuracyCard({ accuracy, mixups }: { accuracy?: Partial<Record<RegionId
   )
 }
 
+/** How many games, and how often the guessed region was the player's real one. */
+function Headline({ games, accuracy }: { games: number; accuracy?: Partial<Record<RegionId, [number, number]>> }) {
+  const [told, hits] = Object.values(accuracy ?? {}).reduce(([t, h], [g, n]) => [t + g, h + n], [0, 0])
+  return (
+    <section className="headline" aria-label="Ringkasan">
+      <div className="headline__item paper">
+        <span className="headline__number display">{count(games)}</span>
+        <span className="headline__label">kali main sampai selesai</span>
+      </div>
+      {told > 0 && (
+        <div className="headline__item paper">
+          <span className="headline__number headline__number--hit display">{percent(hits / told)}</span>
+          <span className="headline__label">tebakan daerahku bener, dari {count(told)} pemain yang ngasih tau asalnya</span>
+        </div>
+      )}
+    </section>
+  )
+}
+
 function GuessesCard({ games, guesses }: { games: number; guesses: Partial<Record<RegionId, number>> }) {
   const top = (Object.entries(guesses) as [RegionId, number][]).slice(0, 10)
   if (top.length < MIN_REGIONS) return null
@@ -477,6 +503,7 @@ function GuessesCard({ games, guesses }: { games: number; guesses: Partial<Recor
         </>
       }
       players={games}
+      counted="game selesai"
     >
       <Bars rows={top.map(([region, n]) => ({ key: region, name: regionName(region), p: n / games }))} max={max} />
     </Card>
