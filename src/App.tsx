@@ -6,7 +6,7 @@ import { Reveal } from './components/Reveal'
 import { StartScreen } from './components/StartScreen'
 import { answer, createGame, finalGuess, nextQuestion, stopReason } from './game/engine'
 import type { GameState, Question } from './game/types'
-import { trackAnswer, trackReveal, trackStart, trackStatsOpened, trackStatsPlay, trackTeaser, trackVerdict, type Verdict } from './lib/analytics'
+import { trackReveal, trackStart, trackStatsOpened, trackStatsPlay, trackTeaser, trackVerdict, type Verdict } from './lib/analytics'
 import { TEASER_ID, teaserFor } from './lib/copy'
 import { markPlayed } from './lib/played'
 
@@ -75,7 +75,6 @@ export default function App() {
     }
     const next = answer(game, question.id, optionId)
     setGame(next)
-    trackAnswer(next)
     upNext.current = nextQuestion(next)
     // Here and not in advance(): the card's timer calls a stale advance that still holds the old game.
     if (!upNext.current) {

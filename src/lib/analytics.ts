@@ -29,19 +29,6 @@ export function trackStart() {
   capture('game_started', { game_id: gameId })
 }
 
-export function trackAnswer(game: GameState) {
-  const step = game.steps.at(-1)
-  if (!step) return
-  capture('question_answered', {
-    game_id: gameId,
-    question_id: step.questionId,
-    option_id: step.optionId,
-    position: game.steps.length,
-    top_region: step.top.region,
-    top_p: step.top.p,
-  })
-}
-
 export type Verdict = 'tepat' | 'meleset'
 
 /**

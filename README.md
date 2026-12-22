@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/69519b79-6063-4539-bc5f-1ee204cb0ebe
 
 ## What the game saves
 
-No account, no name, no email. The game sends PostHog which option you picked for each question, a random ID for the round, the final guess and, if you tell it, whether the guess was right and where you're actually from. That's what makes the guesses better over time: `pnpm calibrate` turns those answers into the weights in `src/game/learned.ts`. OneDollarStats counts page views. Everything else stays in your browser, and every event is listed under [Analytics](#analytics).
+No account, no name, no email. The game sends PostHog a random ID for the round and the final guess, and, if you say whether the guess was right, which option you picked for each question and where you're actually from. That's what makes the guesses better over time: `pnpm calibrate` turns those answers into the weights in `src/game/learned.ts`. OneDollarStats counts page views. Everything else stays in your browser, and every event is listed under [Analytics](#analytics).
 
 ## How it works
 
@@ -33,7 +33,6 @@ OneDollarStats counts page views by domain, so add the deployed domain in its da
 
 PostHog records every answer so the weights can be recalibrated from real players. The public project key lives in `.env.production` (US cloud; set `VITE_POSTHOG_HOST` for another). Without a key PostHog never loads. Events, all tied by `game_id`:
 
-- `question_answered`: `question_id`, `option_id`, `position`, `top_region`, `top_p`
 - `game_revealed`: `guess`, `guess_place` (the city the reveal named, or null), `confidence`, `questions`, `stop_reason`
 - `game_verdict`: `verdict`, `guess`, `guess_place`, `actual` (`lainnya` when the player picked "Daerah lain"), `actual_place` (a city or town picked inside the guessed region, lowercased), `actual_other` (the place they then typed), `actual_rank`, and `answers` as a question → option map
 - `stats_opened`: `from` (`start`, `result`, or `link` when `/statistik` was the first page loaded). The `stats_*` events carry a null `game_id` when no game was played yet
