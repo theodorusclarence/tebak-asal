@@ -40,6 +40,10 @@ export default function App() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
 
+  useEffect(() => {
+    document.title = statsOpen ? 'Statistik pemain · Tebak Asal Daerah' : 'Tebak dari mana · Tebak Asal Daerah'
+  }, [statsOpen])
+
   const openStats = (from: 'start' | 'result') => {
     trackStatsOpened(from)
     scrollBeforeStats.current = window.scrollY

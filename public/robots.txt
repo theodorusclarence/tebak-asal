@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://tebak-asal.thcl.dev/sitemap.xml
