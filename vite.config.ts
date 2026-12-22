@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
-const HOME_TITLE = 'Tebak dari mana · Tebak Asal Daerah'
+const HOME_TITLE = 'Tebak Asal Daerah: Kuis Tebak Kamu Orang Mana'
 const HOME_DESCRIPTION =
   'Jawab beberapa soal receh tentang kebiasaan, makanan, sama cara ngomong kamu. Nanti aku tebak kamu dari daerah mana.'
 const STATS_TITLE = 'Statistik pemain · Tebak Asal Daerah'

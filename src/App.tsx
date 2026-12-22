@@ -41,7 +41,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = statsOpen ? 'Statistik pemain · Tebak Asal Daerah' : 'Tebak dari mana · Tebak Asal Daerah'
+    document.title = statsOpen ? 'Statistik pemain · Tebak Asal Daerah' : 'Tebak Asal Daerah: Kuis Tebak Kamu Orang Mana'
   }, [statsOpen])
 
   const openStats = (from: 'start' | 'result') => {
