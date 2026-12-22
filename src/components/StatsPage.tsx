@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { LEARNED, type AnswerCounts } from '../game/learned'
 import { QUESTIONS } from '../game/questions'
 import type { CategoryId, RegionId } from '../game/types'
-import { CATEGORY, count, percent, regionName } from '../lib/copy'
+import { CATEGORY, count, percent, regionName, regionOf } from '../lib/copy'
 import { usePlayerStats } from '../lib/hooks'
 import { STATS_QUESTIONS } from '../lib/posthogQuery'
 import { ArrowIcon } from './icons'
@@ -41,6 +41,11 @@ function splitsOf(answers: AnswerCounts, questionId: string): Split[] {
 
 const labelOf = (questionId: string, optionId: string) =>
   QUESTIONS.find((q) => q.id === questionId)!.options.find((o) => o.id === optionId)!.label
+/** An option's label inside a sentence: lowercase, except quoted phrases, which stay as said. */
+const inSentence = (questionId: string, optionId: string) => {
+  const label = labelOf(questionId, optionId)
+  return label.startsWith('“') ? label : label.toLowerCase()
+}
 const categoryOf = (questionId: string) => QUESTIONS.find((q) => q.id === questionId)!.category
 const playersIn = (splits: Split[]) => splits.reduce((sum, s) => sum + s.n, 0)
 
@@ -71,8 +76,8 @@ export function StatsPage({ onBack, onPlay }: Props) {
           Statistik <span className="hl">pemain</span>
         </h1>
         <p className="stats__pitch">
-          Ini jawaban pemain yang udah ngasih tau asal aslinya. Semuanya anonim. Persennya dihitung per daerah, dari pemain
-          daerah itu aja.
+          Ini jawaban pemain yang udah ngasih tau asal aslinya. Semuanya anonim. Angka se-Indonesia ditimbang
+          sesuai jumlah penduduk tiap daerah, biar daerah yang pemainnya banyak nggak menang sendiri.
         </p>
       </header>
 
@@ -177,7 +182,81 @@ function Card({
   )
 }
 
-/** Two words for one thing, as one bar per region running from the left word's camp to the right's. */
+/** The most regions a card names as saying it their own way. */
+const MAX_OWN_WAY = 4
+
+/**
+ * Indonesia's answer to one question, then the regions that say it differently. Each region
+ * counts by its population, not its player count, so Jabodetabek's many players don't speak for
+ * the whole country. `pair` fixes which two options get ink and red, so the bar matches the
+ * per-region bars under it; without it they're the top two.
+ */
+function Consensus({ questionId, splits, pair }: { questionId: string; splits: Split[]; pair?: [string, string] }) {
+  const question = QUESTIONS.find((q) => q.id === questionId)!
+  const weight = splits.reduce((sum, s) => sum + regionOf(s.region).population, 0)
+  const national = question.options
+    .filter((o) => !o.neutral)
+    .map((o) => ({
+      id: o.id,
+      p: splits.reduce((sum, s) => sum + regionOf(s.region).population * (s.share[o.id] ?? 0), 0) / weight,
+    }))
+    .sort((a, b) => b.p - a.p)
+  const shareOf = (option: string) => national.find((o) => o.id === option)?.p ?? 0
+  const winner = national[0].id
+  const [ink, red] = pair ?? [national[0].id, national[1].id]
+  const runnerUp = winner === ink ? red : ink
+
+  const big = splits.filter((s) => s.n >= MIN_HEADLINE)
+  // The region that leans hardest to the runner-up, the twist under the headline.
+  const rebel = big.filter((s) => s.top === runnerUp).sort((a, b) => b.share[runnerUp] - a.share[runnerUp])[0]
+  const ownWay = big
+    .filter((s) => s.top !== winner && s.top !== runnerUp)
+    .sort((a, b) => b.share[b.top] - a.share[a.top])
+    .slice(0, MAX_OWN_WAY)
+
+  return (
+    <>
+      <div className="consensus">
+        <p className="consensus__label">Kata Indonesia:</p>
+        <p className="consensus__word display">{labelOf(questionId, winner)}</p>
+        <span className="duel__bar consensus__bar" aria-hidden="true">
+          <span className="duel__left" style={{ width: `${shareOf(ink) * 100}%` }} />
+          <span className="duel__other" />
+          <span className="duel__right" style={{ width: `${shareOf(red) * 100}%` }} />
+        </span>
+        <p className="consensus__split">
+          <span>
+            {labelOf(questionId, ink)} <strong>{percent(shareOf(ink))}</strong>
+          </span>
+          <span className="duel__p-right">
+            {labelOf(questionId, red)} <strong>{percent(shareOf(red))}</strong>
+          </span>
+        </p>
+      </div>
+      <p className="stat__lead">
+        Se-Indonesia, <strong>{percent(shareOf(winner))}</strong> bilang {inSentence(questionId, winner)}.
+        {rebel && (
+          <>
+            {' '}Tapi di antara pemain dari {regionName(rebel.region)}, <strong>{percent(rebel.share[runnerUp])}</strong> bilang{' '}
+            {inSentence(questionId, runnerUp)}.
+          </>
+        )}
+      </p>
+      {ownWay.length > 0 && (
+        <ul className="stat__notes">
+          {ownWay.map((s) => (
+            <li key={s.region} className="hand">
+              Pemain dari {regionName(s.region)} punya versi sendiri: {percent(s.share[s.top])} bilang{' '}
+              {inSentence(questionId, s.top)}.
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  )
+}
+
+/** Two words for one thing; per region, one bar running from the left word's camp to the right's. */
 function DuelCard({
   id,
   title,
@@ -199,65 +278,47 @@ function DuelCard({
   )
   const leftLabel = labelOf(questionId, left)
   const rightLabel = labelOf(questionId, right)
-  const big = splits.filter((s) => s.n >= MIN_HEADLINE)
-  const hero = (option: string) => big.filter((s) => s.top === option).sort((a, b) => b.share[option] - a.share[option])[0]
-  const leftHero = hero(left)
-  const rightHero = hero(right)
-  const thirdCamps = big.filter((s) => s.top !== left && s.top !== right).sort((a, b) => b.n - a.n)
 
   return (
     <Card id={id} title={title} category={categoryOf(questionId)} players={playersIn(splits)}>
-      {leftHero && rightHero && (
-        <p className="stat__lead">
-          Di antara pemain dari {regionName(leftHero.region)}, <strong>{percent(leftHero.share[left])}</strong> bilang{' '}
-          {leftLabel.toLowerCase()}. Pemain dari {regionName(rightHero.region)}?{' '}
-          <strong>{percent(rightHero.share[right])}</strong> {rightLabel.toLowerCase()}.
+      <Consensus questionId={questionId} splits={splits} pair={[left, right]} />
+      <details className="duel__more">
+        <summary className="link-btn">Lihat per daerah ({rows.length})</summary>
+        <p className="duel__legend" aria-hidden="true">
+          <span className="duel__key duel__key--left">{leftLabel}</span>
+          <span className="duel__key duel__key--right">{rightLabel}</span>
+          <span className="duel__key duel__key--other">lainnya</span>
         </p>
-      )}
-      <p className="duel__legend" aria-hidden="true">
-        <span className="duel__key duel__key--left">{leftLabel}</span>
-        <span className="duel__key duel__key--right">{rightLabel}</span>
-        <span className="duel__key duel__key--other">nama lain</span>
-      </p>
-      <ol className="duel">
-        {rows.map((s) => {
-          const l = s.share[left] ?? 0
-          const r = s.share[right] ?? 0
-          return (
-            <li key={s.region} className="duel__row">
-              <span className="duel__name">{regionName(s.region)}</span>
-              <span className="duel__bar" aria-hidden="true">
-                <span className="duel__left" style={{ width: `${l * 100}%` }} />
-                <span className="duel__other" />
-                <span className="duel__right" style={{ width: `${r * 100}%` }} />
-              </span>
-              <span className="duel__p">
-                <span className="visually-hidden">
-                  {leftLabel} {percent(l)}, {rightLabel} {percent(r)}
+        <ol className="duel">
+          {rows.map((s) => {
+            const l = s.share[left] ?? 0
+            const r = s.share[right] ?? 0
+            return (
+              <li key={s.region} className="duel__row">
+                <span className="duel__name">{regionName(s.region)}</span>
+                <span className="duel__bar" aria-hidden="true">
+                  <span className="duel__left" style={{ width: `${l * 100}%` }} />
+                  <span className="duel__other" />
+                  <span className="duel__right" style={{ width: `${r * 100}%` }} />
                 </span>
-                <span aria-hidden="true">
-                  {percent(l)} · <span className="duel__p-right">{percent(r)}</span>
+                <span className="duel__p">
+                  <span className="visually-hidden">
+                    {leftLabel} {percent(l)}, {rightLabel} {percent(r)}
+                  </span>
+                  <span aria-hidden="true">
+                    {percent(l)} · <span className="duel__p-right">{percent(r)}</span>
+                  </span>
                 </span>
-              </span>
-            </li>
-          )
-        })}
-      </ol>
-      {thirdCamps.length > 0 && (
-        <ul className="stat__notes">
-          {thirdCamps.map((s) => (
-            <li key={s.region} className="hand">
-              Pemain dari {regionName(s.region)} punya nama sendiri: {percent(s.share[s.top])} bilang{' '}
-              {labelOf(questionId, s.top).toLowerCase()}.
-            </li>
-          ))}
-        </ul>
-      )}
+              </li>
+            )
+          })}
+        </ol>
+      </details>
     </Card>
   )
 }
 
-/** Which word each region mostly uses, grouped by the word. */
+/** Many words for one thing; per region, the word most of its players use, grouped by the word. */
 function NamesCard({
   id,
   title,
@@ -285,23 +346,26 @@ function NamesCard({
         return (
           <div key={questionId} className="names">
             {heading && <h3 className="names__heading">{heading}</h3>}
-            <ul className="names__list">
-              {groups.map(({ option, regions }) => (
-                <li key={option.id} className="names__group">
-                  <span className="names__word">
-                    <span className="hl">{option.label}</span>
-                  </span>
-                  <span className="names__regions">
-                    {regions.slice(0, 5).map((s) => (
-                      <span key={s.region} className="names__region">
-                        {regionName(s.region)} <strong>{percent(s.share[option.id])}</strong>
-                      </span>
-                    ))}
-                    {regions.length > 5 && <span className="names__more">+{regions.length - 5} daerah lain</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <Consensus questionId={questionId} splits={splits} />
+            <details className="duel__more">
+              <summary className="link-btn">Lihat per daerah ({splits.length})</summary>
+              <ul className="names__list">
+                {groups.map(({ option, regions }) => (
+                  <li key={option.id} className="names__group">
+                    <span className="names__word">
+                      <span className="hl">{option.label}</span>
+                    </span>
+                    <span className="names__regions">
+                      {regions.map((s) => (
+                        <span key={s.region} className="names__region">
+                          {regionName(s.region)} <strong>{percent(s.share[option.id])}</strong>
+                        </span>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
         )
       })}

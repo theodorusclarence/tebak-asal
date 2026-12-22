@@ -172,6 +172,66 @@
   color: var(--red);
 }
 
+/* ── Indonesia's answer: population-weighted across regions ───────── */
+
+.consensus {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 14px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--map-paper);
+}
+.consensus__label {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.consensus__word {
+  color: var(--red);
+  font-size: 38px;
+  filter: url(#stamp-ink);
+}
+.consensus__bar {
+  height: 22px;
+  border-width: 2.5px;
+  border-radius: 11px;
+}
+.consensus__split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.consensus__split strong {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.duel__more {
+  display: flex;
+  flex-direction: column;
+}
+.duel__more summary {
+  width: fit-content;
+  list-style: none;
+  cursor: pointer;
+}
+.duel__more summary::-webkit-details-marker {
+  display: none;
+}
+.duel__more[open] summary {
+  margin-bottom: 14px;
+}
+.duel__more .duel__legend {
+  margin-bottom: 10px;
+}
+
 /* ── Names: which word each region mostly uses ───────────────────────── */
 
 .names {
