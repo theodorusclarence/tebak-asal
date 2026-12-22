@@ -337,9 +337,19 @@ export function Breakdown({ game, initialVerdict, onReplay, onStats }: Props) {
                 <PodiumRow rank={guessRank} region={guess} p={guessedHere / crowdGames} max={crowdMax} mine outside />
               )}
             </ol>
-            <button className="btn btn--small btn--block crowd__more" onClick={onStats}>
-              Lihat statistik pemain lainnya
-              <ArrowIcon size={20} />
+          </div>
+        </section>
+
+        <section className="result__section">
+          <div className="teaser paper">
+            <span className="tape tape--strip tape--rose teaser__tape" aria-hidden="true" />
+            <h2 className="teaser__title display">
+              Martabak manis atau <span className="hl">terang bulan</span>?
+            </h2>
+            <p className="teaser__text">Lihat jawaban pemain dari tiap daerah, dari nama gorengan sampai gue-lo.</p>
+            <button className="btn btn--primary btn--block" onClick={onStats}>
+              Lihat statistik pemain
+              <ArrowIcon size={22} />
             </button>
           </div>
         </section>
