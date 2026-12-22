@@ -360,21 +360,52 @@ function meta() {
 }
 setInterval(meta, 30000)
 
+// Each range's last response, kept in IndexedDB so the page draws it at once and fetches behind it.
+const db = new Promise((ok, no) => {
+  const req = indexedDB.open('tebak-dashboard', 1)
+  req.onupgradeneeded = () => req.result.createObjectStore('data')
+  req.onsuccess = () => ok(req.result)
+  req.onerror = () => no(req.error)
+})
+function stored(mode, call) {
+  return db.then((d) => new Promise((ok, no) => {
+    const req = call(d.transaction('data', mode).objectStore('data'))
+    req.onsuccess = () => ok(req.result)
+    req.onerror = () => no(req.error)
+  })).catch(() => undefined)
+}
+const stamp = (d) => d.ods.at + '|' + (d.ph ? d.ph.at : '')
+function show(body) {
+  data = body
+  document.getElementById('grid').removeAttribute('aria-busy')
+  render()
+  meta()
+}
+
+let loading = 0
 async function load(fresh) {
-  for (const b of document.querySelectorAll('#ranges button')) b.setAttribute('aria-pressed', String(b.dataset.range === range))
+  const r = range
+  for (const b of document.querySelectorAll('#ranges button')) b.setAttribute('aria-pressed', String(b.dataset.range === r))
   const btn = document.getElementById('refresh')
-  btn.disabled = true
+  btn.disabled = !!++loading
   try {
-    const res = await fetch('data?range=' + range + (fresh ? '&fresh=1' : ''))
+    if (!fresh) {
+      const hit = await stored('readonly', (s) => s.get(r))
+      if (hit && r === range) show(hit)
+    }
+    // Until this range has numbers, the old range's tiles stay up, dimmed.
+    if (r === range && (!data || data.range !== r)) document.getElementById('grid').setAttribute('aria-busy', 'true')
+    const res = await fetch('data?range=' + r + (fresh ? '&fresh=1' : ''))
     const body = await res.json()
     if (!res.ok) throw new Error(body.error || res.status)
-    data = body
-    render()
-    meta()
+    stored('readwrite', (s) => s.put(body, r))
+    if (r !== range) return
+    if (data && data.range === r && stamp(data) === stamp(body)) meta()
+    else show(body)
   } catch (e) {
-    document.getElementById('meta').innerHTML = '<span class="error">Could not load: ' + esc(e.message) + '</span>'
+    if (r === range) document.getElementById('meta').innerHTML = '<span class="error">Could not load: ' + esc(e.message) + '</span>'
   } finally {
-    btn.disabled = false
+    btn.disabled = !!--loading
   }
 }
 document.getElementById('ranges').addEventListener('click', (e) => {
@@ -415,7 +446,8 @@ export const PAGE = /* html */ `<!doctype html>
   .refresh[disabled] svg { animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .refresh[disabled] svg { animation: none; } }
-  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; align-items: start; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; align-items: start; transition: opacity .15s; }
+  .grid[aria-busy="true"] { opacity: .45; }
   .tile { grid-column: span 6; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
   .w12 { grid-column: span 12; } .w8 { grid-column: span 8; } .w4 { grid-column: span 4; }
   @media (max-width: 760px) { .tile, .w4, .w8 { grid-column: span 12; } }
