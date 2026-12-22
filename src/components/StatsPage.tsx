@@ -187,9 +187,6 @@ function Card({
   )
 }
 
-/** The most regions a card names as saying it their own way. */
-const MAX_OWN_WAY = 4
-
 /**
  * Indonesia's answer to one question, then the regions that say it differently. Each region
  * counts by its population, not its player count, so Jabodetabek's many players don't speak for
@@ -214,10 +211,10 @@ function Consensus({ questionId, splits, pair }: { questionId: string; splits: S
   const big = splits.filter((s) => s.n >= MIN_HEADLINE)
   // The region that leans hardest to the runner-up, the twist under the headline.
   const rebel = big.filter((s) => s.top === runnerUp).sort((a, b) => b.share[runnerUp] - a.share[runnerUp])[0]
-  const ownWay = big
+  // Every region where a third name wins, since the per-region bars only show the two.
+  const ownWay = splits
     .filter((s) => s.top !== winner && s.top !== runnerUp)
     .sort((a, b) => b.share[b.top] - a.share[a.top])
-    .slice(0, MAX_OWN_WAY)
 
   return (
     <>
@@ -283,7 +280,8 @@ function DuelCard({
   right: string
 }) {
   if (splits.length < MIN_REGIONS) return null
-  const rows = [...splits].sort(
+  // Regions where a third name wins are listed under "Punya versi sendiri" instead.
+  const rows = splits.filter((s) => s.top === left || s.top === right).sort(
     (a, b) => (b.share[left] ?? 0) - (b.share[right] ?? 0) - ((a.share[left] ?? 0) - (a.share[right] ?? 0)),
   )
   const leftLabel = labelOf(questionId, left)
@@ -297,7 +295,6 @@ function DuelCard({
         <p className="duel__legend" aria-hidden="true">
           <span className="duel__key duel__key--left">{leftLabel}</span>
           <span className="duel__key duel__key--right">{rightLabel}</span>
-          <span className="duel__key duel__key--other">lainnya</span>
         </p>
         <ol className="duel">
           {rows.map((s) => {
