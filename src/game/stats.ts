@@ -196,57 +196,5 @@ export const GUESS_STATS: PlayerStats = {
       75,
       25
     ]
-  },
-  "mixups": [
-    [
-      "jabodetabek",
-      "bandung",
-      142
-    ],
-    [
-      "bandung",
-      "jabodetabek",
-      76
-    ],
-    [
-      "serang",
-      "jabodetabek",
-      61
-    ],
-    [
-      "semarang",
-      "jogja",
-      47
-    ],
-    [
-      "surabaya",
-      "tapalkuda",
-      44
-    ],
-    [
-      "surabaya",
-      "kediri",
-      40
-    ],
-    [
-      "jabodetabek",
-      "jogja",
-      39
-    ],
-    [
-      "banjarmasin",
-      "palangkaraya",
-      39
-    ],
-    [
-      "kediri",
-      "surabaya",
-      35
-    ],
-    [
-      "lampung",
-      "jabodetabek",
-      33
-    ]
-  ]
+  }
 }

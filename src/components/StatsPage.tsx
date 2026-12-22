@@ -82,6 +82,7 @@ export function StatsPage({ onBack, onPlay }: Props) {
       </header>
 
       <Headline games={stats.games} accuracy={stats.accuracy} />
+      <GuessesCard games={stats.games} guesses={stats.guesses} />
 
       <DuelCard
         id="martabak"
@@ -125,8 +126,7 @@ export function StatsPage({ onBack, onPlay }: Props) {
         category="kosakata"
         parts={[{ questionId: 'gue-lo', splits: splitsOf(answers, 'gue-lo') }]}
       />
-      <AccuracyCard accuracy={stats.accuracy} mixups={stats.mixups} />
-      <GuessesCard games={stats.games} guesses={stats.guesses} />
+      <AccuracyCard accuracy={stats.accuracy} />
 
       <button className="btn btn--primary btn--big stats__play" onClick={onPlay}>
         Coba tebak
@@ -345,14 +345,21 @@ function NamesCard({
   return (
     <Card id={id} title={title} category={category} players={Math.max(...shown.map((p) => playersIn(p.splits)))}>
       {shown.map(({ questionId, heading, splits }) => {
-        const groups = QUESTIONS.find((q) => q.id === questionId)!
-          .options.map((o) => ({
+        const options = QUESTIONS.find((q) => q.id === questionId)!.options.filter((o) => !o.neutral)
+        const groups = options
+          .map((o) => ({
             option: o,
             regions: splits.filter((s) => s.top === o.id).sort((a, b) => b.share[o.id] - a.share[o.id]),
           }))
           .filter((g) => g.regions.length > 0)
           // Words that belong to fewer regions are the fun ones, so they go first.
           .sort((a, b) => a.regions.length - b.regions.length)
+        // Words that win nowhere still get a line: the region that uses them most.
+        const minor = options
+          .filter((o) => !groups.some((g) => g.option.id === o.id))
+          .map((o) => ({ option: o, best: [...splits].sort((a, b) => (b.share[o.id] ?? 0) - (a.share[o.id] ?? 0))[0] }))
+          .filter(({ option, best }) => (best.share[option.id] ?? 0) >= MIN_MINOR_SHARE)
+          .sort((a, b) => b.best.share[b.option.id] - a.best.share[a.option.id])
         return (
           <div key={questionId} className="names">
             {heading && <h3 className="names__part display">{heading}</h3>}
@@ -372,6 +379,16 @@ function NamesCard({
                   </span>
                 </li>
               ))}
+              {minor.map(({ option, best }) => (
+                <li key={option.id} className="names__group names__group--minor">
+                  <span className="names__word">{option.label}</span>
+                  <span className="names__regions">
+                    <span className="names__region">
+                      paling banyak di {regionName(best.region)} <strong>{percent(best.share[option.id])}</strong>
+                    </span>
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
         )
@@ -379,6 +396,9 @@ function NamesCard({
     </Card>
   )
 }
+
+/** A word that wins nowhere shows only when some region uses it this much. */
+const MIN_MINOR_SHARE = 0.05
 
 /** A word owns a region when most of its players use it and no other region comes close. */
 const OWN_MIN_ANSWERS = 50
@@ -427,9 +447,8 @@ function OwnWordsCard({ answers }: { answers: AnswerCounts }) {
 }
 
 const MIN_VERDICTS = 50
-const MIN_MIXUPS = 30
 
-function AccuracyCard({ accuracy, mixups }: { accuracy?: Partial<Record<RegionId, [number, number]>>; mixups?: [RegionId, RegionId, number][] }) {
+function AccuracyCard({ accuracy }: { accuracy?: Partial<Record<RegionId, [number, number]>> }) {
   const rows = (Object.entries(accuracy ?? {}) as [RegionId, [number, number]][])
     .filter(([, [games]]) => games >= MIN_VERDICTS)
     .map(([region, [games, hits]]) => ({ region, games, p: hits / games }))
@@ -437,7 +456,6 @@ function AccuracyCard({ accuracy, mixups }: { accuracy?: Partial<Record<RegionId
   if (rows.length < MIN_REGIONS) return null
   const easiest = rows.slice(0, 5)
   const hardest = rows.slice(-5).reverse()
-  const misses = (mixups ?? []).filter(([, , n]) => n >= MIN_MIXUPS).slice(0, 5)
 
   return (
     <Card
@@ -453,18 +471,6 @@ function AccuracyCard({ accuracy, mixups }: { accuracy?: Partial<Record<RegionId
       <Bars rows={easiest.map((r) => ({ key: r.region, name: regionName(r.region), p: r.p }))} />
       <h3 className="names__heading">Paling sering bikin aku meleset</h3>
       <Bars rows={hardest.map((r) => ({ key: r.region, name: regionName(r.region), p: r.p }))} />
-      {misses.length > 0 && (
-        <>
-          <h3 className="names__heading">Yang paling sering ketuker</h3>
-          <ul className="stat__notes">
-            {misses.map(([guess, actual, n]) => (
-              <li key={`${guess}-${actual}`}>
-                <strong>{count(n)}</strong> pemain dari {regionName(actual)} aku kira dari {regionName(guess)}.
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
     </Card>
   )
 }

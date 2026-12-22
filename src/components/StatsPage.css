@@ -319,6 +319,12 @@
   font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
+.names__group--minor .names__word {
+  font-size: 16px;
+}
+.names__group--minor .names__regions {
+  color: var(--ink-soft);
+}
 .names__more {
   color: var(--ink-soft);
 }

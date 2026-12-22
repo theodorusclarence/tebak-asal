@@ -57,14 +57,12 @@ export async function fetchGuessStats(key: string, host?: string, projectId?: st
 /** The questions the stats page shows, split by where players said they're actually from. */
 export const STATS_QUESTIONS = ['martabak', 'bakwan', 'tahu-isi', 'angkot', 'banget', 'es-teh-nama', 'gue-lo', 'basing', 'kalian', 'motor']
 
-/** Everything /api/stats serves. Only games with a verdict count toward `answers`, `accuracy` and `mixups`. */
+/** Everything /api/stats serves. Only games with a verdict count toward `answers` and `accuracy`. */
 export interface PlayerStats extends GuessStats {
   /** question → actual region → option → players. Missing in the snapshot, where the page reads LEARNED. */
   answers?: AnswerCounts
   /** actual region → [games, games where the region guess was right]. */
   accuracy?: Partial<Record<RegionId, [games: number, hits: number]>>
-  /** The most common wrong region guesses, largest first. */
-  mixups?: [guess: RegionId, actual: RegionId, n: number][]
 }
 
 export async function fetchPlayerStats(key: string, host?: string, projectId?: string): Promise<PlayerStats> {
@@ -114,7 +112,6 @@ export async function fetchPlayerStats(key: string, host?: string, projectId?: s
   }
 
   const accuracy: NonNullable<PlayerStats['accuracy']> = {}
-  const mixups = new Map<string, number>()
   for (const [rawGuess, rawActual, n] of pairRows) {
     const guess = regionId(rawGuess)
     const actual = regionId(rawActual)
@@ -122,16 +119,7 @@ export async function fetchPlayerStats(key: string, host?: string, projectId?: s
     const row = (accuracy[actual] ??= [0, 0])
     row[0] += n
     if (guess === actual) row[1] += n
-    else mixups.set(`${guess} ${actual}`, (mixups.get(`${guess} ${actual}`) ?? 0) + n)
   }
 
-  return {
-    ...guesses,
-    answers,
-    accuracy,
-    mixups: [...mixups]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
-      .map(([pair, n]) => [...(pair.split(' ') as [RegionId, RegionId]), n]),
-  }
+  return { ...guesses, answers, accuracy }
 }
