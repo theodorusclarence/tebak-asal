@@ -6,7 +6,7 @@ import { Reveal } from './components/Reveal'
 import { StartScreen } from './components/StartScreen'
 import { answer, createGame, finalGuess, nextQuestion, stopReason } from './game/engine'
 import type { GameState, Question } from './game/types'
-import { trackAnswer, trackReveal, trackStart, trackVerdict, type Verdict } from './lib/analytics'
+import { trackAnswer, trackReveal, trackStart, trackTeaser, trackVerdict, type Verdict } from './lib/analytics'
 import { TEASER_ID, teaserFor } from './lib/copy'
 
 type Phase = 'start' | 'play' | 'reveal' | 'result'
@@ -36,6 +36,7 @@ export default function App() {
   const handleAnswer = (optionId: string) => {
     if (!question) return
     if (question.id === TEASER_ID) {
+      trackTeaser(finalGuess(game), optionId, question.options.find((o) => o.id === optionId)?.label ?? optionId)
       upNext.current = null
       return
     }

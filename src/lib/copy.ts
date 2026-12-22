@@ -147,7 +147,7 @@ export const TEASER_ID = 'teaser'
 
 /**
  * One last question about the guessed region, asked only when the game stopped because it was sure.
- * Any answer is fine: it never reaches the engine or analytics.
+ * Any answer is fine: it never reaches the engine, only its own teaser_answered event.
  */
 export function teaserFor(game: GameState): Question<string> | null {
   if (stopReason(game) !== 'confident') return null

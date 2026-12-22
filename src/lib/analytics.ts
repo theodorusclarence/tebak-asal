@@ -72,6 +72,11 @@ export function trackVerdict(
   })
 }
 
+/** The joke question before the reveal. Its own event, so it never reaches calibration. */
+export function trackTeaser(region: RegionId, optionId: string, answer: string) {
+  capture('teaser_answered', { game_id: gameId, region, option_id: optionId, answer })
+}
+
 export function trackMadeByClick(from: 'start' | 'result' | 'verdict') {
   capture('made_by_clicked', { game_id: gameId, from })
 }
