@@ -106,6 +106,25 @@ input {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
+a:focus-visible,
+.link-btn:focus-visible {
+  border-radius: 4px;
+}
+/* On an inked box an outline would trace only the box and run into the drop below it, and a second
+   ink line reads as a double border. A highlighter ring hugs both instead. The drop and its colour
+   come from --drop and --drop-ink, so hover and press change the drop without losing the ring. */
+.btn:focus-visible,
+.opt:focus-visible,
+.other__input:focus-visible,
+.sheet__search:focus-visible,
+.picker__field--button:focus-visible,
+.picker__field--input:has(.picker__input:focus-visible) {
+  outline: 0;
+  box-shadow:
+    0 var(--drop, 0) 0 var(--drop-ink, var(--ink)),
+    0 0 0 5px var(--hl),
+    0 var(--drop, 0) 0 5px var(--hl);
+}
 
 .defs {
   position: absolute;
@@ -169,7 +188,8 @@ input {
   border: 2.5px solid var(--ink);
   border-radius: 16px;
   background: var(--paper);
-  box-shadow: 0 4px 0 var(--ink);
+  --drop: 4px;
+  box-shadow: 0 var(--drop) 0 var(--drop-ink, var(--ink));
   font-family: var(--font-display);
   font-size: 20px;
   line-height: 1.1;
@@ -180,8 +200,8 @@ input {
     box-shadow 0.12s var(--ease-out);
 }
 .btn:active {
+  --drop: 1px;
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--ink);
 }
 .btn svg {
   flex: none;
@@ -201,7 +221,7 @@ input {
   min-height: 68px;
   font-size: 26px;
   border-radius: 20px;
-  box-shadow: 0 6px 0 var(--ink);
+  --drop: 6px;
 }
 .btn--big:active {
   transform: translateY(5px);
@@ -218,15 +238,15 @@ input {
 }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover {
+    --drop: 5px;
     transform: translateY(-1px);
-    box-shadow: 0 5px 0 var(--ink);
   }
   .btn--big:hover {
-    box-shadow: 0 7px 0 var(--ink);
+    --drop: 7px;
   }
   .btn:active {
+    --drop: 1px;
     transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--ink);
   }
 }
 

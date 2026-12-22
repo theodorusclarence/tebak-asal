@@ -315,7 +315,8 @@
   border: 2.5px solid var(--ink);
   border-radius: 14px;
   background: var(--paper);
-  box-shadow: 0 3px 0 var(--ink);
+  --drop: 3px;
+  box-shadow: 0 var(--drop) 0 var(--ink);
   font-size: 17px;
   font-weight: 800;
 }

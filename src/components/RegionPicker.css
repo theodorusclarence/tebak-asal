@@ -27,16 +27,6 @@
   --drop: 1px;
   transform: translateY(2px);
 }
-/* An outline would trace only the box and run into the drop below it, and a second ink line reads as a
-   double border. A highlighter ring hugs both instead. */
-.picker__field--button:focus-visible,
-.picker__field--input:has(.picker__input:focus-visible) {
-  outline: 0;
-  box-shadow:
-    0 var(--drop) 0 var(--ink),
-    0 0 0 5px var(--hl),
-    0 var(--drop) 0 5px var(--hl);
-}
 .picker__placeholder {
   color: var(--ink-soft);
 }
@@ -301,10 +291,7 @@
   padding: 8px 14px;
   border: 2.5px solid var(--ink);
   border-radius: 14px;
-  box-shadow: none;
-}
-.sheet__search:focus-visible {
-  outline-offset: 2px;
+  --drop: 0px;
 }
 
 .sheet__body {

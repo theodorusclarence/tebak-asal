@@ -169,7 +169,7 @@
 .reveal__choices .btn {
   border-color: var(--bg);
   color: var(--ink);
-  box-shadow: 0 4px 0 rgb(238 231 218 / 0.35);
+  --drop-ink: rgb(238 231 218 / 0.35);
 }
 .reveal__choices .btn:not(.btn--primary) {
   background: var(--bg);

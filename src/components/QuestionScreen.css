@@ -125,7 +125,8 @@
   border: 2.5px solid var(--ink);
   border-radius: 15px;
   background: var(--paper);
-  box-shadow: 0 3px 0 var(--ink);
+  --drop: 3px;
+  box-shadow: 0 var(--drop) 0 var(--ink);
   font-size: 17px;
   font-weight: 800;
   line-height: 1.2;
@@ -176,8 +177,8 @@
 
 .opt:active,
 .opt--picked {
+  --drop: 0px;
   transform: translateY(3px);
-  box-shadow: 0 0 0 var(--ink);
 }
 .opt--picked .opt__key {
   background: var(--ink);
@@ -195,7 +196,7 @@
   border-style: dashed;
   border-width: 2px;
   background: transparent;
-  box-shadow: none;
+  --drop: 0px;
   color: var(--ink-soft);
   font-weight: 700;
 }
@@ -211,14 +212,14 @@
 
 @media (hover: hover) and (pointer: fine) {
   .opt:not(:disabled):not(.opt--picked):hover {
+    --drop: 4px;
     transform: translateY(-1px);
-    box-shadow: 0 4px 0 var(--ink);
   }
   .opt:not(:disabled):not(.opt--picked):hover .opt__key {
     background: var(--hl);
   }
   .opt--neutral:not(:disabled):not(.opt--picked):hover {
-    box-shadow: none;
+    --drop: 0px;
     background: rgb(255 255 255 / 0.5);
   }
 }
