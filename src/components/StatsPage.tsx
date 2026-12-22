@@ -119,13 +119,11 @@ export function StatsPage({ onBack, onPlay }: Props) {
         category="jajanan"
         parts={[{ questionId: 'es-teh-nama', splits: splitsOf(answers, 'es-teh-nama') }]}
       />
-      <DuelCard
+      <NamesCard
         id="gue-lo"
-        title="Gue-lo atau aku-kamu?"
-        splits={splitsOf(answers, 'gue-lo')}
-        questionId="gue-lo"
-        left="gue-lo"
-        right="aku-kamu"
+        title="Gue-lo, aku-kamu, atau aku-kau"
+        category="kosakata"
+        parts={[{ questionId: 'gue-lo', splits: splitsOf(answers, 'gue-lo') }]}
       />
       <AccuracyCard accuracy={stats.accuracy} mixups={stats.mixups} />
       <GuessesCard games={stats.games} guesses={stats.guesses} />
