@@ -665,6 +665,7 @@ const TRANSPORTASI: Question[] = [
     o('taksi', 'Taksi / taksi kota', { papua: 0.8, banjarmasin: 0.6, kaltim: 0.5, bengkulu: 0.65, palembang: 0.05 }, 0.004),
     o('carry', 'Carry / Bimbar', { batam: 0.55 }, 0.002),
     o('labi', 'Labi-labi', { aceh: 0.75 }, 0.002),
+    o('datsu', 'Daihatsu / Datsu', { semarang: 0.3 }, 0.002),
     skip({
       jogja: 0.4, banjarmasin: 0.15, kaltim: 0.12, bali: 0.25, semarang: 0.12,
       bangka: 0.3, batam: 0.3, jambi: 0.2, bengkulu: 0.15, gorontalo: 0.3, madura: 0.3,
