@@ -24,7 +24,28 @@ const posthog = KEY
     })
   : null
 
+declare global {
+  interface Window {
+    stonks?: { event: (name: string, props?: Record<string, string>) => void }
+  }
+}
+
+/**
+ * OneDollarStats has no event cap, so every event goes there too, while PostHog's free quota is
+ * used up. Its props must be strings; each answer becomes its own prop, and the per-round id is
+ * left out because it would only add a row per game.
+ */
+function stonksProps({ answers, ...properties }: Record<string, unknown>) {
+  const props: Record<string, string> = {}
+  for (const [key, value] of Object.entries({ ...properties, ...(answers as object) })) {
+    if (value == null || key === 'game_id') continue
+    props[key] = typeof value === 'number' && !Number.isInteger(value) ? value.toFixed(2) : String(value)
+  }
+  return props
+}
+
 function capture(event: string, properties: Record<string, unknown>) {
+  window.stonks?.event(event, stonksProps(properties))
   void posthog?.then((client) => client.capture(event, properties))
 }
 
