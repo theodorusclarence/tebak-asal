@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { finalGuess } from '../game/engine'
 import type { GameState } from '../game/types'
-import type { Verdict } from '../lib/analytics'
+import { trackRevealChoice, type Verdict } from '../lib/analytics'
 import { revealedOf } from '../lib/copy'
 import { usePageVisible, usePrefersReducedMotion } from '../lib/hooks'
 import { CheckIcon, CrossIcon } from './icons'
@@ -70,6 +70,7 @@ export function Reveal({ game, onContinue }: Props) {
   useEffect(() => {
     if (stage !== 'done' || reduced || !visible) return
     const timer = window.setTimeout(() => {
+      trackRevealChoice('timeout')
       continueRef.current(null)
     }, AUTO_CONTINUE_MS)
     return () => clearTimeout(timer)
@@ -147,6 +148,7 @@ export function Reveal({ game, onContinue }: Props) {
                   className="btn btn--primary"
                   onClick={(e) => {
                     e.stopPropagation()
+                    trackRevealChoice('tepat')
                     onContinue('tepat')
                   }}
                 >
@@ -157,6 +159,7 @@ export function Reveal({ game, onContinue }: Props) {
                   className="btn"
                   onClick={(e) => {
                     e.stopPropagation()
+                    trackRevealChoice('meleset')
                     onContinue('meleset')
                   }}
                 >
@@ -171,6 +174,7 @@ export function Reveal({ game, onContinue }: Props) {
                 className="reveal__skip"
                 onClick={(e) => {
                   e.stopPropagation()
+                  trackRevealChoice('ada_deh')
                   onContinue(null)
                 }}
               >

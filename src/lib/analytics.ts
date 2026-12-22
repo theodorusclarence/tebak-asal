@@ -44,17 +44,45 @@ function stonksProps({ answers, ...properties }: Record<string, unknown>) {
   return props
 }
 
-function capture(event: string, properties: Record<string, unknown>) {
+/** Sent to OneDollarStats only: these come once per answer or click, too many for PostHog's quota. */
+function count(event: string, properties: Record<string, unknown>) {
   window.stonks?.event(event, stonksProps(properties))
+}
+
+function capture(event: string, properties: Record<string, unknown>) {
+  count(event, properties)
   void posthog?.then((client) => client.capture(event, properties))
 }
 
 /** Ties every event of one round together, so answers can be joined to the verdict. */
 let gameId = ''
 
-/** A new round gets a new id. Starting a round isn't an event: game_revealed counts finished games. */
+/** A new round gets a new id. */
 export function newRound() {
   gameId = crypto.randomUUID()
+  count('game_started', {})
+}
+
+export function trackAnswer(game: GameState) {
+  const step = game.steps.at(-1)
+  if (!step) return
+  count('question_answered', {
+    question_id: step.questionId,
+    option_id: step.optionId,
+    position: game.steps.length,
+    top_region: step.top.region,
+    top_p: step.top.p,
+  })
+}
+
+/** The joke question before the reveal. Its own event, so it never reaches calibration. */
+export function trackTeaser(region: RegionId, optionId: string, answer: string) {
+  count('teaser_answered', { region, option_id: optionId, answer })
+}
+
+/** What the player did on the reveal: answered, tapped Ada deh, or let its countdown run out. */
+export function trackRevealChoice(choice: Verdict | 'ada_deh' | 'timeout') {
+  count('reveal_choice', { choice })
 }
 
 export type Verdict = 'tepat' | 'meleset'

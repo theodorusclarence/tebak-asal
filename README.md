@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/69519b79-6063-4539-bc5f-1ee204cb0ebe
 
 ## What the game saves
 
-No account, no name, no email. The game sends PostHog a random ID for the round and the final guess, and, if you say whether the guess was right, which option you picked for each question and where you're actually from. That's what makes the guesses better over time: `pnpm calibrate` turns those answers into the weights in `src/game/learned.ts`. OneDollarStats counts page views. Everything else stays in your browser, and every event is listed under [Analytics](#analytics).
+No account, no name, no email. The game sends PostHog a random ID for the round and the final guess, and, if you say whether the guess was right, which option you picked for each question and where you're actually from. That's what makes the guesses better over time: `pnpm calibrate` turns those answers into the weights in `src/game/learned.ts`. OneDollarStats counts page views and gets the same events plus each answer as you give it, without the round ID. Everything else stays in your browser, and every event is listed under [Analytics](#analytics).
 
 ## How it works
 
@@ -29,7 +29,12 @@ pnpm run deploy   # Cloudflare Workers static assets, needs wrangler login or CL
 
 ## Analytics
 
-OneDollarStats counts page views by domain, so add the deployed domain in its dashboard.
+OneDollarStats counts page views by domain, so add the deployed domain in its dashboard. It has no event cap, so it also gets every event below (props as strings, `answers` spread into one prop per question, no `game_id`), plus these, which only it gets because they would fill PostHog's quota:
+
+- `game_started`
+- `question_answered`: `question_id`, `option_id`, `position`, `top_region`, `top_p` (the leading region and its probability after the answer)
+- `teaser_answered`: `region`, `option_id`, `answer` for the joke question before the reveal
+- `reveal_choice`: `choice` on the reveal: `tepat`, `meleset`, `ada_deh`, or `timeout`
 
 PostHog counts finished games and verdicts. The free plan allows 1M events a month, so the game sends only the events below, with automatic click, page and survey tracking turned off; that also means a verdict is the only place answers are stored, which is what `pnpm calibrate` and the stats page read. The public project key lives in `.env.production` (US cloud; set `VITE_POSTHOG_HOST` for another). Without a key PostHog never loads. Events, all tied by `game_id`:
 
