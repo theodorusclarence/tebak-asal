@@ -21,6 +21,38 @@ async function count(event: string, props: string[], key: string) {
 }
 
 /**
+ * Every verdict since STONKS_SINCE, for scripts/calibrate.ts. With every answer prop as a dimension,
+ * each row is one set of answers and `n` the verdicts that gave it. Events carry no round id, so a
+ * player who changes their verdict counts twice.
+ */
+export async function fetchStonksVerdicts(key: string, questionIds: string[]) {
+  const fields = ['actual', 'actual_other', 'actual_place']
+  const verdicts: { actual: string; other: string; place: string; answers: Record<string, string>; n: number }[] = []
+  for (let offset = 0; ; offset += 10000) {
+    const response = await fetch('https://api.onedollarstats.com/api', {
+      method: 'POST',
+      headers: { 'x-api-key': key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        site_id: SITE,
+        metrics: ['events'],
+        date_range: [STONKS_SINCE, new Date().toISOString()],
+        filters: [['is', 'event:goal', ['game_verdict']]],
+        dimensions: ['event:goal', ...[...fields, ...questionIds].map((prop) => `event:props:${prop}`)],
+        pagination: { limit: 10000, offset },
+      }),
+    })
+    if (!response.ok) throw new Error(`OneDollarStats ${response.status}: ${await response.text()}`)
+    const { results } = (await response.json()) as { results: { metrics: [number]; dimensions: string[] }[] }
+    for (const { metrics, dimensions } of results) {
+      const [actual, other, place, ...options] = dimensions.slice(1)
+      const answers = Object.fromEntries(questionIds.flatMap((id, i) => (options[i] ? [[id, options[i]]] : [])))
+      verdicts.push({ actual, other, place, answers, n: metrics[0] })
+    }
+    if (results.length < 10000) return verdicts
+  }
+}
+
+/**
  * Reads the games since STONKS_SINCE from OneDollarStats' API, in the shape PostHog's stats have,
  * so the Worker adds them up. Its events carry no round id, so a player who changes their verdict
  * counts twice here.

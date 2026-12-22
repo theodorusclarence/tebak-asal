@@ -18,7 +18,7 @@ export const RENAMED: Record<string, RegionId> = { jakarta: 'jabodetabek', bodet
  * OneDollarStats got game events from this deploy on.
  */
 export const STONKS_SINCE = '2026-12-22T06:25:00Z'
-const BEFORE_STONKS = `timestamp < toDateTime('${STONKS_SINCE.replace('T', ' ').replace('Z', '')}', 'UTC')`
+export const BEFORE_STONKS = `timestamp < toDateTime('${STONKS_SINCE.replace('T', ' ').replace('Z', '')}', 'UTC')`
 
 const REGION_IDS = new Set<string>(REGIONS.map((region) => region.id))
 
