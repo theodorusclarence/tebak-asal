@@ -1,5 +1,7 @@
+import { useRef } from 'react'
 import { CONFIG } from '../game/engine'
-import { trackMadeByClick } from '../lib/analytics'
+import { trackMadeByClick, trackStatsSpoiler } from '../lib/analytics'
+import { hasPlayed } from '../lib/played'
 import type { Posterior } from '../game/types'
 import { ArrowIcon } from './icons'
 import { IndonesiaMap } from './IndonesiaMap'
@@ -12,6 +14,18 @@ interface Props {
 }
 
 export function StartScreen({ prior, onStart, onStats }: Props) {
+  const spoiler = useRef<HTMLDialogElement>(null)
+  // Set on a button press, so closing the dialog any other way counts as dismissing it. Tracked
+  // here, not on close: starting a game unmounts this screen before the close event fires.
+  const chose = useRef(false)
+  const choose = (picked: 'play' | 'view') => {
+    trackStatsSpoiler(picked)
+    chose.current = true
+    spoiler.current?.close()
+    if (picked === 'play') onStart()
+    else onStats()
+  }
+
   return (
     <main className="start">
       <div className="start__copy">
@@ -25,10 +39,18 @@ export function StartScreen({ prior, onStart, onStats }: Props) {
           Jawab {CONFIG.minQuestions} sampai {CONFIG.maxQuestions + CONFIG.maxPlaceQuestions} soal receh tentang kebiasaan, makanan, sama cara ngomong
           kamu. Aku nebaknya sekali doang, di akhir.
         </p>
-        <button className="btn btn--primary btn--big start__go" onClick={onStart}>
-          Coba tebak
-          <ArrowIcon size={26} />
-        </button>
+        <div className="start__actions">
+          <button className="btn btn--primary btn--big start__go" onClick={onStart}>
+            Coba tebak
+            <ArrowIcon size={26} />
+          </button>
+          <button
+            className="btn btn--big start__stats"
+            onClick={() => (hasPlayed() ? onStats() : spoiler.current?.showModal())}
+          >
+            Lihat statistik
+          </button>
+        </div>
       </div>
 
       <div className="start__map">
@@ -36,13 +58,7 @@ export function StartScreen({ prior, onStart, onStats }: Props) {
       </div>
 
       <p className="start__fine">
-        Cuma buat seru-seruan. Jawaban kamu disave secara anonim, biar tebakanku makin jago.{' '}
-        <a href="/statistik" onClick={(e) => {
-            e.preventDefault()
-            onStats()
-          }}>
-          Lihat statistik pemain
-        </a>
+        Cuma buat seru-seruan. Jawaban kamu disave secara anonim, biar tebakanku makin jago.
         <br />
         <a
           href="https://theodorusclarence.com/splash?utm_source=tebak-asal&utm_medium=referral&utm_campaign=made-by&utm_content=start"
@@ -58,6 +74,35 @@ export function StartScreen({ prior, onStart, onStats }: Props) {
           GitHub
         </a>
       </p>
+
+      <dialog
+        ref={spoiler}
+        className="spoiler"
+        aria-labelledby="spoiler-title"
+        onClose={() => {
+          if (!chose.current) trackStatsSpoiler('close')
+          chose.current = false
+        }}
+        // A tap on the backdrop lands on the dialog itself, outside its sheet.
+        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+      >
+        <div className="spoiler__sheet paper">
+          <span className="tape tape--strip tape--rose spoiler__tape" aria-hidden="true" />
+          <h2 id="spoiler-title" className="spoiler__title display">
+            Awas, ada <span className="hl">spoiler</span>!
+          </h2>
+          <p className="spoiler__text">
+            Statistiknya nunjukin jawaban pemain lain buat beberapa soal di game. Main dulu yuk, biar jawaban kamu masih polos.
+          </p>
+          <button className="btn btn--primary btn--block" onClick={() => choose('play')} autoFocus>
+            Main dulu
+            <ArrowIcon size={22} />
+          </button>
+          <button className="link-btn spoiler__skip" onClick={() => choose('view')}>
+            Tetep lihat statistik
+          </button>
+        </div>
+      </dialog>
     </main>
   )
 }

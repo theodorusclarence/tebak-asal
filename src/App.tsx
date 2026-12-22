@@ -8,6 +8,7 @@ import { answer, createGame, finalGuess, nextQuestion, stopReason } from './game
 import type { GameState, Question } from './game/types'
 import { trackAnswer, trackReveal, trackStart, trackStatsOpened, trackStatsPlay, trackTeaser, trackVerdict, type Verdict } from './lib/analytics'
 import { TEASER_ID, teaserFor } from './lib/copy'
+import { markPlayed } from './lib/played'
 
 type Phase = 'start' | 'play' | 'reveal' | 'result'
 
@@ -79,6 +80,7 @@ export default function App() {
     // Here and not in advance(): the card's timer calls a stale advance that still holds the old game.
     if (!upNext.current) {
       trackReveal(next, finalGuess(next), stopReason(next))
+      markPlayed()
       upNext.current = teaserFor(next)
     }
   }

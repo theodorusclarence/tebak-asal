@@ -41,9 +41,18 @@
   text-wrap: pretty;
 }
 
-.start__go {
+.start__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   align-self: stretch;
   margin-top: 24px;
+}
+.start__go {
+  flex: 1 1 auto;
+}
+.start__stats {
+  flex: 1 1 auto;
 }
 .start__go > svg {
   margin-inline: 0 -3px;
@@ -94,11 +103,56 @@
   .start__pitch {
     font-size: 20px;
   }
-  .start__go {
+  .start__actions {
     align-self: flex-start;
+  }
+  .start__go {
     min-width: 300px;
   }
   .start__map {
     transform: rotate(1.6deg);
   }
+}
+
+/* ── Spoiler warning before a first game ─────────────────────────────── */
+
+.spoiler {
+  width: min(400px, calc(100% - 2 * var(--page-pad)));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  color: var(--ink);
+}
+.spoiler[open] {
+  animation: rise-in 0.3s var(--ease-out) both;
+}
+.spoiler::backdrop {
+  background: rgb(34 29 25 / 0.45);
+}
+.spoiler__sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 30px 20px 18px;
+  text-align: center;
+}
+.spoiler__tape {
+  top: -12px;
+  left: 50%;
+  translate: -50%;
+  rotate: -3deg;
+}
+.spoiler__title {
+  font-size: 30px;
+}
+.spoiler__text {
+  color: var(--ink-soft);
+  font-weight: 700;
+  text-wrap: pretty;
+}
+.spoiler__skip {
+  margin-top: 2px;
 }

@@ -106,6 +106,11 @@ export function trackStatsRegionsOpened(card: string) {
   capture('stats_regions_opened', { game_id: gameId || null, card })
 }
 
+/** The spoiler warning before a first game: started a game, opened the stats anyway, or closed it. */
+export function trackStatsSpoiler(choice: 'play' | 'view' | 'close') {
+  capture('stats_spoiler_choice', { choice })
+}
+
 /** "Coba tebak" at the end of the stats page; the game_started that follows gets its own id. */
 export function trackStatsPlay() {
   capture('stats_play_clicked', { game_id: gameId || null })
