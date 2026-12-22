@@ -188,10 +188,10 @@ const MAX_OWN_WAY = 4
 /**
  * Indonesia's answer to one question, then the regions that say it differently. Each region
  * counts by its population, not its player count, so Jabodetabek's many players don't speak for
- * the whole country. `pair` fixes which two options get ink and red, so the bar matches the
- * per-region bars under it; without it they're the top two.
+ * the whole country. `pair` sets which two options get ink and red, so the bar matches the
+ * per-region bars under it.
  */
-function Consensus({ questionId, splits, pair }: { questionId: string; splits: Split[]; pair?: [string, string] }) {
+function Consensus({ questionId, splits, pair }: { questionId: string; splits: Split[]; pair: [string, string] }) {
   const question = QUESTIONS.find((q) => q.id === questionId)!
   const weight = splits.reduce((sum, s) => sum + regionOf(s.region).population, 0)
   const national = question.options
@@ -203,7 +203,7 @@ function Consensus({ questionId, splits, pair }: { questionId: string; splits: S
     .sort((a, b) => b.p - a.p)
   const shareOf = (option: string) => national.find((o) => o.id === option)?.p ?? 0
   const winner = national[0].id
-  const [ink, red] = pair ?? [national[0].id, national[1].id]
+  const [ink, red] = pair
   const runnerUp = winner === ink ? red : ink
 
   const big = splits.filter((s) => s.n >= MIN_HEADLINE)
@@ -318,7 +318,7 @@ function DuelCard({
   )
 }
 
-/** Many words for one thing; per region, the word most of its players use, grouped by the word. */
+/** Which word each region mostly uses, grouped by the word. */
 function NamesCard({
   id,
   title,
@@ -346,26 +346,23 @@ function NamesCard({
         return (
           <div key={questionId} className="names">
             {heading && <h3 className="names__heading">{heading}</h3>}
-            <Consensus questionId={questionId} splits={splits} />
-            <details className="duel__more">
-              <summary className="link-btn">Lihat per daerah ({splits.length})</summary>
-              <ul className="names__list">
-                {groups.map(({ option, regions }) => (
-                  <li key={option.id} className="names__group">
-                    <span className="names__word">
-                      <span className="hl">{option.label}</span>
-                    </span>
-                    <span className="names__regions">
-                      {regions.map((s) => (
-                        <span key={s.region} className="names__region">
-                          {regionName(s.region)} <strong>{percent(s.share[option.id])}</strong>
-                        </span>
-                      ))}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <ul className="names__list">
+              {groups.map(({ option, regions }) => (
+                <li key={option.id} className="names__group">
+                  <span className="names__word">
+                    <span className="hl">{option.label}</span>
+                  </span>
+                  <span className="names__regions">
+                    {regions.slice(0, 5).map((s) => (
+                      <span key={s.region} className="names__region">
+                        {regionName(s.region)} <strong>{percent(s.share[option.id])}</strong>
+                      </span>
+                    ))}
+                    {regions.length > 5 && <span className="names__more">+{regions.length - 5} daerah lain</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         )
       })}
