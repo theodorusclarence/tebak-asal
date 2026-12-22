@@ -178,6 +178,34 @@
 .crowd__line strong {
   font-weight: 900;
 }
+/* ── Way into the stats page ─────────────────────────────────────────── */
+
+.teaser {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 16px 16px;
+  transform: rotate(0.5deg);
+}
+.teaser__tape {
+  top: -12px;
+  left: 50%;
+  translate: -50%;
+  rotate: -3deg;
+}
+.teaser__title {
+  font-size: 26px;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.teaser__text {
+  color: var(--ink-soft);
+  font-weight: 700;
+  text-wrap: pretty;
+}
+.teaser .btn {
+  margin-top: 4px;
+}
 
 /* ── Sections ────────────────────────────────────────────────────────── */
 

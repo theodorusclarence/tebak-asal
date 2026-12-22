@@ -1,5 +1,5 @@
 import { GUESS_STATS } from '../src/game/stats'
-import { fetchGuessStats } from '../src/lib/posthogQuery'
+import { fetchPlayerStats } from '../src/lib/posthogQuery'
 
 interface Env {
   ASSETS: Fetcher
@@ -34,7 +34,7 @@ export default {
 async function regenerate(env: Env, cacheKey: Request) {
   if (!env.POSTHOG_PERSONAL_API_KEY) return
   try {
-    const stats = await fetchGuessStats(env.POSTHOG_PERSONAL_API_KEY, env.POSTHOG_HOST)
+    const stats = await fetchPlayerStats(env.POSTHOG_PERSONAL_API_KEY, env.POSTHOG_HOST)
     // Kept for a month, so a quiet week still serves the last numbers instead of the snapshot.
     const headers = { 'Cache-Control': 'public, max-age=2592000', 'X-Generated-At': String(Date.now()) }
     await caches.default.put(cacheKey, Response.json(stats, { headers }))
