@@ -20,7 +20,8 @@ interface Env {
 const SITE = 'tebak-asal.thcl.dev'
 /** The game launched on 20 Dec WIB. */
 const LAUNCH = '2026-12-19T17:00:00Z'
-const RANGES = { today: 1, '7d': 7, '30d': 30, all: 0 } as const
+/** Days back from midnight WIB; 24h is a rolling window instead, and all starts at launch. */
+const RANGES = { '24h': 0, today: 1, '7d': 7, '30d': 30, all: 0 } as const
 type Range = keyof typeof RANGES
 /** OneDollarStats is asked at most this often per range; Refresh may skip the wait after a minute. */
 const STONKS_SECONDS = 600
@@ -94,8 +95,9 @@ const POSTHOG: Record<string, (where: string) => string> = {
 
 type Row = { d: (string | null)[]; m: number[] }
 
-/** Midnight WIB, `days - 1` days ago, but not before launch. */
+/** Midnight WIB, `days - 1` days ago, but not before launch. 24h starts on the hour, 23 hours ago. */
 function rangeStart(range: Range) {
+  if (range === '24h') return new Date(Math.floor(Date.now() / 3600_000) * 3600_000 - 23 * 3600_000).toISOString()
   if (!RANGES[range]) return LAUNCH
   const wib = new Date(Date.now() + 7 * 3600_000)
   wib.setUTCHours(0, 0, 0, 0)
@@ -161,10 +163,17 @@ export class Dashboard extends WorkerEntrypoint<Env> {
     try {
       const [ods, ph] = await Promise.all([
         cached(`stonks/${range}`, STONKS_SECONDS, fresh, () =>
-          twoAtATime(Object.entries(STONKS).map(([name, query]) => [name, () => stonks(query, start, stonksKey)])),
+          twoAtATime(
+            Object.entries(STONKS).map(([name, query]) => [
+              name,
+              // 24 hours charts by the hour.
+              () => stonks(range === '24h' ? { ...query, dimensions: query.dimensions?.map((d) => (d === 'time:day' ? 'time:hour' : d)) } : query, start, stonksKey),
+            ]),
+          ),
         ),
         posthogKey && start < STONKS_SINCE
-          ? cached(`posthog/${range}`, POSTHOG_SECONDS, false, () => {
+          // The 24h window moves, so its PostHog part can't be kept as long.
+          ? cached(`posthog/${range}`, range === '24h' ? STONKS_SECONDS : POSTHOG_SECONDS, false, () => {
               const where = `timestamp >= toDateTime('${start.slice(0, 19).replace('T', ' ')}', 'UTC')
                 and timestamp < toDateTime('${STONKS_SINCE.slice(0, 19).replace('T', ' ')}', 'UTC')`
               return twoAtATime(

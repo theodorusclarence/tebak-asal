@@ -31,16 +31,30 @@ const sorted = (map) => [...map].sort((a, b) => b[1] - a[1])
 const utc = (s) => Date.parse(s.slice(0, 19).replace(' ', 'T') + 'Z')
 const wibDay = (s) => new Date(utc(s) + WIB).toISOString().slice(0, 10)
 const wib3h = (s) => { const d = new Date(utc(s) + WIB); d.setUTCHours(Math.floor(d.getUTCHours() / 3) * 3); return d.toISOString().slice(0, 13) }
+const wibHour = (s) => new Date(utc(s) + WIB).toISOString().slice(0, 13)
+// The 24 hours range charts by the hour, every other range by the day; keys are WIB.
+const byHour = () => data.range === '24h'
+const bucketOf = (s) => (byHour() ? wibHour(s) : wibDay(s))
 function days() {
-  const out = [], end = new Date(Date.now() + WIB).toISOString().slice(0, 10)
+  const out = []
+  if (byHour()) {
+    for (let t = Date.parse(data.start); t <= Date.now(); t += 3600e3) out.push(new Date(t + WIB).toISOString().slice(0, 13))
+    return out
+  }
+  const end = new Date(Date.now() + WIB).toISOString().slice(0, 10)
   for (let d = new Date(Date.parse(data.start) + WIB); d.toISOString().slice(0, 10) <= end; d.setUTCDate(d.getUTCDate() + 1)) out.push(d.toISOString().slice(0, 10))
   return out
 }
 function perDay(list, filter) {
-  const m = sum(list.filter(filter || (() => true)), (r) => wibDay(r.d[0]))
+  const m = sum(list.filter(filter || (() => true)), (r) => bucketOf(r.d[0]))
   return days().map((d) => m.get(d) || 0)
 }
-const dayLabel = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+const dayLabel = (d) => new Date(d.slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+const hh = (h) => String(h % 24).padStart(2, '0') + ':00'
+const bucketShort = (k) => (k.length > 10 ? hh(Number(k.slice(11))) : dayLabel(k))
+const bucketLong = (k) => k.length > 10
+  ? dayLabel(k) + ', ' + hh(Number(k.slice(11))) + '–' + hh(Number(k.slice(11)) + 1) + ' WIB'
+  : new Date(k + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 
 /* ---------- charts (Chart.js) ---------- */
 
@@ -186,7 +200,7 @@ const funnel = (steps) => hbar(steps, { steps: true })
 function spark(values) {
   const D = days()
   if (values.length < 2) return ''
-  return line(D, [{ name: 'Per day', values, color: 'var(--c2)' }], { height: 56, short: dayLabel, sparkline: true })
+  return line(D, [{ name: byHour() ? 'Per hour' : 'Per day', values, color: 'var(--c2)' }], { height: 56, short: bucketShort, long: bucketLong, sparkline: true })
 }
 
 // columns: [{ label, num, bar, fmt }]; rows: arrays of raw values. Headers sort.
@@ -225,7 +239,7 @@ const band = (title, yellow) => '<div class="band' + (yellow ? ' yellow' : '') +
 
 function render() {
   for (const k in tables) delete tables[k]
-  const D = days(), dayOpts = { short: dayLabel, long: (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) }
+  const D = days(), dayOpts = { short: bucketShort, long: bucketLong }, per = byHour() ? 'hour' : 'day'
   const hourly = rows('hourly'), revealed = rows('revealedHourly'), verdictH = rows('verdictHourly')
   const started = hourly.filter((r) => r.d[1] === 'game_started'), madeBy = hourly.filter((r) => r.d[1] === 'made_by_clicked')
   const V = rows('verdicts').map((r) => ({ guess: r.d[0], actual: r.d[1], verdict: r.d[2], rank: Number(r.d[3]) || 0, gp: r.d[4], ap: r.d[5], c: r.m[0] }))
@@ -256,7 +270,8 @@ function render() {
   const stop = new Map()
   for (const r of rows('stopVerdict')) { const k = r.d[0] || '(unknown)'; const e = stop.get(k) || [0, 0]; e[0] += r.m[0]; if (r.d[1] === 'tepat') e[1] += r.m[0]; stop.set(k, e) }
   const fv = sum(rows('funnelVisitors'), (r) => r.d[0] || 'page')
-  const traffic = new Map(data.ods.traffic.map((r) => [r.d[0].slice(0, 10), r.m]))
+  // OneDollarStats' days are UTC; its hours are mapped to WIB like the rest.
+  const traffic = new Map(data.ods.traffic.map((r) => [byHour() ? wibHour(r.d[0]) : r.d[0].slice(0, 10), r.m]))
   const stats = rows('statsHourly'), froms = [...new Set(stats.map((r) => r.d[1]))]
   const cities = rows('cities').filter((r) => r.d[0] === 'jabodetabek' || r.d[0] === 'surabaya')
   const teaser = rows('teaser')
@@ -265,8 +280,8 @@ function render() {
   const html = [
     tile(6, 'Total games played', 'Every game started in this range.', '<div class="big">' + n(total(started)) + '</div>' + spark(perDay(started))),
     tile(6, 'Total "made by clarence" clicks', 'Every click to theodorusclarence.com in this range.', '<div class="big">' + n(total(madeBy)) + '</div>' + spark(perDay(madeBy))),
-    tile(6, 'Games played per day', 'Games started each day (WIB).', line(D, [{ name: 'Games started', values: perDay(started) }], dayOpts)),
-    tile(6, '"made by clarence" clicks', 'Clicks on the credit that opens theodorusclarence.com/splash, per day.', line(D, [{ name: 'Clicks', values: perDay(madeBy), color: 'var(--c4)' }], dayOpts)),
+    tile(6, 'Games played per ' + per, 'Games started each ' + per + ' (WIB).', line(D, [{ name: 'Games started', values: perDay(started) }], dayOpts)),
+    tile(6, '"made by clarence" clicks', 'Clicks on the credit that opens theodorusclarence.com/splash, per ' + per + '.', line(D, [{ name: 'Clicks', values: perDay(madeBy), color: 'var(--c4)' }], dayOpts)),
     tile(12, 'Win rate over time', 'Share of answered rounds the game got right, per 3 hours (WIB). Hover for how many rounds each point has.',
       line(w3Keys, [{ name: 'Win rate', values: w3Keys.map((k) => w3.get(k)[0] / w3.get(k)[1]), n: w3Keys.map((k) => w3.get(k)[1]), color: 'var(--c2)' }],
         { pct: true, short: (k) => dayLabel(k.slice(0, 10)) + ' ' + k.slice(11) + 'h', long: (k) => dayLabel(k.slice(0, 10)) + ', ' + k.slice(11) + ':00–' + String((Number(k.slice(11)) + 3) % 24).padStart(2, '0') + ':00 WIB' })),
@@ -294,8 +309,8 @@ function render() {
       bars([['tepat', nRight], ['meleset', nV - nRight]])),
     tile(6, 'Visit to game reveal (unique visitors)', 'Unique visitors who viewed a page, started a game and reached the reveal. Not a strict sequence.',
       funnel([['Viewed a page', fv.get('page') || 0], ['Started a game', fv.get('game_started') || 0], ['Reached the reveal', fv.get('game_revealed') || 0]])),
-    tile(4, 'Daily active users', 'Unique visitors per day (UTC).', line(D, [{ name: 'Visitors', values: D.map((d) => (traffic.get(d) || [0])[0]), color: 'var(--c3)' }], dayOpts)),
-    tile(4, 'Sessions', 'Visits per day (UTC).', line(D, [{ name: 'Sessions', values: D.map((d) => (traffic.get(d) || [0, 0])[1]), color: 'var(--c5)' }], dayOpts)),
+    tile(4, 'Daily active users', 'Unique visitors per ' + per + (byHour() ? ' (WIB).' : ' (UTC).'), line(D, [{ name: 'Visitors', values: D.map((d) => (traffic.get(d) || [0])[0]), color: 'var(--c3)' }], dayOpts)),
+    tile(4, 'Sessions', 'Visits per ' + per + (byHour() ? ' (WIB).' : ' (UTC).'), line(D, [{ name: 'Sessions', values: D.map((d) => (traffic.get(d) || [0, 0])[1]), color: 'var(--c5)' }], dayOpts)),
     tile(4, 'Top referrers', 'Visitors by referring site.', bars(data.ods.referrers.map((r) => [r.d[0] || '(direct)', r.m[0]]), { limit: 10, color: 'var(--c3)' })),
     band('Statistik pemain page', true),
     tile(8, 'Stats page opens, by source', 'Where players open /statistik from: start screen, result page, or a direct link.',
@@ -320,7 +335,7 @@ function render() {
     tile(6, 'Real city vs what the game said', "Players' real city inside Jabodetabek or Surabaya Raya, against the city the game named.",
       table([{ label: 'Real city' }, { label: 'Game said' }, { label: 'Rounds', num: true, bar: true }],
         sorted(sum(V.filter((v) => v.ap && (v.actual === 'jabodetabek' || v.actual === 'surabaya')), (v) => v.ap + '|' + (v.gp || '(region only)'), (v) => v.c)).map(([k, c]) => k.split('|').concat(c)), { sort: 2 })),
-    tile(6, 'Teaser: how many reach and answer it', 'Per day: games started, revealed, reached the joke teaser (confident stop), and answered it.',
+    tile(6, 'Teaser: how many reach and answer it', 'Per ' + per + ': games started, revealed, reached the joke teaser (confident stop), and answered it.',
       line(D, [
         { name: 'Started', values: perDay(started) },
         { name: 'Revealed', values: perDay(revealed) },
@@ -439,7 +454,7 @@ export const PAGE = /* html */ `<!doctype html>
     </div>
     <div class="controls">
       <div class="seg" id="ranges" role="group" aria-label="Range">
-        <button data-range="today">Today</button><button data-range="7d">7 days</button><button data-range="30d">30 days</button><button data-range="all">All</button>
+        <button data-range="24h">24 hours</button><button data-range="today">Today</button><button data-range="7d">7 days</button><button data-range="30d">30 days</button><button data-range="all">All</button>
       </div>
       <button class="refresh" id="refresh" type="button" title="Fetch new numbers (at most once a minute)">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg>Refresh
