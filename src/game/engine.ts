@@ -375,18 +375,35 @@ export function finalPlace(state: GameState): Place | null {
   return top && top.p >= CONFIG.placeRevealAt ? top.place : null
 }
 
-/** Answers that pointed toward `guess`, strongest first. Answers that pointed away are left out. */
+/**
+ * Answers that pointed toward `guess`, strongest first. Answers that pointed away are left out.
+ * When the reveal names a city, city answers are scored against that city among its region's places,
+ * and the strongest one always takes a slot, since region answers would otherwise crowd it out.
+ */
 export function leaks(state: GameState, guess: RegionId, n = 3): Leak[] {
-  return state.steps
+  const place = finalPlace(state)
+  const places = PLACES[guess] ?? []
+  let weights = places.map((p) => Math.pow(p.population, CONFIG.priorFlatten))
+  const all = state.steps
     .flatMap((step, i) => {
-      if (PLACE_QUESTION_BY_ID.has(step.questionId)) return []
+      if (PLACE_QUESTION_BY_ID.has(step.questionId)) {
+        if (!place || PLACE_QUESTION_BY_ID.get(step.questionId)!.region !== guess) return []
+        const row = placeLikelihood(step.questionId, step.optionId)
+        const total = weights.reduce((a, b) => a + b, 0)
+        const marginal = places.reduce((sum, p, j) => sum + (weights[j] / total) * row[p.id], 0)
+        weights = weights.map((w, j) => w * row[places[j].id])
+        return { questionId: step.questionId, optionId: step.optionId, score: Math.log(row[place.id]) - Math.log(marginal), city: true }
+      }
       const before = i === 0 ? state.prior : state.steps[i - 1].posterior
       const row = likelihood(step.questionId, step.optionId)
       let marginal = 0
       for (const region of REGION_IDS) marginal += before[region] * row[region]
-      return { questionId: step.questionId, optionId: step.optionId, score: Math.log(row[guess]) - Math.log(marginal) }
+      return { questionId: step.questionId, optionId: step.optionId, score: Math.log(row[guess]) - Math.log(marginal), city: false }
     })
     .filter((leak) => leak.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, n)
+  const top = all.slice(0, n)
+  const city = all.find((leak) => leak.city)
+  if (city && !top.includes(city)) top.splice(n - 1, 1, city)
+  return top.map(({ questionId, optionId, score }) => ({ questionId, optionId, score }))
 }

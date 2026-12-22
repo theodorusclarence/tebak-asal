@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { finalGuess, finalPlace, leaks, placePosterior, topRegions } from '../game/engine'
-import { PLACES } from '../game/places'
+import { PLACE_QUESTIONS, PLACES } from '../game/places'
 import { QUESTIONS } from '../game/questions'
 import { REGIONS } from '../game/regions'
 import type { GameState, RegionId } from '../game/types'
@@ -268,7 +268,7 @@ export function Breakdown({ game, initialVerdict, onReplay }: Props) {
             </h2>
             <ol className="leaks">
               {leakList.map((leak, i) => {
-                const question = QUESTIONS.find((q) => q.id === leak.questionId)
+                const question = [...QUESTIONS, ...PLACE_QUESTIONS].find((q) => q.id === leak.questionId)
                 const option = question?.options.find((o) => o.id === leak.optionId)
                 if (!question || !option) return null
                 const drops = strongest > 0 ? Math.max(0, Math.ceil((leak.score / strongest) * 3)) : 0
